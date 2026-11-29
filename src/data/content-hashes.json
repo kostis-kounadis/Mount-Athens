@@ -1,13 +1,13 @@
 {
   "https://aos.gr/trechouses-kai-eperchomenes-anavaseis-kai-ekdiloseis/": "7b455382da74f17a0a560e5ed3830767a6db4ed069ab708f2028c5dc2a679c32",
   "https://aos.gr/programma-exormiseon-ianouarios-2026-septemvrios-2026/": "bae08860e1379fbfb45502ba8cba0f2be09e0a3cb97f50c27d2744d80df92d52",
-  "https://aos.gr/wp-json/wp/v2/posts?per_page=25": "eb14e742f87e619fc2e4427fc86cd9ed60d5c1e183c2f3282e1133dbc29a8360",
+  "https://aos.gr/wp-json/wp/v2/posts?per_page=25": "899942339e558d5a202c53901fa528e8e0c21315ffa18dcb58d21a67ab127bf0",
+  "https://www.eosathinon.gr/anavaseis/programma/": "953c415e513830526a2ff1dcfbbb5ba8a4be0b783823c24c06e5cdb58177b1fc",
+  "https://www.eosathinon.gr/anavaseis/anavaseis-exoterikoy/": "36255eeeb38008c5ad80669433740f4ac5c195898c04f409b62085185d8ebfef",
   "https://eosacharnon.xmiddleware.com/api/events": "eaf80ea7cc21baaef2a7722230e6f7d3f35ea8f7befcc9bfc612351535e9dacc",
-  "https://eosh.gr/api/trips": "300010f80c1d088c3d25168068be57ad6fd67032d6661f635e8b9d4b513932a6",
+  "https://eosh.gr/api/trips": "1e59e1c9c5ca4e952434e5805f39fa6916f84a2594aae8bf829d759bf2d52989",
   "https://eposfilis.gr/wp-json/tribe/events/v1/events?per_page=50": "b004bf8827c37144922b3f6165b28cc2e6c4d9b893a8396a3083d7d76ba074b4",
-  "https://fop.gr/": "3ea79bc1f99ac0bbcede635d5f54ee943a2b4ed17560616053ed405a05e2f290",
-  "https://www.eosathinon.gr/anavaseis/programma/": "2e9bb3811a93545b1fab7d2b75c7f239a4dd0bbaf79bf703f45bfcbc1e2fdfdf",
-  "https://www.eosathinon.gr/anavaseis/anavaseis-exoterikoy/": "0b9c641d47219b65c9a23ee0fb932a3e6122f59809b7bca7970a247252da81c6",
-  "https://poa.gr/index.php/programma/": "7622a94761d6f90014dc889bffe4e439cdd94c6f4af98205223f64a52c3cfad9",
-  "https://www.foni.org.gr/wp-json/wp/v2/posts?categories=59&per_page=25": "071bc7747954d8fef009c5bad8f22037b78a1bf6b8de48eb3debbd1ad7b401fd"
+  "https://poa.gr/index.php/programma/": "acfb5b4beb879849721a9141f17796cc71231bb2bb8690a50c64796a41627bd8",
+  "https://www.foni.org.gr/wp-json/wp/v2/posts?categories=59&per_page=25": "3e7fdbdb8b6b8fbc513fff32519844b412b3d20b8da0a49877fa9bae69ec66b8",
+  "https://fop.gr/": "47e39899ce587b22a94bd956e975fb37eca63e99464c40d92586712e0fe79f40"
 }
