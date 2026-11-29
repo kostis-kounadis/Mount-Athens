@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-29T07:47:00.315Z",
+  "lastUpdated": "2026-11-29T19:25:03.582Z",
   "logs": [
     {
       "club": "ΕΟΣ Αχαρνών",
@@ -96,7 +96,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 170550,
+          "size": 170917,
           "slug": "eosathinon_gr_anavaseis-programma"
         },
         {
@@ -104,7 +104,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 223079,
+          "size": 223446,
           "slug": "eosathinon_gr_anavaseis-anavaseis-exoterikoy"
         }
       ]
@@ -125,7 +125,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 416582,
+          "size": 416586,
           "slug": "eosh_gr_api-trips"
         }
       ]
@@ -154,10 +154,10 @@
     {
       "club": "ΕΠΟΣ Φυλής",
       "status": "success",
-      "details": "Parsed 15 events",
-      "parsedCount": 15,
+      "details": "Parsed 14 events",
+      "parsedCount": 14,
       "preservedCount": 0,
-      "totalCount": 15,
+      "totalCount": 14,
       "fallback": "none",
       "fetchFailed": false,
       "fetchErrorSummary": null,
@@ -167,7 +167,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 358448,
+          "size": 334586,
           "slug": "eposfilis_gr_wp-json-tribe-events-v1-events_per_page-50"
         }
       ]
@@ -188,7 +188,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 150957,
+          "size": 150961,
           "slug": "fop_gr"
         }
       ]
