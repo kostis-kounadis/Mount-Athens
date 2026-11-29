@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-29T07:47:55.538Z",
+  "updatedAt": "2026-11-29T19:25:32.833Z",
   "events": [
     {
       "club": "ΕΠΟΣ Φυλής",
@@ -10,9 +10,9 @@
       "title": "Μαίναλο: Γιορτή του Χειμώνα. Βυτίνα – Αλωνίσταινα (διάσχιση), Οστρακίνα (1981μ.)",
       "url": "https://eposfilis.gr/event/28-29-11-%ce%bc%ce%b1%ce%af%ce%bd%ce%b1%ce%bb%ce%bf-%ce%b3%ce%b9%ce%bf%cf%81%cf%84%ce%ae-%cf%84%ce%bf%cf%85-%cf%87%ce%b5%ce%b9%ce%bc%cf%8e%ce%bd%ce%b1-%ce%b2%cf%85%cf%84%ce%af%ce%bd%ce%b1/",
       "difficulty": "1, 1+",
-      "status": "active",
+      "status": "expired",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+      "lastUpdatedAt": "2026-11-29T19:25:32.833Z"
     },
     {
       "club": "ΦΟΠ",
