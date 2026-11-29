@@ -1,27 +1,27 @@
 {
   "version": 1,
-  "lastRunAt": "2026-11-28T19:01:28.759Z",
-  "lastProcessedStatusTimestamp": "2026-11-28T19:01:10.355Z",
+  "lastRunAt": "2026-11-29T02:14:39.577Z",
+  "lastProcessedStatusTimestamp": "2026-11-29T02:14:37.379Z",
   "baselineAcceptedForTimestamp": null,
-  "overallStatus": "degraded",
-  "hasCriticalAnomalies": false,
+  "overallStatus": "critical",
+  "hasCriticalAnomalies": true,
   "degradedClubs": [
     "ΕΟΣ Αθηνών",
     "ΠΟΑ",
     "ΦΟΝΙ"
   ],
-  "transientFallbackClubs": [
+  "transientFallbackClubs": [],
+  "criticalClubs": [
     "ΕΟΣ Αθηνών",
     "ΠΟΑ",
     "ΦΟΝΙ"
   ],
-  "criticalClubs": [],
   "clubs": {
     "ΑΟΣ": {
       "status": "healthy",
       "consecutiveFetchFallbacks": 0,
       "consecutiveFailures": 0,
-      "lastHealthyAt": "2026-11-28T19:01:10.355Z",
+      "lastHealthyAt": "2026-11-29T02:14:37.379Z",
       "lastError": null,
       "parsedCount": 7,
       "preservedCount": 0,
@@ -29,21 +29,21 @@
       "recommendedAction": null
     },
     "ΕΟΣ Αθηνών": {
-      "status": "transient_fallback",
-      "consecutiveFetchFallbacks": 1,
-      "consecutiveFailures": 1,
+      "status": "critical_fallback",
+      "consecutiveFetchFallbacks": 2,
+      "consecutiveFailures": 2,
       "lastHealthyAt": "2026-11-28T03:22:17.398Z",
       "lastError": "HTTP 403 (Cloudflare / anti-bot)",
       "parsedCount": 0,
       "preservedCount": 18,
       "baselineCount": 18,
-      "recommendedAction": "wait_next_run"
+      "recommendedAction": "local_self_heal"
     },
     "ΕΟΣ Αχαρνών": {
       "status": "healthy",
       "consecutiveFetchFallbacks": 0,
       "consecutiveFailures": 0,
-      "lastHealthyAt": "2026-11-28T19:01:10.355Z",
+      "lastHealthyAt": "2026-11-29T02:14:37.379Z",
       "lastError": null,
       "parsedCount": 22,
       "preservedCount": 0,
@@ -54,7 +54,7 @@
       "status": "healthy",
       "consecutiveFetchFallbacks": 0,
       "consecutiveFailures": 0,
-      "lastHealthyAt": "2026-11-28T19:01:10.355Z",
+      "lastHealthyAt": "2026-11-29T02:14:37.379Z",
       "lastError": null,
       "parsedCount": 30,
       "preservedCount": 0,
@@ -65,7 +65,7 @@
       "status": "healthy",
       "consecutiveFetchFallbacks": 0,
       "consecutiveFailures": 0,
-      "lastHealthyAt": "2026-11-28T19:01:10.355Z",
+      "lastHealthyAt": "2026-11-29T02:14:37.379Z",
       "lastError": null,
       "parsedCount": 15,
       "preservedCount": 0,
@@ -73,32 +73,32 @@
       "recommendedAction": null
     },
     "ΠΟΑ": {
-      "status": "transient_fallback",
-      "consecutiveFetchFallbacks": 1,
-      "consecutiveFailures": 1,
+      "status": "critical_fallback",
+      "consecutiveFetchFallbacks": 2,
+      "consecutiveFailures": 2,
       "lastHealthyAt": "2026-11-28T03:22:17.398Z",
       "lastError": "HTTP 403 (Cloudflare / anti-bot)",
       "parsedCount": 0,
       "preservedCount": 16,
       "baselineCount": 16,
-      "recommendedAction": "wait_next_run"
+      "recommendedAction": "local_self_heal"
     },
     "ΦΟΝΙ": {
-      "status": "transient_fallback",
-      "consecutiveFetchFallbacks": 1,
-      "consecutiveFailures": 1,
+      "status": "critical_fallback",
+      "consecutiveFetchFallbacks": 2,
+      "consecutiveFailures": 2,
       "lastHealthyAt": "2026-11-28T03:22:17.398Z",
       "lastError": "HTTP 403 (Cloudflare / anti-bot)",
       "parsedCount": 0,
       "preservedCount": 2,
       "baselineCount": 2,
-      "recommendedAction": "wait_next_run"
+      "recommendedAction": "local_self_heal"
     },
     "ΦΟΠ": {
       "status": "healthy",
       "consecutiveFetchFallbacks": 0,
       "consecutiveFailures": 0,
-      "lastHealthyAt": "2026-11-28T19:01:10.355Z",
+      "lastHealthyAt": "2026-11-29T02:14:37.379Z",
       "lastError": null,
       "parsedCount": 25,
       "preservedCount": 0,
