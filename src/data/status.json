@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-29T19:25:03.582Z",
+  "lastUpdated": "2026-11-30T02:46:44.735Z",
   "logs": [
     {
       "club": "ΕΟΣ Αχαρνών",
@@ -25,10 +25,10 @@
     {
       "club": "ΑΟΣ",
       "status": "success",
-      "details": "Parsed 7 events",
-      "parsedCount": 7,
+      "details": "Parsed 6 events",
+      "parsedCount": 6,
       "preservedCount": 0,
-      "totalCount": 7,
+      "totalCount": 6,
       "fallback": "none",
       "fetchFailed": false,
       "fetchErrorSummary": null,
@@ -54,7 +54,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 826068,
+          "size": 826067,
           "slug": "aos_gr_wp-json-wp-v2-posts_per_page-25"
         }
       ]
@@ -62,10 +62,10 @@
     {
       "club": "ΠΟΑ",
       "status": "success",
-      "details": "Parsed 17 events",
-      "parsedCount": 17,
+      "details": "Parsed 16 events",
+      "parsedCount": 16,
       "preservedCount": 0,
-      "totalCount": 17,
+      "totalCount": 16,
       "fallback": "none",
       "fetchFailed": false,
       "fetchErrorSummary": null,
@@ -83,10 +83,10 @@
     {
       "club": "ΕΟΣ Αθηνών",
       "status": "success",
-      "details": "Parsed 18 events",
-      "parsedCount": 18,
+      "details": "Parsed 17 events",
+      "parsedCount": 17,
       "preservedCount": 0,
-      "totalCount": 18,
+      "totalCount": 17,
       "fallback": "none",
       "fetchFailed": false,
       "fetchErrorSummary": null,
@@ -104,7 +104,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 223446,
+          "size": 223473,
           "slug": "eosathinon_gr_anavaseis-anavaseis-exoterikoy"
         }
       ]
@@ -175,10 +175,10 @@
     {
       "club": "ΦΟΠ",
       "status": "success",
-      "details": "Parsed 25 events",
-      "parsedCount": 25,
+      "details": "Parsed 24 events",
+      "parsedCount": 24,
       "preservedCount": 0,
-      "totalCount": 25,
+      "totalCount": 24,
       "fallback": "none",
       "fetchFailed": false,
       "fetchErrorSummary": null,
@@ -188,7 +188,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 150961,
+          "size": 150955,
           "slug": "fop_gr"
         }
       ]
