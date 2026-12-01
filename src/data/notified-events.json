@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T00:10:49.955Z",
+  "updatedAt": "2026-12-01T10:00:11.141Z",
   "events": [
     {
       "club": "ΕΠΟΣ Φυλής",
@@ -1195,12 +1195,12 @@
       "startDate": "2027-03-21",
       "endDate": "2027-03-21",
       "displayDate": "21/3",
-      "title": "Μαραθώνας (Φαράγγι Οινόης-Πυργος Οινόης)",
+      "title": "Μαραθώνας (Φαράγγι Οινόης-Πύργος Οινόης)",
       "url": "https://eosh.gr/expeditions/marathon-oinoe-oinoe-tower",
       "difficulty": "1",
       "status": "active",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+      "lastUpdatedAt": "2026-12-01T10:00:11.141Z"
     },
     {
       "club": "ΦΟΠ",
