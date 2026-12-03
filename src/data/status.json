@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-03T13:36:02.318Z",
+  "lastUpdated": "2026-12-03T21:01:43.533Z",
   "logs": [
     {
       "club": "ΕΟΣ Αχαρνών",
@@ -54,7 +54,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 825531,
+          "size": 825532,
           "slug": "aos_gr_wp-json-wp-v2-posts_per_page-25"
         }
       ]
@@ -96,7 +96,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 170881,
+          "size": 170896,
           "slug": "eosathinon_gr_anavaseis-programma"
         },
         {
@@ -125,7 +125,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 397353,
+          "size": 397351,
           "slug": "eosh_gr_api-trips"
         }
       ]
@@ -188,7 +188,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 150959,
+          "size": 150954,
           "slug": "fop_gr"
         }
       ]
