@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T09:09:28.827Z",
+  "updatedAt": "2026-12-03T13:36:30.723Z",
   "events": [
     {
       "club": "ΕΠΟΣ Φυλής",
@@ -154,9 +154,9 @@
       "title": "Ελικώνας (Αγ Άννα-Δύο Τσούμπες-Παλιοβούνα)",
       "url": "https://eosh.gr/expeditions/6-dek-2026-elikonas-kyriaki-megali-loytsa",
       "difficulty": "2",
-      "status": "active",
+      "status": "cancelled",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+      "lastUpdatedAt": "2026-12-03T13:36:30.723Z"
     },
     {
       "club": "ΕΟΣ Ηλιούπολης",
@@ -973,6 +973,18 @@
       "status": "active",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
       "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+    },
+    {
+      "club": "ΕΟΣ Αχαρνών",
+      "startDate": "2027-02-26",
+      "endDate": "2027-03-15",
+      "displayDate": "26/2 - 15/3",
+      "title": "CAMINO DE COSTA RICA | Μια πεζοπορία από την Καραϊβική στον Ειρηνικό",
+      "url": "https://eosacharnon.xmiddleware.com/el/booking/cmt5gkc66008rk80150njqo3u",
+      "difficulty": "Β, Β+",
+      "status": "active",
+      "firstNotifiedAt": "2026-12-03T13:36:30.723Z",
+      "lastUpdatedAt": "2026-12-03T13:36:30.723Z"
     },
     {
       "club": "ΕΟΣ Ηλιούπολης",
