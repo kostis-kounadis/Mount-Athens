@@ -48,15 +48,6 @@
     "startDate": "2026-12-06",
     "endDate": "2026-12-06",
     "displayDate": "6/12",
-    "title": "Ελικώνας (Αγ Άννα-Δύο Τσούμπες-Παλιοβούνα)",
-    "club": "ΕΟΣ Ηλιούπολης",
-    "url": "https://eosh.gr/expeditions/6-dek-2026-elikonas-kyriaki-megali-loytsa",
-    "difficulty": "2"
-  },
-  {
-    "startDate": "2026-12-06",
-    "endDate": "2026-12-06",
-    "displayDate": "6/12",
     "title": "Υμηττός (Ηλιούπολη-πλατεία Προσκόπων-μονή Καρέα-κτφ ΕΟΣΗ)",
     "club": "ΕΟΣ Ηλιούπολης",
     "url": "https://eosh.gr/expeditions/hymettus-ilioupoli-scouts-square-kareas-closter-eosh-refuge",
@@ -664,6 +655,15 @@
     "club": "ΕΟΣ Αχαρνών",
     "url": "https://eosacharnon.xmiddleware.com/el/booking/cmvxm88ip00x1t401e6cse8zs",
     "difficulty": "Γ+"
+  },
+  {
+    "startDate": "2027-02-26",
+    "endDate": "2027-03-15",
+    "displayDate": "26/2 - 15/3",
+    "title": "CAMINO DE COSTA RICA | Μια πεζοπορία από την Καραϊβική στον Ειρηνικό",
+    "club": "ΕΟΣ Αχαρνών",
+    "url": "https://eosacharnon.xmiddleware.com/el/booking/cmt5gkc66008rk80150njqo3u",
+    "difficulty": "Β, Β+"
   },
   {
     "startDate": "2027-02-27",

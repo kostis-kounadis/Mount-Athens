@@ -412,6 +412,15 @@
       "difficulty": "Γ+"
     },
     {
+      "startDate": "2027-02-26",
+      "endDate": "2027-03-15",
+      "displayDate": "26/2 - 15/3",
+      "title": "CAMINO DE COSTA RICA | Μια πεζοπορία από την Καραϊβική στον Ειρηνικό",
+      "club": "ΕΟΣ Αχαρνών",
+      "url": "https://eosacharnon.xmiddleware.com/el/booking/cmt5gkc66008rk80150njqo3u",
+      "difficulty": "Β, Β+"
+    },
+    {
       "startDate": "2027-03-06",
       "endDate": "2027-03-06",
       "displayDate": "6/3",
@@ -884,15 +893,6 @@
       "club": "ΕΟΣ Ηλιούπολης",
       "url": "https://eosh.gr/expeditions/signaling-cleaning-of-national-trail-no-10-hymettus-7",
       "difficulty": ""
-    },
-    {
-      "startDate": "2026-12-06",
-      "endDate": "2026-12-06",
-      "displayDate": "6/12",
-      "title": "Ελικώνας (Αγ Άννα-Δύο Τσούμπες-Παλιοβούνα)",
-      "club": "ΕΟΣ Ηλιούπολης",
-      "url": "https://eosh.gr/expeditions/6-dek-2026-elikonas-kyriaki-megali-loytsa",
-      "difficulty": "2"
     },
     {
       "startDate": "2026-12-06",
