@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-03T21:01:43.533Z",
+  "lastUpdated": "2026-12-04T10:42:41.070Z",
   "logs": [
     {
       "club": "ΕΟΣ Αχαρνών",
@@ -54,7 +54,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 825532,
+          "size": 825465,
           "slug": "aos_gr_wp-json-wp-v2-posts_per_page-25"
         }
       ]
@@ -112,10 +112,10 @@
     {
       "club": "ΕΟΣ Ηλιούπολης",
       "status": "success",
-      "details": "Parsed 28 events",
-      "parsedCount": 28,
+      "details": "Parsed 29 events",
+      "parsedCount": 29,
       "preservedCount": 0,
-      "totalCount": 28,
+      "totalCount": 29,
       "fallback": "none",
       "fetchFailed": false,
       "fetchErrorSummary": null,
@@ -125,7 +125,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 397351,
+          "size": 401067,
           "slug": "eosh_gr_api-trips"
         }
       ]

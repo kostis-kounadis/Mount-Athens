@@ -1,13 +1,13 @@
 {
-  "https://aos.gr/trechouses-kai-eperchomenes-anavaseis-kai-ekdiloseis/": "22eb245fe14d99ea58c6ebfd8402044060f2f44f5c8baf3c8cf534c0f0582d9f",
-  "https://aos.gr/programma-exormiseon-ianouarios-2026-septemvrios-2026/": "9b3b66f879900edaa92fd10ebd74f30fecad0932af6790cef13aa0f385b3f60e",
-  "https://aos.gr/wp-json/wp/v2/posts?per_page=25": "9b66ba14ec81418ae926d5d541b7a6f50641ae9f23a646d35f98493928a98941",
-  "https://www.eosathinon.gr/anavaseis/programma/": "df055b69291091261f92c359fcca569a23ff65bf0c1431524eea030273b8c69f",
-  "https://www.eosathinon.gr/anavaseis/anavaseis-exoterikoy/": "a5c0d4bdb10741de347beb244f4534fba5bff62927b8acb00ecdf7c07183d3e2",
-  "https://eosacharnon.xmiddleware.com/api/events": "d5a89ae5f9f9f1e2815d72895442ca0a6f357741277ca6d4484d45db98c572cb",
-  "https://eosh.gr/api/trips": "a2ad3a1bc6017ba847668765539a5ac972d8cd9fec0122049866a3b2e402b2b3",
+  "https://aos.gr/trechouses-kai-eperchomenes-anavaseis-kai-ekdiloseis/": "5778d4ca0c65c3eb1a046e6b041056469df01dfe276b17922f7a65e5246595c3",
+  "https://aos.gr/programma-exormiseon-ianouarios-2026-septemvrios-2026/": "1b9f38d4dc282a20494977e65d130e40155021d67a95a059f86f4b31e71513dc",
+  "https://aos.gr/wp-json/wp/v2/posts?per_page=25": "b973a6f3da090797856f81400c4c68c4bf71ced08598ec2ffa36b286bd5241d4",
+  "https://www.eosathinon.gr/anavaseis/programma/": "64b5a9c170dbf4b28edb8415faef66718a0ef46db95676b833494f167bc1b1ee",
+  "https://www.eosathinon.gr/anavaseis/anavaseis-exoterikoy/": "6e0058465d606ba401b68d49fdf9c4e85b7b22e3a0b0d62351219de4806972f0",
+  "https://eosacharnon.xmiddleware.com/api/events": "5944295709605e96dfcd4b43aa6dc388316b399ce623310081c12cf826830eec",
+  "https://eosh.gr/api/trips": "5f960691ab9ed429e54b6ef20952e91a74445d341f0225914530dfea45759602",
   "https://eposfilis.gr/wp-json/tribe/events/v1/events?per_page=50": "1a6aaf57915bf1d0a308b1f02adb601f8dffdd58e07be3eb96cd6ac1fe2c3472",
-  "https://poa.gr/index.php/programma/": "2c60564ddbdcae507474485ddeaa5605a7674259713368d65f259f0fe8508fa8",
+  "https://poa.gr/index.php/programma/": "babcd6352c7a9a481984518d0a720f0ab54f99c7d44b959d4b78c784cf9df5d0",
   "https://www.foni.org.gr/wp-json/wp/v2/posts?categories=59&per_page=25": "3e7fdbdb8b6b8fbc513fff32519844b412b3d20b8da0a49877fa9bae69ec66b8",
-  "https://fop.gr/": "69d6f30e071640f5c9359e2514068952e8564eafaefea95590cfbcb92fcef9bb"
+  "https://fop.gr/": "ca90f20b13718e55910614a33586d120d6938ae69b5a4f241e5a52e5b91324cb"
 }
