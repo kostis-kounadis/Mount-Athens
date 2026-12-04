@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T13:36:30.723Z",
+  "updatedAt": "2026-12-04T10:43:13.753Z",
   "events": [
     {
       "club": "ΕΠΟΣ Φυλής",
@@ -301,6 +301,18 @@
       "status": "active",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
       "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+    },
+    {
+      "club": "ΕΟΣ Ηλιούπολης",
+      "startDate": "2026-12-16",
+      "endDate": "2026-12-16",
+      "displayDate": "16/12",
+      "title": "Trekking στα Πυρηναία Όρη - Ιούλιος 2027",
+      "url": "https://eosh.gr/expeditions/paroysiasi-trekking-2027",
+      "difficulty": "",
+      "status": "active",
+      "firstNotifiedAt": "2026-12-04T10:43:13.753Z",
+      "lastUpdatedAt": "2026-12-04T10:43:13.753Z"
     },
     {
       "club": "ΕΟΣ Αχαρνών",
