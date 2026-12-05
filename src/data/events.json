@@ -90,6 +90,15 @@
     "difficulty": "3, 4"
   },
   {
+    "startDate": "2026-12-12",
+    "endDate": "2026-12-13",
+    "displayDate": "12-13/12",
+    "title": "ΓΚΙΩΝΑ",
+    "club": "ΦΟΠ",
+    "url": "https://fop.gr/#:~:text=%CE%93%CE%9A%CE%99%CE%A9%CE%9D%CE%91",
+    "difficulty": "3"
+  },
+  {
     "startDate": "2026-12-13",
     "endDate": "2026-12-13",
     "displayDate": "13 Δεκε",
@@ -142,15 +151,6 @@
     "club": "ΦΟΝΙ",
     "url": "https://www.foni.org.gr/13-dekemvriou-2026-pezoporiki-oi-lofoi-tis-athinas/",
     "difficulty": "1, 2"
-  },
-  {
-    "startDate": "2026-12-13",
-    "endDate": "2026-12-13",
-    "displayDate": "13/12",
-    "title": "ΧΕΛΜΟΣ (ΛΙΜΝΗ ΔΟΞΑ-ΠΛΑΝΗΤΕΡΟ)",
-    "club": "ΦΟΠ",
-    "url": "https://fop.gr/#:~:text=%CE%A7%CE%95%CE%9B%CE%9C%CE%9F%CE%A3%20(%CE%9B%CE%99%CE%9C%CE%9D%CE%97%20%CE%94%CE%9F%CE%9E%CE%91-%CE%A0%CE%9B%CE%91%CE%9D%CE%97%CE%A4%CE%95%CE%A1%CE%9F)",
-    "difficulty": "1-2"
   },
   {
     "startDate": "2026-12-16",
