@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T19:24:20.250Z",
+  "updatedAt": "2026-12-06T02:26:07.495Z",
   "events": [
     {
       "club": "ΕΠΟΣ Φυλής",
@@ -94,9 +94,9 @@
       "title": "Σηματοδότηση- καθαρισμός Εθνικού Μονοπατιού νο10 Υμηττού",
       "url": "https://eosh.gr/expeditions/signaling-cleaning-of-national-trail-no-10-hymettus-7",
       "difficulty": "",
-      "status": "active",
+      "status": "expired",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+      "lastUpdatedAt": "2026-12-06T02:26:07.495Z"
     },
     {
       "club": "ΦΟΠ",
@@ -106,9 +106,9 @@
       "title": "ΠΑΡΝΑΣΣΟΣ (ΦΤΕΡΟΛΑΚΑ - ΚΑΛΟΓΕΡΟΣ)",
       "url": "https://fop.gr/#:~:text=%CE%A0%CE%91%CE%A1%CE%9D%CE%91%CE%A3%CE%A3%CE%9F%CE%A3%20(%CE%A6%CE%A4%CE%95%CE%A1%CE%9F%CE%9B%CE%91%CE%9A%CE%91%20-%20%CE%9A%CE%91%CE%9B%CE%9F%CE%93%CE%95%CE%A1%CE%9F%CE%A3)",
       "difficulty": "1",
-      "status": "active",
+      "status": "expired",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+      "lastUpdatedAt": "2026-12-06T02:26:07.495Z"
     },
     {
       "club": "ΠΟΑ",
