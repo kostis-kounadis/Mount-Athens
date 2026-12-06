@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-05T19:23:51.208Z",
+  "lastUpdated": "2026-12-06T02:25:42.728Z",
   "logs": [
     {
       "club": "ΕΟΣ Αχαρνών",
@@ -54,7 +54,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 825688,
+          "size": 825689,
           "slug": "aos_gr_wp-json-wp-v2-posts_per_page-25"
         }
       ]
@@ -96,7 +96,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 171497,
+          "size": 170896,
           "slug": "eosathinon_gr_anavaseis-programma"
         },
         {
@@ -104,7 +104,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 223473,
+          "size": 223446,
           "slug": "eosathinon_gr_anavaseis-anavaseis-exoterikoy"
         }
       ]
@@ -112,10 +112,10 @@
     {
       "club": "ΕΟΣ Ηλιούπολης",
       "status": "success",
-      "details": "Parsed 29 events",
-      "parsedCount": 29,
+      "details": "Parsed 28 events",
+      "parsedCount": 28,
       "preservedCount": 0,
-      "totalCount": 29,
+      "totalCount": 28,
       "fallback": "none",
       "fetchFailed": false,
       "fetchErrorSummary": null,
@@ -125,7 +125,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 402496,
+          "size": 403532,
           "slug": "eosh_gr_api-trips"
         }
       ]
@@ -175,10 +175,10 @@
     {
       "club": "ΦΟΠ",
       "status": "success",
-      "details": "Parsed 24 events",
-      "parsedCount": 24,
+      "details": "Parsed 23 events",
+      "parsedCount": 23,
       "preservedCount": 0,
-      "totalCount": 24,
+      "totalCount": 23,
       "fallback": "none",
       "fetchFailed": false,
       "fetchErrorSummary": null,
@@ -188,7 +188,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 130461,
+          "size": 130449,
           "slug": "fop_gr"
         }
       ]
