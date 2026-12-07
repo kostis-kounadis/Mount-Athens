@@ -1,59 +1,5 @@
 [
   {
-    "startDate": "2026-12-05",
-    "endDate": "2026-12-06",
-    "displayDate": "5-6/12",
-    "title": "Λουτρά Σμοκόβου – Βουλγάρα (1683μ.)",
-    "club": "ΠΟΑ",
-    "url": "https://poa.gr/index.php/programma/#:~:text=%CE%9B%CE%BF%CF%85%CF%84%CF%81%CE%AC%20%CE%A3%CE%BC%CE%BF%CE%BA%CF%8C%CE%B2%CE%BF%CF%85%20%E2%80%93%20%CE%92%CE%BF%CF%85%CE%BB%CE%B3%CE%AC%CF%81%CE%B1%20(1683%CE%BC.)",
-    "difficulty": "1"
-  },
-  {
-    "startDate": "2026-12-06",
-    "endDate": "2026-12-06",
-    "displayDate": "6 Δεκε",
-    "title": "Άρμα Πάρνηθας",
-    "club": "ΑΟΣ",
-    "url": "https://aos.gr/kyriaki-6-dekemvriou-2026-parnitha-moni-kleiston-arma-spilaio-panos/",
-    "difficulty": ""
-  },
-  {
-    "startDate": "2026-12-06",
-    "endDate": "2026-12-06",
-    "displayDate": "6/12",
-    "title": "ΟΙΤΗ – Πυρά Ηρακλέους – Καταβόθρες",
-    "club": "ΕΟΣ Αθηνών",
-    "url": "https://www.eosathinon.gr/anavaseis/programma/#12-26:~:text=%CE%9F%CE%99%CE%A4%CE%97%20%E2%80%93%20%CE%A0%CF%85%CF%81%CE%AC%20%CE%97%CF%81%CE%B1%CE%BA%CE%BB%CE%AD%CE%BF%CF%85%CF%82%20%E2%80%93%20%CE%9A%CE%B1%CF%84%CE%B1%CE%B2%CF%8C%CE%B8%CF%81%CE%B5%CF%82",
-    "difficulty": "1-2"
-  },
-  {
-    "startDate": "2026-12-06",
-    "endDate": "2026-12-06",
-    "displayDate": "6/12",
-    "title": "Υμηττός (Ηλιούπολη-πλατεία Προσκόπων-μονή Καρέα-κτφ ΕΟΣΗ)",
-    "club": "ΕΟΣ Ηλιούπολης",
-    "url": "https://eosh.gr/expeditions/hymettus-ilioupoli-scouts-square-kareas-closter-eosh-refuge",
-    "difficulty": "1"
-  },
-  {
-    "startDate": "2026-12-06",
-    "endDate": "2026-12-06",
-    "displayDate": "6/12",
-    "title": "Μαίναλο: Νυμφασία – Μαγούλιανα – Βαλτεσινίκο (διάσχιση τμήματος του mainalon trail)",
-    "club": "ΕΠΟΣ Φυλής",
-    "url": "https://eposfilis.gr/event/6-12-%ce%bc%ce%b1%ce%af%ce%bd%ce%b1%ce%bb%ce%bf-%ce%b2%ce%b1%ce%bb%cf%84%ce%b5%cf%84%cf%83%ce%af%ce%bd%ce%b9%ce%ba%ce%bf-%ce%bc%ce%b1%ce%b3%ce%bf%cf%8d%ce%bb%ce%b9%ce%b1%ce%bd%ce%b1/",
-    "difficulty": "1, 2"
-  },
-  {
-    "startDate": "2026-12-06",
-    "endDate": "2026-12-06",
-    "displayDate": "6 Δεκε",
-    "title": "Καμάρι – Παναγία η Κορφιώτισσα",
-    "club": "ΦΟΝΙ",
-    "url": "https://www.foni.org.gr/06-dekemvriou-2026-kamari-panagia-i-korfiotissa/",
-    "difficulty": "1"
-  },
-  {
     "startDate": "2026-12-11",
     "endDate": "2026-12-11",
     "displayDate": "11/12",
