@@ -1,79 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T02:26:07.495Z",
+  "updatedAt": "2026-12-07T02:39:30.563Z",
   "events": [
-    {
-      "club": "ΕΠΟΣ Φυλής",
-      "startDate": "2026-11-28",
-      "endDate": "2026-11-29",
-      "displayDate": "28-29/11",
-      "title": "Μαίναλο: Γιορτή του Χειμώνα. Βυτίνα – Αλωνίσταινα (διάσχιση), Οστρακίνα (1981μ.)",
-      "url": "https://eposfilis.gr/event/28-29-11-%ce%bc%ce%b1%ce%af%ce%bd%ce%b1%ce%bb%ce%bf-%ce%b3%ce%b9%ce%bf%cf%81%cf%84%ce%ae-%cf%84%ce%bf%cf%85-%cf%87%ce%b5%ce%b9%ce%bc%cf%8e%ce%bd%ce%b1-%ce%b2%cf%85%cf%84%ce%af%ce%bd%ce%b1/",
-      "difficulty": "1, 1+",
-      "status": "expired",
-      "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-11-29T19:25:32.833Z"
-    },
-    {
-      "club": "ΦΟΠ",
-      "startDate": "2026-11-28",
-      "endDate": "2026-11-29",
-      "displayDate": "28/11 - 29/11",
-      "title": "ΓΚΙΩΝΑ",
-      "url": "https://fop.gr/#:~:text=%CE%93%CE%9A%CE%99%CE%A9%CE%9D%CE%91",
-      "difficulty": "3",
-      "status": "expired",
-      "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-11-30T02:47:11.690Z"
-    },
-    {
-      "club": "ΑΟΣ",
-      "startDate": "2026-11-29",
-      "endDate": "2026-11-29",
-      "displayDate": "29 Νοεμ",
-      "title": "Δάσος Μουγγοστού",
-      "url": "https://aos.gr/29-noemvriou-2026-dryodasos-mongostou/",
-      "difficulty": "1",
-      "status": "expired",
-      "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-11-30T02:47:11.690Z"
-    },
-    {
-      "club": "ΕΟΣ Αθηνών",
-      "startDate": "2026-11-29",
-      "endDate": "2026-11-29",
-      "displayDate": "29/11",
-      "title": "ΠΑΡΝΑΣΣΟΣ – Μαντάμια",
-      "url": "https://www.eosathinon.gr/anavaseis/programma/#11-26:~:text=%CE%A0%CE%91%CE%A1%CE%9D%CE%91%CE%A3%CE%A3%CE%9F%CE%A3%20%E2%80%93%20%CE%9C%CE%B1%CE%BD%CF%84%CE%AC%CE%BC%CE%B9%CE%B1",
-      "difficulty": "1",
-      "status": "expired",
-      "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-11-30T02:47:11.690Z"
-    },
-    {
-      "club": "ΕΟΣ Ηλιούπολης",
-      "startDate": "2026-11-29",
-      "endDate": "2026-11-29",
-      "displayDate": "29/11",
-      "title": "Υμηττός (Ηλιούπολη-Γούβα-Κίτρινο-Μιχαηλίδης-Αρχαίων-κτφ ΕΟΣΗ)",
-      "url": "https://eosh.gr/expeditions/hymettus-ilioupoli-gouva-kitrino-michaelides-ancient-path-eosh-refuge",
-      "difficulty": "1+",
-      "status": "expired",
-      "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-11-29T07:47:55.538Z"
-    },
-    {
-      "club": "ΠΟΑ",
-      "startDate": "2026-11-29",
-      "endDate": "2026-11-29",
-      "displayDate": "29/11",
-      "title": "Μαίναλο: Πιάνα – Αρκουδόρεμα – Λιμποβίσι",
-      "url": "https://poa.gr/index.php/programma/#:~:text=%CE%9C%CE%B1%CE%AF%CE%BD%CE%B1%CE%BB%CE%BF%3A%20%CE%A0%CE%B9%CE%AC%CE%BD%CE%B1%20%E2%80%93%20%CE%91%CF%81%CE%BA%CE%BF%CF%85%CE%B4%CF%8C%CF%81%CE%B5%CE%BC%CE%B1%20%E2%80%93%20%CE%9B%CE%B9%CE%BC%CF%80%CE%BF%CE%B2%CE%AF%CF%83%CE%B9",
-      "difficulty": "1",
-      "status": "expired",
-      "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-11-30T02:47:11.690Z"
-    },
     {
       "club": "ΕΟΣ Αχαρνών",
       "startDate": "2026-12-05",
@@ -118,9 +46,9 @@
       "title": "Λουτρά Σμοκόβου – Βουλγάρα (1683μ.)",
       "url": "https://poa.gr/index.php/programma/#:~:text=%CE%9B%CE%BF%CF%85%CF%84%CF%81%CE%AC%20%CE%A3%CE%BC%CE%BF%CE%BA%CF%8C%CE%B2%CE%BF%CF%85%20%E2%80%93%20%CE%92%CE%BF%CF%85%CE%BB%CE%B3%CE%AC%CF%81%CE%B1%20(1683%CE%BC.)",
       "difficulty": "1",
-      "status": "active",
+      "status": "expired",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+      "lastUpdatedAt": "2026-12-07T02:39:30.563Z"
     },
     {
       "club": "ΑΟΣ",
@@ -130,9 +58,9 @@
       "title": "Άρμα Πάρνηθας",
       "url": "https://aos.gr/kyriaki-6-dekemvriou-2026-parnitha-moni-kleiston-arma-spilaio-panos/",
       "difficulty": "",
-      "status": "active",
+      "status": "expired",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+      "lastUpdatedAt": "2026-12-07T02:39:30.563Z"
     },
     {
       "club": "ΕΟΣ Αθηνών",
@@ -142,9 +70,9 @@
       "title": "ΟΙΤΗ – Πυρά Ηρακλέους – Καταβόθρες",
       "url": "https://www.eosathinon.gr/anavaseis/programma/#12-26:~:text=%CE%9F%CE%99%CE%A4%CE%97%20%E2%80%93%20%CE%A0%CF%85%CF%81%CE%AC%20%CE%97%CF%81%CE%B1%CE%BA%CE%BB%CE%AD%CE%BF%CF%85%CF%82%20%E2%80%93%20%CE%9A%CE%B1%CF%84%CE%B1%CE%B2%CF%8C%CE%B8%CF%81%CE%B5%CF%82",
       "difficulty": "1-2",
-      "status": "active",
+      "status": "expired",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+      "lastUpdatedAt": "2026-12-07T02:39:30.563Z"
     },
     {
       "club": "ΕΟΣ Ηλιούπολης",
@@ -166,9 +94,9 @@
       "title": "Υμηττός (Ηλιούπολη-πλατεία Προσκόπων-μονή Καρέα-κτφ ΕΟΣΗ)",
       "url": "https://eosh.gr/expeditions/hymettus-ilioupoli-scouts-square-kareas-closter-eosh-refuge",
       "difficulty": "1",
-      "status": "active",
+      "status": "expired",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+      "lastUpdatedAt": "2026-12-07T02:39:30.563Z"
     },
     {
       "club": "ΕΠΟΣ Φυλής",
@@ -178,9 +106,9 @@
       "title": "Μαίναλο: Νυμφασία – Μαγούλιανα – Βαλτεσινίκο (διάσχιση τμήματος του mainalon trail)",
       "url": "https://eposfilis.gr/event/6-12-%ce%bc%ce%b1%ce%af%ce%bd%ce%b1%ce%bb%ce%bf-%ce%b2%ce%b1%ce%bb%cf%84%ce%b5%cf%84%cf%83%ce%af%ce%bd%ce%b9%ce%ba%ce%bf-%ce%bc%ce%b1%ce%b3%ce%bf%cf%8d%ce%bb%ce%b9%ce%b1%ce%bd%ce%b1/",
       "difficulty": "1, 2",
-      "status": "active",
+      "status": "expired",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+      "lastUpdatedAt": "2026-12-07T02:39:30.563Z"
     },
     {
       "club": "ΦΟΝΙ",
@@ -190,9 +118,9 @@
       "title": "Καμάρι – Παναγία η Κορφιώτισσα",
       "url": "https://www.foni.org.gr/06-dekemvriou-2026-kamari-panagia-i-korfiotissa/",
       "difficulty": "1",
-      "status": "active",
+      "status": "expired",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+      "lastUpdatedAt": "2026-12-07T02:39:30.563Z"
     },
     {
       "club": "ΕΟΣ Αθηνών",
