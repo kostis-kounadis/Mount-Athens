@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-07T02:39:02.212Z",
+  "lastUpdated": "2026-12-08T00:36:37.529Z",
   "logs": [
     {
       "club": "ΕΟΣ Αχαρνών",
@@ -17,7 +17,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 83040,
+          "size": 83039,
           "slug": "eosacharnon_xmiddleware_com_api-events"
         }
       ]
@@ -38,7 +38,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 85518,
+          "size": 84681,
           "slug": "aos_gr_trechouses-kai-eperchomenes-anavaseis-kai-ekdiloseis"
         },
         {
@@ -54,7 +54,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 825687,
+          "size": 823801,
           "slug": "aos_gr_wp-json-wp-v2-posts_per_page-25"
         }
       ]
@@ -96,7 +96,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 170896,
+          "size": 170899,
           "slug": "eosathinon_gr_anavaseis-programma"
         },
         {
@@ -104,7 +104,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 223473,
+          "size": 223484,
           "slug": "eosathinon_gr_anavaseis-anavaseis-exoterikoy"
         }
       ]
@@ -125,7 +125,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 400584,
+          "size": 382837,
           "slug": "eosh_gr_api-trips"
         }
       ]
@@ -188,7 +188,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 130468,
+          "size": 130466,
           "slug": "fop_gr"
         }
       ]
