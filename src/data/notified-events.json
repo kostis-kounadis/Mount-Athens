@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-07T02:39:30.563Z",
+  "updatedAt": "2026-12-08T22:29:23.473Z",
   "events": [
     {
       "club": "ΕΟΣ Αχαρνών",
@@ -333,10 +333,10 @@
       "displayDate": "20/12",
       "title": "Μονοπάτι Παρνασσού",
       "url": "https://poa.gr/index.php/programma/#:~:text=%CE%9C%CE%BF%CE%BD%CE%BF%CF%80%CE%AC%CF%84%CE%B9%20%CE%A0%CE%B1%CF%81%CE%BD%CE%B1%CF%83%CF%83%CE%BF%CF%8D",
-      "difficulty": "1",
+      "difficulty": "Χ1",
       "status": "active",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+      "lastUpdatedAt": "2026-12-08T22:29:23.473Z"
     },
     {
       "club": "ΠΟΑ",
@@ -345,10 +345,10 @@
       "displayDate": "20/12",
       "title": "Παρνασσός: Κορφούλες (1764μ.)",
       "url": "https://poa.gr/index.php/programma/#:~:text=%CE%A0%CE%B1%CF%81%CE%BD%CE%B1%CF%83%CF%83%CF%8C%CF%82%3A%20%CE%9A%CE%BF%CF%81%CF%86%CE%BF%CF%8D%CE%BB%CE%B5%CF%82%20(1764%CE%BC.)",
-      "difficulty": "3",
+      "difficulty": "Χ2",
       "status": "active",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+      "lastUpdatedAt": "2026-12-08T22:29:23.473Z"
     },
     {
       "club": "ΦΟΠ",
@@ -685,6 +685,18 @@
       "status": "active",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
       "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+    },
+    {
+      "club": "ΕΠΟΣ Φυλής",
+      "startDate": "2027-01-31",
+      "endDate": "2027-01-31",
+      "displayDate": "31/1",
+      "title": "Ελικώνας: Από το Ζερίκι στην Καψάλα (1.547μ.) και στο Ξεροβούνι (1.183μ.), Σπηλιά του Παπανικολή, Κυκλικές πορείες (εύκολη και δύσκολη)",
+      "url": "https://eposfilis.gr/event/%ce%b5%ce%bb%ce%b9%ce%ba%cf%8e%ce%bd%ce%b1%cf%82-%ce%b1%cf%80%cf%8c-%cf%84%ce%bf-%ce%b6%ce%b5%cf%81%ce%af%ce%ba%ce%b9-%cf%83%cf%84%ce%b7%ce%bd-%ce%ba%ce%b1%cf%88%ce%ac%ce%bb%ce%b1-1-547%ce%bc/",
+      "difficulty": "1, 2",
+      "status": "active",
+      "firstNotifiedAt": "2026-12-08T22:29:23.473Z",
+      "lastUpdatedAt": "2026-12-08T22:29:23.473Z"
     },
     {
       "club": "ΠΟΑ",
@@ -1287,6 +1299,18 @@
       "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
     },
     {
+      "club": "ΕΠΟΣ Φυλής",
+      "startDate": "2027-04-16",
+      "endDate": "2027-04-18",
+      "displayDate": "16-18/4",
+      "title": "Κόζιακας: Ελάτη – Λιβάδια Περτουλίου, κορυφές Τσιόκι (1.526μ.) και Χατζηπέτρου (1.901μ.) διάχιση, πεζοπορία στα Μικρά Μετέωρα. Via Ferrata Γάβρου",
+      "url": "https://eposfilis.gr/event/%ce%ba%cf%8c%ce%b6%ce%b9%ce%b1%ce%ba%ce%b1%cf%82-%ce%b5%ce%bb%ce%ac%cf%84%ce%b7-%ce%bb%ce%b9%ce%b2%ce%ac%ce%b4%ce%b9%ce%b1-%cf%80%ce%b5%cf%81%cf%84%ce%bf%cf%85%ce%bb%ce%af%ce%bf%cf%85-%ce%ba%ce%bf/",
+      "difficulty": "1, 2, 3",
+      "status": "active",
+      "firstNotifiedAt": "2026-12-08T22:29:23.473Z",
+      "lastUpdatedAt": "2026-12-08T22:29:23.473Z"
+    },
+    {
       "club": "ΕΟΣ Αχαρνών",
       "startDate": "2027-04-17",
       "endDate": "2027-04-17",
@@ -1423,12 +1447,12 @@
       "startDate": "2027-05-22",
       "endDate": "2027-05-23",
       "displayDate": "22-23/5",
-      "title": "Γκιώνα (Μονοπάτι Καραγιάννη & Πεζοπορικό)",
+      "title": "Γκιώνα (Μονοπάτι Καραγιάννη)",
       "url": "https://eosh.gr/expeditions/gkiona-karagiannis-trail-hiking",
       "difficulty": "2",
       "status": "active",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+      "lastUpdatedAt": "2026-12-08T22:29:23.473Z"
     },
     {
       "club": "ΕΟΣ Αχαρνών",
