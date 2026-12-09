@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-08T22:28:56.924Z",
+  "lastUpdated": "2026-12-09T05:53:51.248Z",
   "logs": [
     {
       "club": "ΕΟΣ Αχαρνών",
@@ -54,7 +54,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 823803,
+          "size": 823801,
           "slug": "aos_gr_wp-json-wp-v2-posts_per_page-25"
         }
       ]
@@ -104,7 +104,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 223459,
+          "size": 223486,
           "slug": "eosathinon_gr_anavaseis-anavaseis-exoterikoy"
         }
       ]
@@ -146,7 +146,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 683369,
+          "size": 682071,
           "slug": "foni_org_gr_wp-json-wp-v2-posts_categories-59-per_page-25"
         }
       ]
@@ -188,7 +188,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 130459,
+          "size": 130455,
           "slug": "fop_gr"
         }
       ]
