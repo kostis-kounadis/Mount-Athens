@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T22:29:23.473Z",
+  "updatedAt": "2026-12-10T01:36:07.326Z",
   "events": [
     {
       "club": "ΕΟΣ Αχαρνών",
@@ -370,9 +370,9 @@
       "title": "Χριστούγεννα στο βουνό (Πιέρια-Πάικο)",
       "url": "https://eosh.gr/expeditions/24-28-dek-2026-oreivatika-christoygenna-sti-voreia-ellada",
       "difficulty": "2",
-      "status": "active",
+      "status": "cancelled",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+      "lastUpdatedAt": "2026-12-10T01:36:07.326Z"
     },
     {
       "club": "ΕΠΟΣ Φυλής",
@@ -541,6 +541,18 @@
       "status": "active",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
       "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+    },
+    {
+      "club": "ΕΠΟΣ Φυλής",
+      "startDate": "2027-01-19",
+      "endDate": "2027-01-19",
+      "displayDate": "19/1",
+      "title": "Ετήσια Γενική Συνέλευση 19/1/2027",
+      "url": "https://eposfilis.gr/event/%ce%b5%cf%84%ce%ae%cf%83%ce%b9%ce%b1-%ce%b3%ce%b5%ce%bd%ce%b9%ce%ba%ce%ae-%cf%83%cf%85%ce%bd%ce%ad%ce%bb%ce%b5%cf%85%cf%83%ce%b7-19-1-2027/",
+      "difficulty": "",
+      "status": "active",
+      "firstNotifiedAt": "2026-12-10T01:36:07.326Z",
+      "lastUpdatedAt": "2026-12-10T01:36:07.326Z"
     },
     {
       "club": "ΕΟΣ Ηλιούπολης",
@@ -967,12 +979,12 @@
       "startDate": "2027-02-27",
       "endDate": "2027-02-28",
       "displayDate": "27-28/2",
-      "title": "Αχαϊα: Καλλιφώνι (1.997μ.). Καταρράκτης Γκρεμιστός . Καλογερικό (1.646μ.). Κάτω Βλασία.",
-      "url": "https://eposfilis.gr/event/27-28-2-2027-%ce%b1%cf%87%ce%b1%cf%8a%ce%b1-%ce%ba%ce%b1%ce%bb%ce%bb%ce%b9%cf%86%cf%8e%ce%bd%ce%b9-1-997%ce%bc-%ce%ba%ce%b1%cf%84%ce%b1%cf%81%cf%81%ce%ac%ce%ba%cf%84%ce%b7%cf%82-%ce%b3%ce%ba/",
-      "difficulty": "1, 2",
+      "title": "Αχαϊα: Χελμός (διασχίσεις): α) Σπήλαιο Λιμνών – Ε4 – Πλανητέρο – Κλειτορία β) Λίμνη Δόξας – διάσελο του Κυνηγού – Πλανητέρο.",
+      "url": "https://eposfilis.gr/event/27-28-2-2027-%ce%b1%cf%87%ce%b1%cf%8a%ce%b1-%cf%87%ce%b5%ce%bb%ce%bc%cf%8c%cf%82-%ce%b4%ce%b9%ce%b1%cf%83%cf%87%ce%af%cf%83%ce%b5%ce%b9%cf%82-%ce%b1-%cf%83%cf%80%ce%ae%ce%bb%ce%b1%ce%b9%ce%bf/",
+      "difficulty": "1, 1+",
       "status": "active",
-      "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+      "firstNotifiedAt": "2026-12-10T01:36:07.326Z",
+      "lastUpdatedAt": "2026-12-10T01:36:07.326Z"
     },
     {
       "club": "ΠΟΑ",
@@ -1215,6 +1227,18 @@
       "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
     },
     {
+      "club": "ΕΠΟΣ Φυλής",
+      "startDate": "2027-03-27",
+      "endDate": "2027-03-28",
+      "displayDate": "27-28/3",
+      "title": "Παρνασσός: Χειμερινή ανάβαση στη Λιάκουρα (2.457μ.)",
+      "url": "https://eposfilis.gr/event/27-28-03-2027-%cf%80%ce%b1%cf%81%ce%bd%ce%b1%cf%83%cf%83%cf%8c%cf%82-%cf%87%ce%b5%ce%b9%ce%bc%ce%b5%cf%81%ce%b9%ce%bd%ce%ae-%ce%b1%ce%bd%ce%ac%ce%b2%ce%b1%cf%83%ce%b7-%cf%83%cf%84%ce%b7-%ce%bb%ce%b9/",
+      "difficulty": "5",
+      "status": "active",
+      "firstNotifiedAt": "2026-12-10T01:36:07.326Z",
+      "lastUpdatedAt": "2026-12-10T01:36:07.326Z"
+    },
+    {
       "club": "ΕΟΣ Αθηνών",
       "startDate": "2027-03-28",
       "endDate": "2027-03-28",
@@ -1297,6 +1321,18 @@
       "status": "active",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
       "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+    },
+    {
+      "club": "ΕΠΟΣ Φυλής",
+      "startDate": "2027-04-11",
+      "endDate": "2027-04-11",
+      "displayDate": "11/4",
+      "title": "Αττική. Δυτ.Πάρνηθα: Πηγή Κρύας – Κιάδα Μαρίστα – μονοπάτι Αποστόλη – Πόρος – Μπίκεζα Πηγή Κρύας",
+      "url": "https://eposfilis.gr/event/11-4-2027-%ce%b1%cf%84%cf%84%ce%b9%ce%ba%ce%ae-%ce%b4%cf%85%cf%84-%cf%80%ce%ac%cf%81%ce%bd%ce%b7%ce%b8%ce%b1-%cf%80%ce%b7%ce%b3%ce%ae-%ce%ba%cf%81%cf%8d%ce%b1%cf%82-%ce%ba%ce%b9%ce%ac/",
+      "difficulty": "1",
+      "status": "active",
+      "firstNotifiedAt": "2026-12-10T01:36:07.326Z",
+      "lastUpdatedAt": "2026-12-10T01:36:07.326Z"
     },
     {
       "club": "ΕΠΟΣ Φυλής",
@@ -1467,6 +1503,18 @@
       "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
     },
     {
+      "club": "ΕΠΟΣ Φυλής",
+      "startDate": "2027-05-23",
+      "endDate": "2027-05-23",
+      "displayDate": "23/5",
+      "title": "23-05-2027 Κορινθία: Ισθμός – Κεχριές, Παράκτια πεζοπορία από τη Διώρυγα στο αρχαίο λιμάνι",
+      "url": "https://eposfilis.gr/event/23-05-2027-%ce%ba%ce%bf%cf%81%ce%b9%ce%bd%ce%b8%ce%af%ce%b1-%ce%b9%cf%83%ce%b8%ce%bc%cf%8c%cf%82-%ce%ba%ce%b5%cf%87%cf%81%ce%b9%ce%ad%cf%82-%cf%80%ce%b1%cf%81%ce%ac%ce%ba%cf%84%ce%b9%ce%b1/",
+      "difficulty": "1",
+      "status": "active",
+      "firstNotifiedAt": "2026-12-10T01:36:07.326Z",
+      "lastUpdatedAt": "2026-12-10T01:36:07.326Z"
+    },
+    {
       "club": "ΦΟΠ",
       "startDate": "2027-05-23",
       "endDate": "2027-05-23",
@@ -1527,6 +1575,18 @@
       "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
     },
     {
+      "club": "ΕΠΟΣ Φυλής",
+      "startDate": "2027-06-13",
+      "endDate": "2027-06-13",
+      "displayDate": "13/6",
+      "title": "Φθιώτιδα: α) Παρνασσός, Μαύρα Λιθάρια (2.327μ.) β) Ζεμενό – Κίρφη – Δίστομο (διάσχιση)",
+      "url": "https://eposfilis.gr/event/13-06-2027-%cf%86%ce%b8%ce%b9%cf%8e%cf%84%ce%b9%ce%b4%ce%b1-%ce%b1-%cf%80%ce%b1%cf%81%ce%bd%ce%b1%cf%83%cf%83%cf%8c%cf%82-%ce%bc%ce%b1%cf%8d%cf%81%ce%b1-%ce%bb%ce%b9%ce%b8%ce%ac%cf%81%ce%b9%ce%b1/",
+      "difficulty": "1, 3",
+      "status": "active",
+      "firstNotifiedAt": "2026-12-10T01:36:07.326Z",
+      "lastUpdatedAt": "2026-12-10T01:36:07.326Z"
+    },
+    {
       "club": "ΕΟΣ Ηλιούπολης",
       "startDate": "2027-06-19",
       "endDate": "2027-06-21",
@@ -1551,6 +1611,18 @@
       "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
     },
     {
+      "club": "ΕΠΟΣ Φυλής",
+      "startDate": "2027-06-27",
+      "endDate": "2027-06-27",
+      "displayDate": "27/6",
+      "title": "Αχαϊα. Όρος Κράθις: Διάσχιση Ζαρούχλα- Σόλο μέσω Προφήτη Ηλία (1.760μ.) – Βρύση της Γκόλφως και καταρράκτης Μεσορρουγίου",
+      "url": "https://eposfilis.gr/event/27-06-2027-%ce%b1%cf%87%ce%b1%cf%8a%ce%b1-%cf%8c%cf%81%ce%bf%cf%82-%ce%ba%cf%81%ce%ac%ce%b8%ce%b9%cf%82-%ce%b4%ce%b9%ce%ac%cf%83%cf%87%ce%b9%cf%83%ce%b7-%ce%b6%ce%b1%cf%81%ce%bf%cf%8d%cf%87%ce%bb/",
+      "difficulty": "1+, 2",
+      "status": "active",
+      "firstNotifiedAt": "2026-12-10T01:36:07.326Z",
+      "lastUpdatedAt": "2026-12-10T01:36:07.326Z"
+    },
+    {
       "club": "ΕΟΣ Ηλιούπολης",
       "startDate": "2027-07-02",
       "endDate": "2027-07-04",
@@ -1573,6 +1645,18 @@
       "status": "active",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
       "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+    },
+    {
+      "club": "ΕΠΟΣ Φυλής",
+      "startDate": "2027-09-11",
+      "endDate": "2027-09-12",
+      "displayDate": "11-12/9",
+      "title": "Αχαϊα: Καλλιφώνι (1.997μ.). Καταρράκτης Γκρεμιστός . Καλογερικό (1.646μ.). Κάτω Βλασία.",
+      "url": "https://eposfilis.gr/event/27-28-2-2027-%ce%b1%cf%87%ce%b1%cf%8a%ce%b1-%ce%ba%ce%b1%ce%bb%ce%bb%ce%b9%cf%86%cf%8e%ce%bd%ce%b9-1-997%ce%bc-%ce%ba%ce%b1%cf%84%ce%b1%cf%81%cf%81%ce%ac%ce%ba%cf%84%ce%b7%cf%82-%ce%b3%ce%ba/",
+      "difficulty": "1, 2",
+      "status": "active",
+      "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
+      "lastUpdatedAt": "2026-12-10T01:36:07.326Z"
     },
     {
       "club": "ΕΠΟΣ Φυλής",
