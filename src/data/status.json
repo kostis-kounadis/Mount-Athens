@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-10T09:46:36.878Z",
+  "lastUpdated": "2026-12-11T04:31:07.384Z",
   "logs": [
     {
       "club": "ΕΟΣ Αχαρνών",
@@ -25,10 +25,10 @@
     {
       "club": "ΑΟΣ",
       "status": "success",
-      "details": "Parsed 4 events",
-      "parsedCount": 4,
+      "details": "Parsed 22 events",
+      "parsedCount": 22,
       "preservedCount": 0,
-      "totalCount": 4,
+      "totalCount": 22,
       "fallback": "none",
       "fetchFailed": false,
       "fetchErrorSummary": null,
@@ -38,7 +38,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 84681,
+          "size": 84934,
           "slug": "aos_gr_trechouses-kai-eperchomenes-anavaseis-kai-ekdiloseis"
         },
         {
@@ -46,7 +46,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 102201,
+          "size": 102173,
           "slug": "aos_gr_programma-exormiseon-ianouarios-2026-septemvrios-2026"
         },
         {
@@ -54,8 +54,16 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 823800,
+          "size": 867363,
           "slug": "aos_gr_wp-json-wp-v2-posts_per_page-25"
+        },
+        {
+          "url": "https://aos.gr/programma-exormiseon-2027/",
+          "success": true,
+          "status": "OK",
+          "code": 200,
+          "size": 76028,
+          "slug": "aos_gr_programma-exormiseon-2027"
         }
       ]
     },
@@ -104,7 +112,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 223459,
+          "size": 223486,
           "slug": "eosathinon_gr_anavaseis-anavaseis-exoterikoy"
         }
       ]
@@ -125,7 +133,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 391918,
+          "size": 392408,
           "slug": "eosh_gr_api-trips"
         }
       ]
@@ -154,10 +162,10 @@
     {
       "club": "ΕΠΟΣ Φυλής",
       "status": "success",
-      "details": "Parsed 24 events",
-      "parsedCount": 24,
+      "details": "Parsed 25 events",
+      "parsedCount": 25,
       "preservedCount": 0,
-      "totalCount": 24,
+      "totalCount": 25,
       "fallback": "none",
       "fetchFailed": false,
       "fetchErrorSummary": null,
@@ -167,7 +175,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 466097,
+          "size": 486425,
           "slug": "eposfilis_gr_wp-json-tribe-events-v1-events_per_page-50"
         }
       ]
@@ -188,7 +196,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 130453,
+          "size": 130468,
           "slug": "fop_gr"
         }
       ]
