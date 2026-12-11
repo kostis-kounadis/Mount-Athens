@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-10T01:36:07.326Z",
+  "updatedAt": "2026-12-11T04:31:33.180Z",
   "events": [
     {
       "club": "ΕΟΣ Αχαρνών",
@@ -295,12 +295,12 @@
       "startDate": "2026-12-20",
       "endDate": "2026-12-20",
       "displayDate": "20 Δεκε",
-      "title": "Υμηττός – Δρακόσπιτα",
-      "url": "https://aos.gr/trechouses-kai-eperchomenes-anavaseis-kai-ekdiloseis/#:~:text=%CE%A5%CE%BC%CE%B7%CF%84%CF%84%CF%8C%CF%82%20%E2%80%93%20%CE%94%CF%81%CE%B1%CE%BA%CF%8C%CF%83%CF%80%CE%B9%CF%84%CE%B1",
-      "difficulty": "",
+      "title": "Υμηττός – Δρακόσπιτο",
+      "url": "https://aos.gr/kyriaki-20-dekemvriou-ymittos-drakospito/",
+      "difficulty": "1",
       "status": "active",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+      "lastUpdatedAt": "2026-12-11T04:31:33.180Z"
     },
     {
       "club": "ΕΟΣ Αθηνών",
@@ -507,6 +507,30 @@
       "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
     },
     {
+      "club": "ΑΟΣ",
+      "startDate": "2027-01-17",
+      "endDate": "2027-01-17",
+      "displayDate": "17 Ιανο",
+      "title": "Πεντέλη – Διόνυσος",
+      "url": "https://aos.gr/trechouses-kai-eperchomenes-anavaseis-kai-ekdiloseis/#:~:text=%CE%A0%CE%B5%CE%BD%CF%84%CE%AD%CE%BB%CE%B7%20%E2%80%93%20%CE%94%CE%B9%CF%8C%CE%BD%CF%85%CF%83%CE%BF%CF%82",
+      "difficulty": "",
+      "status": "active",
+      "firstNotifiedAt": "2026-12-11T04:31:33.180Z",
+      "lastUpdatedAt": "2026-12-11T04:31:33.180Z"
+    },
+    {
+      "club": "ΑΟΣ",
+      "startDate": "2027-01-17",
+      "endDate": "2027-01-17",
+      "displayDate": "17 Ιανο",
+      "title": "Συντήρηση μονοπατιού από προσκοπικό καταφύγιο στο Κατσιμίδι μέχρι Λάκκα Τσαούση Πάρνηθας",
+      "url": "https://aos.gr/trechouses-kai-eperchomenes-anavaseis-kai-ekdiloseis/#:~:text=%CE%A3%CF%85%CE%BD%CF%84%CE%AE%CF%81%CE%B7%CF%83%CE%B7%20%CE%BC%CE%BF%CE%BD%CE%BF%CF%80%CE%B1%CF%84%CE%B9%CE%BF%CF%8D%20%CE%B1%CF%80%CF%8C%20%CF%80%CF%81%CE%BF%CF%83%CE%BA%CE%BF%CF%80%CE%B9%CE%BA%CF%8C%20%CE%BA%CE%B1%CF%84%CE%B1%CF%86%CF%8D%CE%B3%CE%B9%CE%BF%20%CF%83%CF%84%CE%BF%20%CE%9A%CE%B1%CF%84%CF%83%CE%B9%CE%BC%CE%AF%CE%B4%CE%B9%20%CE%BC%CE%AD%CF%87%CF%81%CE%B9%20%CE%9B%CE%AC%CE%BA%CE%BA%CE%B1%20%CE%A4%CF%83%CE%B1%CE%BF%CF%8D%CF%83%CE%B7%20%CE%A0%CE%AC%CF%81%CE%BD%CE%B7%CE%B8%CE%B1%CF%82",
+      "difficulty": "",
+      "status": "active",
+      "firstNotifiedAt": "2026-12-11T04:31:33.180Z",
+      "lastUpdatedAt": "2026-12-11T04:31:33.180Z"
+    },
+    {
       "club": "ΕΟΣ Αθηνών",
       "startDate": "2027-01-17",
       "endDate": "2027-01-17",
@@ -555,6 +579,18 @@
       "lastUpdatedAt": "2026-12-10T01:36:07.326Z"
     },
     {
+      "club": "ΑΟΣ",
+      "startDate": "2027-01-21",
+      "endDate": "2027-01-21",
+      "displayDate": "21 Ιανο",
+      "title": "Γενική Συνέλευση",
+      "url": "https://aos.gr/trechouses-kai-eperchomenes-anavaseis-kai-ekdiloseis/#:~:text=%CE%93%CE%B5%CE%BD%CE%B9%CE%BA%CE%AE%20%CE%A3%CF%85%CE%BD%CE%AD%CE%BB%CE%B5%CF%85%CF%83%CE%B7",
+      "difficulty": "",
+      "status": "active",
+      "firstNotifiedAt": "2026-12-11T04:31:33.180Z",
+      "lastUpdatedAt": "2026-12-11T04:31:33.180Z"
+    },
+    {
       "club": "ΕΟΣ Ηλιούπολης",
       "startDate": "2027-01-23",
       "endDate": "2027-01-24",
@@ -565,6 +601,18 @@
       "status": "active",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
       "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+    },
+    {
+      "club": "ΑΟΣ",
+      "startDate": "2027-01-24",
+      "endDate": "2027-01-24",
+      "displayDate": "24 Ιανο",
+      "title": "Δίρφυ Ευβοίας – 2 Ομάδες",
+      "url": "https://aos.gr/trechouses-kai-eperchomenes-anavaseis-kai-ekdiloseis/#:~:text=%CE%94%CE%AF%CF%81%CF%86%CF%85%20%CE%95%CF%85%CE%B2%CE%BF%CE%AF%CE%B1%CF%82%20%E2%80%93%202%20%CE%9F%CE%BC%CE%AC%CE%B4%CE%B5%CF%82",
+      "difficulty": "",
+      "status": "active",
+      "firstNotifiedAt": "2026-12-11T04:31:33.180Z",
+      "lastUpdatedAt": "2026-12-11T04:31:33.180Z"
     },
     {
       "club": "ΕΟΣ Αθηνών",
@@ -639,6 +687,18 @@
       "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
     },
     {
+      "club": "ΑΟΣ",
+      "startDate": "2027-01-30",
+      "endDate": "2027-01-31",
+      "displayDate": "30-31 Ιανο",
+      "title": "Χειμερινός Ερύμανθος – Κορυφή Δόντι και Τρεις Γυναίκες",
+      "url": "https://aos.gr/07-03-08-03-26-erymanthos-koryfi-donti-treis-gynaikes/",
+      "difficulty": "",
+      "status": "active",
+      "firstNotifiedAt": "2026-12-11T04:31:33.180Z",
+      "lastUpdatedAt": "2026-12-11T04:31:33.180Z"
+    },
+    {
       "club": "ΠΟΑ",
       "startDate": "2027-01-30",
       "endDate": "2027-01-31",
@@ -649,6 +709,30 @@
       "status": "active",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
       "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+    },
+    {
+      "club": "ΑΟΣ",
+      "startDate": "2027-01-31",
+      "endDate": "2027-01-31",
+      "displayDate": "31 Ιανο",
+      "title": "Λίμνη Τσιβλού – Περιστέρα",
+      "url": "https://aos.gr/trechouses-kai-eperchomenes-anavaseis-kai-ekdiloseis/#:~:text=%CE%9B%CE%AF%CE%BC%CE%BD%CE%B7%20%CE%A4%CF%83%CE%B9%CE%B2%CE%BB%CE%BF%CF%8D%20%E2%80%93%20%CE%A0%CE%B5%CF%81%CE%B9%CF%83%CF%84%CE%AD%CF%81%CE%B1",
+      "difficulty": "",
+      "status": "active",
+      "firstNotifiedAt": "2026-12-11T04:31:33.180Z",
+      "lastUpdatedAt": "2026-12-11T04:31:33.180Z"
+    },
+    {
+      "club": "ΑΟΣ",
+      "startDate": "2027-01-31",
+      "endDate": "2027-01-31",
+      "displayDate": "31 Ιανο",
+      "title": "Climbing Bus",
+      "url": "https://aos.gr/trechouses-kai-eperchomenes-anavaseis-kai-ekdiloseis/#:~:text=Climbing%20Bus",
+      "difficulty": "",
+      "status": "active",
+      "firstNotifiedAt": "2026-12-11T04:31:33.180Z",
+      "lastUpdatedAt": "2026-12-11T04:31:33.180Z"
     },
     {
       "club": "ΕΟΣ Αθηνών",
@@ -747,6 +831,18 @@
       "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
     },
     {
+      "club": "ΑΟΣ",
+      "startDate": "2027-02-06",
+      "endDate": "2027-02-06",
+      "displayDate": "6 Φεβρ",
+      "title": "Κοπή πίτας 2027 στο καταφύγιο του ΕΟΣ Ελευσίνας στο Κιθαιρώνα",
+      "url": "https://aos.gr/trechouses-kai-eperchomenes-anavaseis-kai-ekdiloseis/#:~:text=%CE%9A%CE%BF%CF%80%CE%AE%20%CF%80%CE%AF%CF%84%CE%B1%CF%82%202027%20%CF%83%CF%84%CE%BF%20%CE%BA%CE%B1%CF%84%CE%B1%CF%86%CF%8D%CE%B3%CE%B9%CE%BF%20%CF%84%CE%BF%CF%85%20%CE%95%CE%9F%CE%A3%20%CE%95%CE%BB%CE%B5%CF%85%CF%83%CE%AF%CE%BD%CE%B1%CF%82%20%CF%83%CF%84%CE%BF%20%CE%9A%CE%B9%CE%B8%CE%B1%CE%B9%CF%81%CF%8E%CE%BD%CE%B1",
+      "difficulty": "",
+      "status": "active",
+      "firstNotifiedAt": "2026-12-11T04:31:33.180Z",
+      "lastUpdatedAt": "2026-12-11T04:31:33.180Z"
+    },
+    {
       "club": "ΕΟΣ Ηλιούπολης",
       "startDate": "2027-02-06",
       "endDate": "2027-02-07",
@@ -769,6 +865,18 @@
       "status": "active",
       "firstNotifiedAt": "2026-12-01T00:10:49.955Z",
       "lastUpdatedAt": "2026-12-01T00:10:49.955Z"
+    },
+    {
+      "club": "ΑΟΣ",
+      "startDate": "2027-02-07",
+      "endDate": "2027-02-07",
+      "displayDate": "7 Φεβρ",
+      "title": "Πεζοπορία από το καταφύγιο του Κιθαιρώνα προς τις κορυφές",
+      "url": "https://aos.gr/trechouses-kai-eperchomenes-anavaseis-kai-ekdiloseis/#:~:text=%CE%A0%CE%B5%CE%B6%CE%BF%CF%80%CE%BF%CF%81%CE%AF%CE%B1%20%CE%B1%CF%80%CF%8C%20%CF%84%CE%BF%20%CE%BA%CE%B1%CF%84%CE%B1%CF%86%CF%8D%CE%B3%CE%B9%CE%BF%20%CF%84%CE%BF%CF%85%20%CE%9A%CE%B9%CE%B8%CE%B1%CE%B9%CF%81%CF%8E%CE%BD%CE%B1%20%CF%80%CF%81%CE%BF%CF%82%20%CF%84%CE%B9%CF%82%20%CE%BA%CE%BF%CF%81%CF%85%CF%86%CE%AD%CF%82",
+      "difficulty": "",
+      "status": "active",
+      "firstNotifiedAt": "2026-12-11T04:31:33.180Z",
+      "lastUpdatedAt": "2026-12-11T04:31:33.180Z"
     },
     {
       "club": "ΕΟΣ Αθηνών",
@@ -807,6 +915,18 @@
       "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
     },
     {
+      "club": "ΑΟΣ",
+      "startDate": "2027-02-11",
+      "endDate": "2027-02-11",
+      "displayDate": "11 Φεβρ",
+      "title": "Προβολή Δραστηριότητας Μελών / Ντοκιμαντέρ / Ταινίας",
+      "url": "https://aos.gr/trechouses-kai-eperchomenes-anavaseis-kai-ekdiloseis/#:~:text=%CE%A0%CF%81%CE%BF%CE%B2%CE%BF%CE%BB%CE%AE%20%CE%94%CF%81%CE%B1%CF%83%CF%84%CE%B7%CF%81%CE%B9%CF%8C%CF%84%CE%B7%CF%84%CE%B1%CF%82%20%CE%9C%CE%B5%CE%BB%CF%8E%CE%BD%20%2F%20%CE%9D%CF%84%CE%BF%CE%BA%CE%B9%CE%BC%CE%B1%CE%BD%CF%84%CE%AD%CF%81%20%2F%20%CE%A4%CE%B1%CE%B9%CE%BD%CE%AF%CE%B1%CF%82",
+      "difficulty": "",
+      "status": "active",
+      "firstNotifiedAt": "2026-12-11T04:31:33.180Z",
+      "lastUpdatedAt": "2026-12-11T04:31:33.180Z"
+    },
+    {
       "club": "ΦΟΠ",
       "startDate": "2027-02-13",
       "endDate": "2027-02-13",
@@ -841,6 +961,18 @@
       "status": "active",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
       "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+    },
+    {
+      "club": "ΑΟΣ",
+      "startDate": "2027-02-14",
+      "endDate": "2027-02-14",
+      "displayDate": "14 Φεβρ",
+      "title": "Συντήρηση μονοπατιού Λάκκα Τσαούση κορφή Ξεροβούνι Πάρνηθας",
+      "url": "https://aos.gr/trechouses-kai-eperchomenes-anavaseis-kai-ekdiloseis/#:~:text=%CE%A3%CF%85%CE%BD%CF%84%CE%AE%CF%81%CE%B7%CF%83%CE%B7%20%CE%BC%CE%BF%CE%BD%CE%BF%CF%80%CE%B1%CF%84%CE%B9%CE%BF%CF%8D%20%CE%9B%CE%AC%CE%BA%CE%BA%CE%B1%20%CE%A4%CF%83%CE%B1%CE%BF%CF%8D%CF%83%CE%B7%20%CE%BA%CE%BF%CF%81%CF%86%CE%AE%20%CE%9E%CE%B5%CF%81%CE%BF%CE%B2%CE%BF%CF%8D%CE%BD%CE%B9%20%CE%A0%CE%AC%CF%81%CE%BD%CE%B7%CE%B8%CE%B1%CF%82",
+      "difficulty": "",
+      "status": "active",
+      "firstNotifiedAt": "2026-12-11T04:31:33.180Z",
+      "lastUpdatedAt": "2026-12-11T04:31:33.180Z"
     },
     {
       "club": "ΕΟΣ Αθηνών",
@@ -879,6 +1011,30 @@
       "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
     },
     {
+      "club": "ΑΟΣ",
+      "startDate": "2027-02-19",
+      "endDate": "2027-02-21",
+      "displayDate": "19-21 Φεβρ",
+      "title": "8η Χειμερινή Πανελλήνια Αναρριχητική Συνάντησης (Χ.Π.Α.Σ.) – Τζουμέρκα",
+      "url": "https://aos.gr/trechouses-kai-eperchomenes-anavaseis-kai-ekdiloseis/#:~:text=8%CE%B7%20%CE%A7%CE%B5%CE%B9%CE%BC%CE%B5%CF%81%CE%B9%CE%BD%CE%AE%20%CE%A0%CE%B1%CE%BD%CE%B5%CE%BB%CE%BB%CE%AE%CE%BD%CE%B9%CE%B1%20%CE%91%CE%BD%CE%B1%CF%81%CF%81%CE%B9%CF%87%CE%B7%CF%84%CE%B9%CE%BA%CE%AE%20%CE%A3%CF%85%CE%BD%CE%AC%CE%BD%CF%84%CE%B7%CF%83%CE%B7%CF%82%20(%CE%A7.%CE%A0.%CE%91.%CE%A3.)%20%E2%80%93%20%CE%A4%CE%B6%CE%BF%CF%85%CE%BC%CE%AD%CF%81%CE%BA%CE%B1",
+      "difficulty": "",
+      "status": "active",
+      "firstNotifiedAt": "2026-12-11T04:31:33.180Z",
+      "lastUpdatedAt": "2026-12-11T04:31:33.180Z"
+    },
+    {
+      "club": "ΑΟΣ",
+      "startDate": "2027-02-20",
+      "endDate": "2027-02-21",
+      "displayDate": "20-21 Φεβρ",
+      "title": "Λουτρά Σμοκόβου – Βουλγάρα 1653μ",
+      "url": "https://aos.gr/trechouses-kai-eperchomenes-anavaseis-kai-ekdiloseis/#:~:text=%CE%9B%CE%BF%CF%85%CF%84%CF%81%CE%AC%20%CE%A3%CE%BC%CE%BF%CE%BA%CF%8C%CE%B2%CE%BF%CF%85%20%E2%80%93%20%CE%92%CE%BF%CF%85%CE%BB%CE%B3%CE%AC%CF%81%CE%B1%201653%CE%BC",
+      "difficulty": "",
+      "status": "active",
+      "firstNotifiedAt": "2026-12-11T04:31:33.180Z",
+      "lastUpdatedAt": "2026-12-11T04:31:33.180Z"
+    },
+    {
       "club": "ΕΟΣ Αχαρνών",
       "startDate": "2027-02-20",
       "endDate": "2027-02-21",
@@ -889,6 +1045,18 @@
       "status": "active",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
       "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+    },
+    {
+      "club": "ΑΟΣ",
+      "startDate": "2027-02-21",
+      "endDate": "2027-02-21",
+      "displayDate": "21 Φεβρ",
+      "title": "Παρνασσός Δελφοί – Κωρύκειο Άντρο",
+      "url": "https://aos.gr/trechouses-kai-eperchomenes-anavaseis-kai-ekdiloseis/#:~:text=%CE%A0%CE%B1%CF%81%CE%BD%CE%B1%CF%83%CF%83%CF%8C%CF%82%20%CE%94%CE%B5%CE%BB%CF%86%CE%BF%CE%AF%20%E2%80%93%20%CE%9A%CF%89%CF%81%CF%8D%CE%BA%CE%B5%CE%B9%CE%BF%20%CE%86%CE%BD%CF%84%CF%81%CE%BF",
+      "difficulty": "",
+      "status": "active",
+      "firstNotifiedAt": "2026-12-11T04:31:33.180Z",
+      "lastUpdatedAt": "2026-12-11T04:31:33.180Z"
     },
     {
       "club": "ΕΟΣ Αθηνών",
@@ -963,6 +1131,18 @@
       "lastUpdatedAt": "2026-12-03T13:36:30.723Z"
     },
     {
+      "club": "ΑΟΣ",
+      "startDate": "2027-02-27",
+      "endDate": "2027-02-28",
+      "displayDate": "27-28 Φεβρ",
+      "title": "Πάρνωνας – Μεγάλη Τούρλα 1935μ",
+      "url": "https://aos.gr/trechouses-kai-eperchomenes-anavaseis-kai-ekdiloseis/#:~:text=%CE%A0%CE%AC%CF%81%CE%BD%CF%89%CE%BD%CE%B1%CF%82%20%E2%80%93%20%CE%9C%CE%B5%CE%B3%CE%AC%CE%BB%CE%B7%20%CE%A4%CE%BF%CF%8D%CF%81%CE%BB%CE%B1%201935%CE%BC",
+      "difficulty": "",
+      "status": "active",
+      "firstNotifiedAt": "2026-12-11T04:31:33.180Z",
+      "lastUpdatedAt": "2026-12-11T04:31:33.180Z"
+    },
+    {
       "club": "ΕΟΣ Ηλιούπολης",
       "startDate": "2027-02-27",
       "endDate": "2027-02-28",
@@ -997,6 +1177,18 @@
       "status": "active",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
       "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+    },
+    {
+      "club": "ΑΟΣ",
+      "startDate": "2027-02-28",
+      "endDate": "2027-02-28",
+      "displayDate": "28 Φεβρ",
+      "title": "Climbing Bus",
+      "url": "https://aos.gr/trechouses-kai-eperchomenes-anavaseis-kai-ekdiloseis/#:~:text=Climbing%20Bus",
+      "difficulty": "",
+      "status": "active",
+      "firstNotifiedAt": "2026-12-11T04:31:33.180Z",
+      "lastUpdatedAt": "2026-12-11T04:31:33.180Z"
     },
     {
       "club": "ΕΟΣ Αθηνών",
@@ -1327,12 +1519,12 @@
       "startDate": "2027-04-11",
       "endDate": "2027-04-11",
       "displayDate": "11/4",
-      "title": "Αττική. Δυτ.Πάρνηθα: Πηγή Κρύας – Κιάδα Μαρίστα – μονοπάτι Αποστόλη – Πόρος – Μπίκεζα Πηγή Κρύας",
+      "title": "Αττική. Δυτ.Πάρνηθα: Πηγή Κρύας – μονοπάτι Αποστόλη – Πηγές Κρόνιζα & Γκούρα – Μαυρόρεμα – Μπόρσι – Ράχη Καραμανλή – πηγή Μπίκεζα – Πηγή Κρύας, (21χλμ.)",
       "url": "https://eposfilis.gr/event/11-4-2027-%ce%b1%cf%84%cf%84%ce%b9%ce%ba%ce%ae-%ce%b4%cf%85%cf%84-%cf%80%ce%ac%cf%81%ce%bd%ce%b7%ce%b8%ce%b1-%cf%80%ce%b7%ce%b3%ce%ae-%ce%ba%cf%81%cf%8d%ce%b1%cf%82-%ce%ba%ce%b9%ce%ac/",
       "difficulty": "1",
       "status": "active",
       "firstNotifiedAt": "2026-12-10T01:36:07.326Z",
-      "lastUpdatedAt": "2026-12-10T01:36:07.326Z"
+      "lastUpdatedAt": "2026-12-11T04:31:33.180Z"
     },
     {
       "club": "ΕΠΟΣ Φυλής",
