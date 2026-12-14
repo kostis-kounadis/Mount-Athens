@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.1] - 2026-12-14
+
 ### Fixed
 - Fixed false-positive `Complete Data Loss` / `parser_error` alerts when a club's seasonal schedule concludes naturally with 0 upcoming hikes (such as ΦΟΝΙ after its `9ος – 12ος 2026` program ended on 2026-12-13): `scripts/parse-events.js` (`resolveClubEventsWithFallback`) now distinguishes a healthy end-of-season schedule gap (HTTP 200, valid past events still parsed, and 0 upcoming events remaining in `health-baseline.json`) from real parser failures or dropped upcoming events, and `scripts/detect-anomalies.js` logs it as an informational off-season notice instead of a critical anomaly.
 - Added regression tests in `tests/pipeline.test.js` verifying end-of-season schedule gap handling while ensuring empty/broken parsers, fetch errors, and dropped active baseline events still trigger critical alerts.
