@@ -1,79 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T03:02:30.063Z",
+  "updatedAt": "2026-12-14T02:33:40.334Z",
   "events": [
-    {
-      "club": "ΠΟΑ",
-      "startDate": "2026-12-05",
-      "endDate": "2026-12-06",
-      "displayDate": "5-6/12",
-      "title": "Λουτρά Σμοκόβου – Βουλγάρα (1683μ.)",
-      "url": "https://poa.gr/index.php/programma/#:~:text=%CE%9B%CE%BF%CF%85%CF%84%CF%81%CE%AC%20%CE%A3%CE%BC%CE%BF%CE%BA%CF%8C%CE%B2%CE%BF%CF%85%20%E2%80%93%20%CE%92%CE%BF%CF%85%CE%BB%CE%B3%CE%AC%CF%81%CE%B1%20(1683%CE%BC.)",
-      "difficulty": "1",
-      "status": "expired",
-      "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-12-07T02:39:30.563Z"
-    },
-    {
-      "club": "ΑΟΣ",
-      "startDate": "2026-12-06",
-      "endDate": "2026-12-06",
-      "displayDate": "6 Δεκε",
-      "title": "Άρμα Πάρνηθας",
-      "url": "https://aos.gr/kyriaki-6-dekemvriou-2026-parnitha-moni-kleiston-arma-spilaio-panos/",
-      "difficulty": "",
-      "status": "expired",
-      "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-12-07T02:39:30.563Z"
-    },
-    {
-      "club": "ΕΟΣ Αθηνών",
-      "startDate": "2026-12-06",
-      "endDate": "2026-12-06",
-      "displayDate": "6/12",
-      "title": "ΟΙΤΗ – Πυρά Ηρακλέους – Καταβόθρες",
-      "url": "https://www.eosathinon.gr/anavaseis/programma/#12-26:~:text=%CE%9F%CE%99%CE%A4%CE%97%20%E2%80%93%20%CE%A0%CF%85%CF%81%CE%AC%20%CE%97%CF%81%CE%B1%CE%BA%CE%BB%CE%AD%CE%BF%CF%85%CF%82%20%E2%80%93%20%CE%9A%CE%B1%CF%84%CE%B1%CE%B2%CF%8C%CE%B8%CF%81%CE%B5%CF%82",
-      "difficulty": "1-2",
-      "status": "expired",
-      "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-12-07T02:39:30.563Z"
-    },
-    {
-      "club": "ΕΟΣ Ηλιούπολης",
-      "startDate": "2026-12-06",
-      "endDate": "2026-12-06",
-      "displayDate": "6/12",
-      "title": "Ελικώνας (Αγ Άννα-Δύο Τσούμπες-Παλιοβούνα)",
-      "url": "https://eosh.gr/expeditions/6-dek-2026-elikonas-kyriaki-megali-loytsa",
-      "difficulty": "2",
-      "status": "cancelled",
-      "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-12-03T13:36:30.723Z"
-    },
-    {
-      "club": "ΕΟΣ Ηλιούπολης",
-      "startDate": "2026-12-06",
-      "endDate": "2026-12-06",
-      "displayDate": "6/12",
-      "title": "Υμηττός (Ηλιούπολη-πλατεία Προσκόπων-μονή Καρέα-κτφ ΕΟΣΗ)",
-      "url": "https://eosh.gr/expeditions/hymettus-ilioupoli-scouts-square-kareas-closter-eosh-refuge",
-      "difficulty": "1",
-      "status": "expired",
-      "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-12-07T02:39:30.563Z"
-    },
-    {
-      "club": "ΕΠΟΣ Φυλής",
-      "startDate": "2026-12-06",
-      "endDate": "2026-12-06",
-      "displayDate": "6/12",
-      "title": "Μαίναλο: Νυμφασία – Μαγούλιανα – Βαλτεσινίκο (διάσχιση τμήματος του mainalon trail)",
-      "url": "https://eposfilis.gr/event/6-12-%ce%bc%ce%b1%ce%af%ce%bd%ce%b1%ce%bb%ce%bf-%ce%b2%ce%b1%ce%bb%cf%84%ce%b5%cf%84%cf%83%ce%af%ce%bd%ce%b9%ce%ba%ce%bf-%ce%bc%ce%b1%ce%b3%ce%bf%cf%8d%ce%bb%ce%b9%ce%b1%ce%bd%ce%b1/",
-      "difficulty": "1, 2",
-      "status": "expired",
-      "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-12-07T02:39:30.563Z"
-    },
     {
       "club": "ΦΟΝΙ",
       "startDate": "2026-12-06",
@@ -106,9 +34,9 @@
       "title": "Αχαϊα: Χελμός, «Χτένια» Ψηλή Κορφή (2.355μ.) διάσχιση κορυφογραμμής (Λίμνη Δόξας – Ψηλή Κορφή – Χτένια – Χιονοδρομικό Κέντρο Καλαβρύτων)",
       "url": "https://eposfilis.gr/event/11-13-12-%ce%b1%cf%87%ce%b1%cf%8a%ce%b1-%cf%87%ce%b5%ce%bb%ce%bc%cf%8c%cf%82-%cf%87%cf%84%ce%ad%ce%bd%ce%b9%ce%b1-%ce%b3%ce%b1%cf%81%ce%b4%ce%af%ce%ba%ce%b9-2-182%ce%bc/",
       "difficulty": "3, 4",
-      "status": "active",
+      "status": "expired",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-11-26T22:33:15.557Z"
+      "lastUpdatedAt": "2026-12-14T02:33:40.334Z"
     },
     {
       "club": "ΦΟΠ",
@@ -118,9 +46,9 @@
       "title": "ΓΚΙΩΝΑ",
       "url": "https://fop.gr/#:~:text=%CE%93%CE%9A%CE%99%CE%A9%CE%9D%CE%91",
       "difficulty": "3",
-      "status": "active",
+      "status": "expired",
       "firstNotifiedAt": "2026-12-05T19:24:20.250Z",
-      "lastUpdatedAt": "2026-12-05T19:24:20.250Z"
+      "lastUpdatedAt": "2026-12-14T02:33:40.334Z"
     },
     {
       "club": "ΑΟΣ",
@@ -130,9 +58,9 @@
       "title": "Μικρή Ζήρεια – Χαράδρα Φλαμπουρίτσας",
       "url": "https://aos.gr/13-12-pezoporia-sti-charadra-tis-flabouritsas-zireia/",
       "difficulty": "1",
-      "status": "active",
+      "status": "expired",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+      "lastUpdatedAt": "2026-12-14T02:33:40.334Z"
     },
     {
       "club": "ΕΟΣ Αθηνών",
@@ -142,9 +70,9 @@
       "title": "ΣΤΕΜΝΙΤΣΑ – ΚΟΡΥΦΗ ΚΛΙΝΙΤΣΑ (1546 μ.)",
       "url": "https://www.eosathinon.gr/anavaseis/programma/#12-26:~:text=%CE%A3%CE%A4%CE%95%CE%9C%CE%9D%CE%99%CE%A4%CE%A3%CE%91%20%E2%80%93%20%CE%9A%CE%9F%CE%A1%CE%A5%CE%A6%CE%97%20%CE%9A%CE%9B%CE%99%CE%9D%CE%99%CE%A4%CE%A3%CE%91%20(1546%20%CE%BC.)",
       "difficulty": "2",
-      "status": "active",
+      "status": "expired",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+      "lastUpdatedAt": "2026-12-14T02:33:40.334Z"
     },
     {
       "club": "ΕΟΣ Ηλιούπολης",
@@ -154,9 +82,9 @@
       "title": "Παρνασσός κυκλική (Πολύδροσος-Αγία Ελεούσα-Ιερό Δήμητρας)",
       "url": "https://eosh.gr/expeditions/parnassus-polydrosos-agia-eleusa-sanctuary-of-demeter-polydrosos-circular",
       "difficulty": "1",
-      "status": "active",
+      "status": "expired",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+      "lastUpdatedAt": "2026-12-14T02:33:40.334Z"
     },
     {
       "club": "ΕΟΣ Ηλιούπολης",
@@ -166,9 +94,9 @@
       "title": "Υμηττός (Καισαριανή-OTE-κεραίες-Καλοπούλα)",
       "url": "https://eosh.gr/expeditions/hymettus-kaisariani-ote-keraies-kalopoula",
       "difficulty": "1+",
-      "status": "active",
+      "status": "expired",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+      "lastUpdatedAt": "2026-12-14T02:33:40.334Z"
     },
     {
       "club": "ΠΟΑ",
@@ -178,9 +106,9 @@
       "title": "Ορεινή Αργολίδα: Βρούστι – Χούνη",
       "url": "https://poa.gr/index.php/programma/#:~:text=%CE%9F%CF%81%CE%B5%CE%B9%CE%BD%CE%AE%20%CE%91%CF%81%CE%B3%CE%BF%CE%BB%CE%AF%CE%B4%CE%B1%3A%20%CE%92%CF%81%CE%BF%CF%8D%CF%83%CF%84%CE%B9%20%E2%80%93%20%CE%A7%CE%BF%CF%8D%CE%BD%CE%B7",
       "difficulty": "1",
-      "status": "active",
+      "status": "expired",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+      "lastUpdatedAt": "2026-12-14T02:33:40.334Z"
     },
     {
       "club": "ΦΟΝΙ",
