@@ -1,19 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T09:35:07.844Z",
+  "updatedAt": "2026-12-14T12:49:25.156Z",
   "events": [
-    {
-      "club": "ΦΟΝΙ",
-      "startDate": "2026-12-06",
-      "endDate": "2026-12-06",
-      "displayDate": "6 Δεκε",
-      "title": "Καμάρι – Παναγία η Κορφιώτισσα",
-      "url": "https://www.foni.org.gr/06-dekemvriou-2026-kamari-panagia-i-korfiotissa/",
-      "difficulty": "1",
-      "status": "expired",
-      "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-12-07T02:39:30.563Z"
-    },
     {
       "club": "ΕΟΣ Αθηνών",
       "startDate": "2026-12-11",
@@ -118,9 +106,9 @@
       "title": "Οι Λόφοι της Αθήνας",
       "url": "https://www.foni.org.gr/13-dekemvriou-2026-pezoporiki-oi-lofoi-tis-athinas/",
       "difficulty": "1, 2",
-      "status": "active",
+      "status": "expired",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+      "lastUpdatedAt": "2026-12-14T12:49:25.156Z"
     },
     {
       "club": "ΦΟΠ",
