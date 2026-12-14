@@ -1569,3 +1569,98 @@ test('regression: global critical anomalies are never misclassified as test aler
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('regression: natural end-of-season schedule gap (0 upcoming + 0 active baseline + valid past events on HTTP 200) stays healthy without masking broken parsers', () => {
+  const today = new Date('2026-12-14');
+  const pastFoniEvents = [
+    { startDate: '2026-12-06', endDate: '2026-12-06', displayDate: '6 Δεκε', title: 'Καμάρι – Παναγία η Κορφιώτισσα', club: 'ΦΟΝΙ', url: 'https://www.foni.org.gr/06-dekemvriou-2026/', difficulty: '1' },
+    { startDate: '2026-12-13', endDate: '2026-12-13', displayDate: '13 Δεκε', title: 'Οι Λόφοι της Αθήνας', club: 'ΦΟΝΙ', url: 'https://www.foni.org.gr/13-dekemvriou-2026/', difficulty: '1, 2' }
+  ];
+
+  // 1. HTTP 200 + 2 valid past events + 0 upcoming in baseline -> healthy off-season (seasonEnded: true)
+  const offSeason = resolveClubEventsWithFallback({
+    club: 'ΦΟΝΙ',
+    parsedList: pastFoniEvents,
+    baselineEvents: pastFoniEvents,
+    anyUrlFailed: false,
+    today
+  });
+  assert.equal(offSeason.status, 'success');
+  assert.equal(offSeason.events.length, 0);
+  assert.equal(offSeason.meta.seasonEnded, true);
+  assert.equal(offSeason.meta.pastParsedCount, 2);
+  assert.equal(offSeason.meta.latestPastDate, '2026-12-13');
+
+  // 2. Broken parser returning 0 total events (even with 0 active baseline) -> MUST STILL be error
+  const brokenParser = resolveClubEventsWithFallback({
+    club: 'ΦΟΝΙ',
+    parsedList: [],
+    baselineEvents: pastFoniEvents,
+    anyUrlFailed: false,
+    today
+  });
+  assert.equal(brokenParser.status, 'error');
+
+  // 3. Fetch failure with only past events and 0 active baseline -> MUST STILL be error
+  const fetchFailed = resolveClubEventsWithFallback({
+    club: 'ΦΟΝΙ',
+    parsedList: pastFoniEvents,
+    baselineEvents: pastFoniEvents,
+    anyUrlFailed: true,
+    today
+  });
+  assert.equal(fetchFailed.status, 'error');
+
+  // 4. detectAnomalies: seasonEnded with 0 upcoming baseline -> healthy + informational warning, 0 critical alerts
+  const dir = makeTempDir();
+  try {
+    const paths = {
+      eventsFile: path.join(dir, 'events.json'),
+      baselineFile: path.join(dir, 'health-baseline.json'),
+      statusFile: path.join(dir, 'status.json'),
+      clubHealthFile: path.join(dir, 'club-health.json'),
+      linkConfigFile: path.join(dir, 'link-config.json'),
+      linksMdFile: path.join(dir, 'LINKS.md'),
+      currentHashesFile: path.join(dir, 'content-hashes.json'),
+      oldHashesFile: path.join(dir, 'content-hashes-old.json'),
+      reportFile: path.join(dir, 'anomaly_report.md')
+    };
+    const fopUpcoming = [
+      { startDate: '2026-12-20', endDate: '2026-12-20', displayDate: '20/12', title: 'Πάρνηθα', club: 'ΦΟΠ', url: 'https://fop.gr/', difficulty: '1' }
+    ];
+    fs.writeFileSync(paths.linkConfigFile, JSON.stringify({
+      'ΦΟΝΙ': ['https://www.foni.org.gr/wp-json/wp/v2/posts?categories=59&per_page=25'],
+      'ΦΟΠ': ['https://fop.gr/']
+    }));
+    fs.writeFileSync(paths.baselineFile, JSON.stringify({ 'ΦΟΝΙ': pastFoniEvents, 'ΦΟΠ': fopUpcoming }));
+    fs.writeFileSync(paths.eventsFile, JSON.stringify(fopUpcoming));
+    fs.writeFileSync(paths.statusFile, JSON.stringify({
+      lastUpdated: '2026-12-14T06:31:38.075Z',
+      logs: [
+        { club: 'ΦΟΝΙ', status: 'success', parsedCount: 0, preservedCount: 0, totalCount: 0, fallback: 'none', fetchFailed: false, seasonEnded: true, pastParsedCount: 2, latestPastDate: '2026-12-13' },
+        { club: 'ΦΟΠ', status: 'success', parsedCount: 1, preservedCount: 0, totalCount: 1, fallback: 'none', fetchFailed: false }
+      ]
+    }));
+
+    const rOk = detectAnomalies({ paths, todayStr: '2026-12-14', nowIso: '2026-12-14T06:31:40.000Z' });
+    assert.equal(rOk.hasCriticalAnomalies, false);
+    assert.equal(rOk.clubHealth.overallStatus, 'healthy');
+    assert.equal(rOk.clubHealth.degradedClubs.length, 0);
+    assert.equal(rOk.clubHealth.clubs['ΦΟΝΙ'].status, 'healthy');
+    assert.equal(rOk.clubHealth.clubs['ΦΟΝΙ'].pastParsedCount, 2);
+    assert.equal(rOk.clubHealth.clubs['ΦΟΝΙ'].latestPastDate, '2026-12-13');
+    assert.ok(rOk.warnings.some(w => w.includes('No Upcoming Events for ΦΟΝΙ')));
+    assert.equal(fs.existsSync(paths.reportFile), false);
+
+    // 5. If baseline STILL had upcoming events for ΦΟΝΙ, seasonEnded must NOT suppress critical alert
+    fs.writeFileSync(paths.baselineFile, JSON.stringify({
+      'ΦΟΝΙ': [{ startDate: '2027-01-10', endDate: '2027-01-10', displayDate: '10/1', title: 'Νέα Εξόρμηση', club: 'ΦΟΝΙ', url: 'https://www.foni.org.gr/new/', difficulty: '1' }],
+      'ΦΟΠ': fopUpcoming
+    }));
+    const rDropped = detectAnomalies({ paths, todayStr: '2026-12-14', nowIso: '2026-12-14T06:35:00.000Z' });
+    assert.equal(rDropped.hasCriticalAnomalies, true);
+    assert.equal(rDropped.clubHealth.clubs['ΦΟΝΙ'].status, 'parser_error');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

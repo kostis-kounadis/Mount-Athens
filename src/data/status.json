@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-14T09:34:36.330Z",
+  "lastUpdated": "2026-12-14T11:41:01.735Z",
   "logs": [
     {
       "club": "ΕΟΣ Αχαρνών",
@@ -38,7 +38,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 84934,
+          "size": 83719,
           "slug": "aos_gr_trechouses-kai-eperchomenes-anavaseis-kai-ekdiloseis"
         },
         {
@@ -54,7 +54,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 809838,
+          "size": 806693,
           "slug": "aos_gr_wp-json-wp-v2-posts_per_page-25"
         },
         {
@@ -104,7 +104,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 170901,
+          "size": 170534,
           "slug": "eosathinon_gr_anavaseis-programma"
         },
         {
@@ -112,7 +112,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 223486,
+          "size": 223119,
           "slug": "eosathinon_gr_anavaseis-anavaseis-exoterikoy"
         }
       ]
@@ -133,21 +133,24 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 378124,
+          "size": 378383,
           "slug": "eosh_gr_api-trips"
         }
       ]
     },
     {
       "club": "ΦΟΝΙ",
-      "status": "error",
-      "details": "Error: 0",
+      "status": "success",
+      "details": "Parsed 0 upcoming events (21 past events, latest 2026-12-13 — awaiting next seasonal schedule)",
       "parsedCount": 0,
       "preservedCount": 0,
       "totalCount": 0,
       "fallback": "none",
       "fetchFailed": false,
       "fetchErrorSummary": null,
+      "seasonEnded": true,
+      "pastParsedCount": 21,
+      "latestPastDate": "2026-12-13",
       "fetch": [
         {
           "url": "https://www.foni.org.gr/wp-json/wp/v2/posts?categories=59&per_page=25",
@@ -196,7 +199,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 130462,
+          "size": 130452,
           "slug": "fop_gr"
         }
       ]

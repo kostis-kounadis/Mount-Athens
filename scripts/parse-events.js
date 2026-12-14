@@ -1961,10 +1961,15 @@ export function sortEventsDeterministically(events) {
   });
 }
 
-export function isValidUpcomingEvent(e, today = TODAY) {
+export function isValidEventRecord(e) {
   if (!e || !e.startDate || !isValidCalendarDate(e.startDate)) return false;
   if (e.endDate && (!isValidCalendarDate(e.endDate) || e.endDate < e.startDate)) return false;
   if (isSchoolTitle(e.title)) return false;
+  return true;
+}
+
+export function isValidUpcomingEvent(e, today = TODAY) {
+  if (!isValidEventRecord(e)) return false;
   const evEndDate = new Date(e.endDate || e.startDate);
   const evStartDate = new Date(e.startDate);
   return evEndDate >= today || evStartDate >= today;
@@ -1984,6 +1989,7 @@ export function resolveClubEventsWithFallback({
   today = TODAY
 }) {
   const validParsed = (parsedList || []).filter(e => isValidUpcomingEvent(e, today));
+  const pastParsed = (parsedList || []).filter(e => isValidEventRecord(e) && !isValidUpcomingEvent(e, today));
   const activeBase = (baselineEvents || []).filter(e => isValidUpcomingEvent(e, today));
 
   if (validParsed.length > 0) {
@@ -2042,6 +2048,27 @@ export function resolveClubEventsWithFallback({
         fallback: 'full'
       },
       warningMsg: `⚠️ [RESILIENCE FALLBACK] ${club} yielded 0 upcoming events (${reason}). Preserving ${activeBase.length} active events from healthy baseline!`
+    };
+  }
+
+  if (!anyUrlFailed && pastParsed.length > 0) {
+    const latestPastDate = pastParsed.reduce((maxDate, ev) => {
+      const d = ev.endDate || ev.startDate;
+      return d > maxDate ? d : maxDate;
+    }, '');
+    return {
+      events: [],
+      status: 'success',
+      countOrError: 0,
+      meta: {
+        parsedCount: 0,
+        pastParsedCount: pastParsed.length,
+        latestPastDate,
+        preservedCount: 0,
+        fallback: 'none',
+        seasonEnded: true
+      },
+      warningMsg: `ℹ️ [NO UPCOMING EVENTS] ${club} fetched OK and parsed ${pastParsed.length} past event(s) (latest: ${latestPastDate}), with 0 upcoming events currently scheduled.`
     };
   }
 
@@ -2116,7 +2143,9 @@ export function main() {
     const logEntry = {
       club,
       status,
-      details: status === 'success' ? `Parsed ${countOrError} events` : `Error: ${countOrError}`,
+      details: meta.seasonEnded
+        ? `Parsed 0 upcoming events (${meta.pastParsedCount} past events, latest ${meta.latestPastDate} — awaiting next seasonal schedule)`
+        : (status === 'success' ? `Parsed ${countOrError} events` : `Error: ${countOrError}`),
       parsedCount,
       preservedCount,
       totalCount: parsedCount + preservedCount,
@@ -2124,6 +2153,12 @@ export function main() {
       fetchFailed,
       fetchErrorSummary
     };
+
+    if (meta.seasonEnded) {
+      logEntry.seasonEnded = true;
+      logEntry.pastParsedCount = meta.pastParsedCount;
+      logEntry.latestPastDate = meta.latestPastDate;
+    }
 
     if (fetchEntries.length > 0) {
       logEntry.fetch = fetchEntries;

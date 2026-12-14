@@ -139,6 +139,9 @@ export function detectAnomalies(options = {}) {
       fallback: log.fallback || (preservedCount > 0 ? (parsedCount > 0 ? 'partial' : 'full') : 'none'),
       fetchFailed,
       fetchErrorSummary: fetchFailed ? buildFetchErrorText(log) : null,
+      seasonEnded: Boolean(log.seasonEnded),
+      pastParsedCount: typeof log.pastParsedCount === 'number' ? log.pastParsedCount : 0,
+      latestPastDate: log.latestPastDate || null,
       details
     };
   }
@@ -239,6 +242,23 @@ export function detectAnomalies(options = {}) {
         preservedCount: clubInfo.preservedCount,
         baselineCount: baseUpcomingCount,
         recommendedAction: 'fix_parser_or_url'
+      };
+    } else if (clubInfo.status === 'success' && clubInfo.seasonEnded && !clubInfo.fetchFailed && baseUpcomingCount === 0) {
+      warnings.push(
+        `- **📅 No Upcoming Events for ${club}:** Source fetched and parsed cleanly (${clubInfo.pastParsedCount} past event(s), latest ${clubInfo.latestPastDate || 'N/A'}), with 0 upcoming hikes scheduled yet (awaiting next seasonal program).`
+      );
+      nextClubsHealth[club] = {
+        status: 'healthy',
+        consecutiveFetchFallbacks: 0,
+        consecutiveFailures: 0,
+        lastHealthyAt: statusTimestamp || nowIso,
+        lastError: null,
+        parsedCount: 0,
+        pastParsedCount: clubInfo.pastParsedCount,
+        latestPastDate: clubInfo.latestPastDate,
+        preservedCount: 0,
+        baselineCount: 0,
+        recommendedAction: null
       };
     } else if (clubInfo.totalCount === 0 || clubInfo.status === 'error') {
       const consecutiveFailures = isSameScrapeRun ? Math.max(1, prevClub.consecutiveFailures || 0) : (prevClub.consecutiveFailures || 0) + 1;
@@ -469,6 +489,8 @@ export function detectAnomalies(options = {}) {
       statusIcon = `🟠 Fallback (${nextClubsHealth[club].consecutiveFetchFallbacks} runs)`;
     } else if (criticalClubs.has(club)) {
       statusIcon = '🚨 Alert';
+    } else if (cStatus === 'healthy' && count === 0 && (nextClubsHealth[club]?.pastParsedCount || 0) > 0) {
+      statusIcon = '✅ Off-season';
     }
     return `| ${club} | ${count} | ${baseCount} | ${statusIcon} | ${earliest} | ${latest} |`;
   });
