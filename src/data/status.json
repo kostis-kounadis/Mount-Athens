@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-13T09:10:03.226Z",
+  "lastUpdated": "2026-12-14T02:33:07.067Z",
   "logs": [
     {
       "club": "ΕΟΣ Αχαρνών",
@@ -25,10 +25,10 @@
     {
       "club": "ΑΟΣ",
       "status": "success",
-      "details": "Parsed 22 events",
-      "parsedCount": 22,
+      "details": "Parsed 20 events",
+      "parsedCount": 20,
       "preservedCount": 0,
-      "totalCount": 22,
+      "totalCount": 20,
       "fallback": "none",
       "fetchFailed": false,
       "fetchErrorSummary": null,
@@ -70,10 +70,10 @@
     {
       "club": "ΠΟΑ",
       "status": "success",
-      "details": "Parsed 15 events",
-      "parsedCount": 15,
+      "details": "Parsed 14 events",
+      "parsedCount": 14,
       "preservedCount": 0,
-      "totalCount": 15,
+      "totalCount": 14,
       "fallback": "none",
       "fetchFailed": false,
       "fetchErrorSummary": null,
@@ -91,10 +91,10 @@
     {
       "club": "ΕΟΣ Αθηνών",
       "status": "success",
-      "details": "Parsed 15 events",
-      "parsedCount": 15,
+      "details": "Parsed 14 events",
+      "parsedCount": 14,
       "preservedCount": 0,
-      "totalCount": 15,
+      "totalCount": 14,
       "fallback": "none",
       "fetchFailed": false,
       "fetchErrorSummary": null,
@@ -112,7 +112,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 223486,
+          "size": 223459,
           "slug": "eosathinon_gr_anavaseis-anavaseis-exoterikoy"
         }
       ]
@@ -120,10 +120,10 @@
     {
       "club": "ΕΟΣ Ηλιούπολης",
       "status": "success",
-      "details": "Parsed 26 events",
-      "parsedCount": 26,
+      "details": "Parsed 24 events",
+      "parsedCount": 24,
       "preservedCount": 0,
-      "totalCount": 26,
+      "totalCount": 24,
       "fallback": "none",
       "fetchFailed": false,
       "fetchErrorSummary": null,
@@ -133,18 +133,18 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 396009,
+          "size": 399134,
           "slug": "eosh_gr_api-trips"
         }
       ]
     },
     {
       "club": "ΦΟΝΙ",
-      "status": "success",
-      "details": "Parsed 1 events",
-      "parsedCount": 1,
+      "status": "error",
+      "details": "Error: 0",
+      "parsedCount": 0,
       "preservedCount": 0,
-      "totalCount": 1,
+      "totalCount": 0,
       "fallback": "none",
       "fetchFailed": false,
       "fetchErrorSummary": null,
@@ -162,10 +162,10 @@
     {
       "club": "ΕΠΟΣ Φυλής",
       "status": "success",
-      "details": "Parsed 25 events",
-      "parsedCount": 25,
+      "details": "Parsed 24 events",
+      "parsedCount": 24,
       "preservedCount": 0,
-      "totalCount": 25,
+      "totalCount": 24,
       "fallback": "none",
       "fetchFailed": false,
       "fetchErrorSummary": null,
@@ -183,10 +183,10 @@
     {
       "club": "ΦΟΠ",
       "status": "success",
-      "details": "Parsed 23 events",
-      "parsedCount": 23,
+      "details": "Parsed 22 events",
+      "parsedCount": 22,
       "preservedCount": 0,
-      "totalCount": 23,
+      "totalCount": 22,
       "fallback": "none",
       "fetchFailed": false,
       "fetchErrorSummary": null,

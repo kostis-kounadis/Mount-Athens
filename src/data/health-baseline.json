@@ -1,15 +1,6 @@
 {
   "ΑΟΣ": [
     {
-      "startDate": "2026-12-13",
-      "endDate": "2026-12-13",
-      "displayDate": "13 Δεκε",
-      "title": "Μικρή Ζήρεια – Χαράδρα Φλαμπουρίτσας",
-      "club": "ΑΟΣ",
-      "url": "https://aos.gr/13-12-pezoporia-sti-charadra-tis-flabouritsas-zireia/",
-      "difficulty": "1"
-    },
-    {
       "startDate": "2026-12-20",
       "endDate": "2026-12-20",
       "displayDate": "20 Δεκε",
@@ -174,15 +165,6 @@
   ],
   "ΠΟΑ": [
     {
-      "startDate": "2026-12-13",
-      "endDate": "2026-12-13",
-      "displayDate": "13/12",
-      "title": "Ορεινή Αργολίδα: Βρούστι – Χούνη",
-      "club": "ΠΟΑ",
-      "url": "https://poa.gr/index.php/programma/#:~:text=%CE%9F%CF%81%CE%B5%CE%B9%CE%BD%CE%AE%20%CE%91%CF%81%CE%B3%CE%BF%CE%BB%CE%AF%CE%B4%CE%B1%3A%20%CE%92%CF%81%CE%BF%CF%8D%CF%83%CF%84%CE%B9%20%E2%80%93%20%CE%A7%CE%BF%CF%8D%CE%BD%CE%B7",
-      "difficulty": "1"
-    },
-    {
       "startDate": "2026-12-20",
       "endDate": "2026-12-20",
       "displayDate": "20/12",
@@ -301,15 +283,6 @@
     }
   ],
   "ΕΠΟΣ Φυλής": [
-    {
-      "startDate": "2026-12-12",
-      "endDate": "2026-12-13",
-      "displayDate": "12-13/12",
-      "title": "Αχαϊα: Χελμός, «Χτένια» Ψηλή Κορφή (2.355μ.) διάσχιση κορυφογραμμής (Λίμνη Δόξας – Ψηλή Κορφή – Χτένια – Χιονοδρομικό Κέντρο Καλαβρύτων)",
-      "club": "ΕΠΟΣ Φυλής",
-      "url": "https://eposfilis.gr/event/11-13-12-%ce%b1%cf%87%ce%b1%cf%8a%ce%b1-%cf%87%ce%b5%ce%bb%ce%bc%cf%8c%cf%82-%cf%87%cf%84%ce%ad%ce%bd%ce%b9%ce%b1-%ce%b3%ce%b1%cf%81%ce%b4%ce%af%ce%ba%ce%b9-2-182%ce%bc/",
-      "difficulty": "3, 4"
-    },
     {
       "startDate": "2026-12-19",
       "endDate": "2026-12-19",
@@ -711,15 +684,6 @@
   ],
   "ΦΟΠ": [
     {
-      "startDate": "2026-12-12",
-      "endDate": "2026-12-13",
-      "displayDate": "12-13/12",
-      "title": "ΓΚΙΩΝΑ",
-      "club": "ΦΟΠ",
-      "url": "https://fop.gr/#:~:text=%CE%93%CE%9A%CE%99%CE%A9%CE%9D%CE%91",
-      "difficulty": "3"
-    },
-    {
       "startDate": "2026-12-20",
       "endDate": "2026-12-20",
       "displayDate": "20/12",
@@ -920,15 +884,6 @@
   ],
   "ΕΟΣ Αθηνών": [
     {
-      "startDate": "2026-12-13",
-      "endDate": "2026-12-13",
-      "displayDate": "13/12",
-      "title": "ΣΤΕΜΝΙΤΣΑ – ΚΟΡΥΦΗ ΚΛΙΝΙΤΣΑ (1546 μ.)",
-      "club": "ΕΟΣ Αθηνών",
-      "url": "https://www.eosathinon.gr/anavaseis/programma/#12-26:~:text=%CE%A3%CE%A4%CE%95%CE%9C%CE%9D%CE%99%CE%A4%CE%A3%CE%91%20%E2%80%93%20%CE%9A%CE%9F%CE%A1%CE%A5%CE%A6%CE%97%20%CE%9A%CE%9B%CE%99%CE%9D%CE%99%CE%A4%CE%A3%CE%91%20(1546%20%CE%BC.)",
-      "difficulty": "2"
-    },
-    {
       "startDate": "2026-12-19",
       "endDate": "2026-12-28",
       "displayDate": "19/12 - 28/12",
@@ -1056,24 +1011,6 @@
     }
   ],
   "ΕΟΣ Ηλιούπολης": [
-    {
-      "startDate": "2026-12-13",
-      "endDate": "2026-12-13",
-      "displayDate": "13/12",
-      "title": "Παρνασσός κυκλική (Πολύδροσος-Αγία Ελεούσα-Ιερό Δήμητρας)",
-      "club": "ΕΟΣ Ηλιούπολης",
-      "url": "https://eosh.gr/expeditions/parnassus-polydrosos-agia-eleusa-sanctuary-of-demeter-polydrosos-circular",
-      "difficulty": "1"
-    },
-    {
-      "startDate": "2026-12-13",
-      "endDate": "2026-12-13",
-      "displayDate": "13/12",
-      "title": "Υμηττός (Καισαριανή-OTE-κεραίες-Καλοπούλα)",
-      "club": "ΕΟΣ Ηλιούπολης",
-      "url": "https://eosh.gr/expeditions/hymettus-kaisariani-ote-keraies-kalopoula",
-      "difficulty": "1+"
-    },
     {
       "startDate": "2026-12-16",
       "endDate": "2026-12-16",
