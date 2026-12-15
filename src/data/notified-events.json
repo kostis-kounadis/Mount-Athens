@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T08:47:27.560Z",
+  "updatedAt": "2026-12-15T15:29:45.035Z",
   "events": [
     {
       "club": "ΕΟΣ Αθηνών",
@@ -1467,6 +1467,18 @@
       "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
     },
     {
+      "club": "ΕΠΟΣ Φυλής",
+      "startDate": "2027-03-28",
+      "endDate": "2027-03-28",
+      "displayDate": "28/3",
+      "title": "Κορινθία: Ακροκόρινθος (575μ.), Κάστρο Πεντεσκούφι (476μ.), Αρχαία Κόρινθος, Λουτρό της Αφροδίτης",
+      "url": "https://eposfilis.gr/event/%ce%ba%ce%bf%cf%81%ce%b9%ce%bd%ce%b8%ce%af%ce%b1-%ce%b1%ce%ba%cf%81%ce%bf%ce%ba%cf%8c%cf%81%ce%b9%ce%bd%ce%b8%ce%bf%cf%82-575%ce%bc-%ce%ba%ce%ac%cf%83%cf%84%cf%81%ce%bf-%cf%80%ce%b5%ce%bd%cf%84/",
+      "difficulty": "1",
+      "status": "active",
+      "firstNotifiedAt": "2026-12-15T15:29:45.035Z",
+      "lastUpdatedAt": "2026-12-15T15:29:45.035Z"
+    },
+    {
       "club": "ΦΟΠ",
       "startDate": "2027-03-28",
       "endDate": "2027-03-28",
@@ -1695,6 +1707,18 @@
       "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
     },
     {
+      "club": "ΕΠΟΣ Φυλής",
+      "startDate": "2027-04-25",
+      "endDate": "2027-04-25",
+      "displayDate": "25/4",
+      "title": "Λαυρεωτική: Αρχαίο Θέατρο Θορικού – Ναός Δήμητρας και Κόρης – Λόφος Βελατούρι (κυκλική πορεία)",
+      "url": "https://eposfilis.gr/event/%ce%bb%ce%b1%cf%85%cf%81%ce%b5%cf%89%cf%84%ce%b9%ce%ba%ce%ae-%ce%b1%cf%81%cf%87%ce%b1%ce%af%ce%bf-%ce%b8%ce%ad%ce%b1%cf%84%cf%81%ce%bf-%ce%b8%ce%bf%cf%81%ce%b9%ce%ba%ce%bf%cf%8d-%ce%bd/",
+      "difficulty": "1",
+      "status": "active",
+      "firstNotifiedAt": "2026-12-15T15:29:45.035Z",
+      "lastUpdatedAt": "2026-12-15T15:29:45.035Z"
+    },
+    {
       "club": "ΠΟΑ",
       "startDate": "2027-04-25",
       "endDate": "2027-04-25",
@@ -1711,12 +1735,12 @@
       "startDate": "2027-04-29",
       "endDate": "2027-05-03",
       "displayDate": "29/4 - 3/5",
-      "title": "ΠΑΣΧΑ ΧΙΟΣ: (από Παρασκευή έως Πέμπτη (6 ημέρες) ή από Παρασκευή έως Κυριακή (9 ημέρες)",
-      "url": "https://eposfilis.gr/event/%cf%80%ce%b1%cf%83%cf%87%ce%b1-%cf%87%ce%b9%ce%bf%cf%82-%ce%b1%cf%80%cf%8c-%cf%80%ce%b1%cf%81%ce%b1%cf%83%ce%ba%ce%b5%cf%85%ce%ae-%ce%ad%cf%89%cf%82-%cf%80%ce%ad%ce%bc%cf%80%cf%84%ce%b7-6/",
-      "difficulty": "1, 2",
+      "title": "ΧΙΟΣ- Μ.Πέμπτη έως και Δευτέρα του Πάσχα πεζοπορίες και αναβάσεις",
+      "url": "https://eposfilis.gr/event/%cf%87%ce%b9%ce%bf%cf%82-%ce%bc-%cf%80%ce%ad%ce%bc%cf%80%cf%84%ce%b7-%ce%ad%cf%89%cf%82-%ce%ba%ce%b1%ce%b9-%ce%b4%ce%b5%cf%85%cf%84%ce%ad%cf%81%ce%b1-%cf%84%ce%bf%cf%85-%cf%80%ce%ac%cf%83%cf%87%ce%b1/",
+      "difficulty": "",
       "status": "active",
       "firstNotifiedAt": "2026-12-14T09:35:07.844Z",
-      "lastUpdatedAt": "2026-12-14T09:35:07.844Z"
+      "lastUpdatedAt": "2026-12-15T15:29:45.035Z"
     },
     {
       "club": "ΠΟΑ",
