@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-14T11:41:01.735Z",
+  "lastUpdated": "2026-12-15T08:46:56.969Z",
   "logs": [
     {
       "club": "ΕΟΣ Αχαρνών",
@@ -38,7 +38,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 83719,
+          "size": 83660,
           "slug": "aos_gr_trechouses-kai-eperchomenes-anavaseis-kai-ekdiloseis"
         },
         {
@@ -46,7 +46,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 102173,
+          "size": 101990,
           "slug": "aos_gr_programma-exormiseon-ianouarios-2026-septemvrios-2026"
         },
         {
@@ -54,7 +54,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 806693,
+          "size": 858483,
           "slug": "aos_gr_wp-json-wp-v2-posts_per_page-25"
         },
         {
@@ -62,7 +62,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 76028,
+          "size": 76091,
           "slug": "aos_gr_programma-exormiseon-2027"
         }
       ]
@@ -70,10 +70,10 @@
     {
       "club": "ΠΟΑ",
       "status": "success",
-      "details": "Parsed 14 events",
-      "parsedCount": 14,
+      "details": "Parsed 44 events",
+      "parsedCount": 44,
       "preservedCount": 0,
-      "totalCount": 14,
+      "totalCount": 44,
       "fallback": "none",
       "fetchFailed": false,
       "fetchErrorSummary": null,
@@ -83,7 +83,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 168736,
+          "size": 213709,
           "slug": "poa_gr_index_php-programma"
         }
       ]
@@ -104,7 +104,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 170534,
+          "size": 171002,
           "slug": "eosathinon_gr_anavaseis-programma"
         },
         {
@@ -112,7 +112,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 223119,
+          "size": 223486,
           "slug": "eosathinon_gr_anavaseis-anavaseis-exoterikoy"
         }
       ]
@@ -133,7 +133,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 378383,
+          "size": 378973,
           "slug": "eosh_gr_api-trips"
         }
       ]
@@ -199,7 +199,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 130452,
+          "size": 130463,
           "slug": "fop_gr"
         }
       ]
