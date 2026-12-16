@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-16T05:06:13.649Z",
+  "lastUpdated": "2026-12-16T09:33:05.071Z",
   "logs": [
     {
       "club": "ΕΟΣ Αχαρνών",
@@ -54,7 +54,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 858520,
+          "size": 858522,
           "slug": "aos_gr_wp-json-wp-v2-posts_per_page-25"
         },
         {
@@ -69,50 +69,50 @@
     },
     {
       "club": "ΠΟΑ",
-      "status": "success",
-      "details": "Parsed 44 events",
-      "parsedCount": 44,
-      "preservedCount": 0,
-      "totalCount": 44,
-      "fallback": "none",
-      "fetchFailed": false,
-      "fetchErrorSummary": null,
+      "status": "warning",
+      "details": "Error: 0 parsed (bot challenge/network error) - preserved 43 healthy events",
+      "parsedCount": 0,
+      "preservedCount": 43,
+      "totalCount": 43,
+      "fallback": "full",
+      "fetchFailed": true,
+      "fetchErrorSummary": "HTTP 403 (Cloudflare / anti-bot)",
       "fetch": [
         {
           "url": "https://poa.gr/index.php/programma/",
-          "success": true,
-          "status": "OK",
-          "code": 200,
-          "size": 214920,
+          "success": false,
+          "status": "Cloudflare / Anti-bot Challenge Detected",
+          "code": 403,
+          "size": 0,
           "slug": "poa_gr_index_php-programma"
         }
       ]
     },
     {
       "club": "ΕΟΣ Αθηνών",
-      "status": "success",
-      "details": "Parsed 14 events",
-      "parsedCount": 14,
-      "preservedCount": 0,
+      "status": "warning",
+      "details": "Error: 0 parsed (bot challenge/network error) - preserved 14 healthy events",
+      "parsedCount": 0,
+      "preservedCount": 14,
       "totalCount": 14,
-      "fallback": "none",
-      "fetchFailed": false,
-      "fetchErrorSummary": null,
+      "fallback": "full",
+      "fetchFailed": true,
+      "fetchErrorSummary": "HTTP 403 (Cloudflare / anti-bot)",
       "fetch": [
         {
           "url": "https://www.eosathinon.gr/anavaseis/programma/",
-          "success": true,
-          "status": "OK",
-          "code": 200,
-          "size": 171002,
+          "success": false,
+          "status": "Cloudflare / Anti-bot Challenge Detected",
+          "code": 403,
+          "size": 0,
           "slug": "eosathinon_gr_anavaseis-programma"
         },
         {
           "url": "https://www.eosathinon.gr/anavaseis/anavaseis-exoterikoy/",
-          "success": true,
-          "status": "OK",
-          "code": 200,
-          "size": 223486,
+          "success": false,
+          "status": "Cloudflare / Anti-bot Challenge Detected",
+          "code": 403,
+          "size": 0,
           "slug": "eosathinon_gr_anavaseis-anavaseis-exoterikoy"
         }
       ]
@@ -133,31 +133,28 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 378998,
+          "size": 378996,
           "slug": "eosh_gr_api-trips"
         }
       ]
     },
     {
       "club": "ΦΟΝΙ",
-      "status": "success",
-      "details": "Parsed 0 upcoming events (21 past events, latest 2026-12-13 — awaiting next seasonal schedule)",
+      "status": "error",
+      "details": "Error: 0",
       "parsedCount": 0,
       "preservedCount": 0,
       "totalCount": 0,
       "fallback": "none",
-      "fetchFailed": false,
-      "fetchErrorSummary": null,
-      "seasonEnded": true,
-      "pastParsedCount": 21,
-      "latestPastDate": "2026-12-13",
+      "fetchFailed": true,
+      "fetchErrorSummary": "HTTP 403 (Cloudflare / anti-bot)",
       "fetch": [
         {
           "url": "https://www.foni.org.gr/wp-json/wp/v2/posts?categories=59&per_page=25",
-          "success": true,
-          "status": "OK",
-          "code": 200,
-          "size": 682071,
+          "success": false,
+          "status": "Cloudflare / Anti-bot Challenge Detected",
+          "code": 403,
+          "size": 0,
           "slug": "foni_org_gr_wp-json-wp-v2-posts_categories-59-per_page-25"
         }
       ]
@@ -199,7 +196,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 130458,
+          "size": 130464,
           "slug": "fop_gr"
         }
       ]
