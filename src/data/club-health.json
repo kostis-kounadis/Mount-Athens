@@ -1,28 +1,19 @@
 {
   "version": 1,
-  "lastRunAt": "2026-12-16T09:33:07.214Z",
-  "lastProcessedStatusTimestamp": "2026-12-16T09:33:05.071Z",
+  "lastRunAt": "2026-12-16T12:46:49.690Z",
+  "lastProcessedStatusTimestamp": "2026-12-16T12:46:49.605Z",
   "baselineAcceptedForTimestamp": null,
-  "overallStatus": "critical",
-  "hasCriticalAnomalies": true,
-  "degradedClubs": [
-    "ΕΟΣ Αθηνών",
-    "ΠΟΑ",
-    "ΦΟΝΙ"
-  ],
-  "transientFallbackClubs": [
-    "ΕΟΣ Αθηνών",
-    "ΠΟΑ"
-  ],
-  "criticalClubs": [
-    "ΦΟΝΙ"
-  ],
+  "overallStatus": "healthy",
+  "hasCriticalAnomalies": false,
+  "degradedClubs": [],
+  "transientFallbackClubs": [],
+  "criticalClubs": [],
   "clubs": {
     "ΑΟΣ": {
       "status": "healthy",
       "consecutiveFetchFallbacks": 0,
       "consecutiveFailures": 0,
-      "lastHealthyAt": "2026-12-16T09:33:05.071Z",
+      "lastHealthyAt": "2026-12-16T12:46:49.605Z",
       "lastError": null,
       "parsedCount": 20,
       "preservedCount": 0,
@@ -30,21 +21,21 @@
       "recommendedAction": null
     },
     "ΕΟΣ Αθηνών": {
-      "status": "transient_fallback",
-      "consecutiveFetchFallbacks": 1,
-      "consecutiveFailures": 1,
-      "lastHealthyAt": "2026-12-16T05:06:13.649Z",
-      "lastError": "HTTP 403 (Cloudflare / anti-bot)",
-      "parsedCount": 0,
-      "preservedCount": 14,
+      "status": "healthy",
+      "consecutiveFetchFallbacks": 0,
+      "consecutiveFailures": 0,
+      "lastHealthyAt": "2026-12-16T12:46:49.605Z",
+      "lastError": null,
+      "parsedCount": 14,
+      "preservedCount": 0,
       "baselineCount": 14,
-      "recommendedAction": "wait_next_run"
+      "recommendedAction": null
     },
     "ΕΟΣ Αχαρνών": {
       "status": "healthy",
       "consecutiveFetchFallbacks": 0,
       "consecutiveFailures": 0,
-      "lastHealthyAt": "2026-12-16T09:33:05.071Z",
+      "lastHealthyAt": "2026-12-16T12:46:49.605Z",
       "lastError": null,
       "parsedCount": 22,
       "preservedCount": 0,
@@ -55,7 +46,7 @@
       "status": "healthy",
       "consecutiveFetchFallbacks": 0,
       "consecutiveFailures": 0,
-      "lastHealthyAt": "2026-12-16T09:33:05.071Z",
+      "lastHealthyAt": "2026-12-16T12:46:49.605Z",
       "lastError": null,
       "parsedCount": 24,
       "preservedCount": 0,
@@ -66,7 +57,7 @@
       "status": "healthy",
       "consecutiveFetchFallbacks": 0,
       "consecutiveFailures": 0,
-      "lastHealthyAt": "2026-12-16T09:33:05.071Z",
+      "lastHealthyAt": "2026-12-16T12:46:49.605Z",
       "lastError": null,
       "parsedCount": 30,
       "preservedCount": 0,
@@ -74,32 +65,34 @@
       "recommendedAction": null
     },
     "ΠΟΑ": {
-      "status": "transient_fallback",
-      "consecutiveFetchFallbacks": 1,
-      "consecutiveFailures": 1,
-      "lastHealthyAt": "2026-12-16T05:06:13.649Z",
-      "lastError": "HTTP 403 (Cloudflare / anti-bot)",
-      "parsedCount": 0,
-      "preservedCount": 43,
+      "status": "healthy",
+      "consecutiveFetchFallbacks": 0,
+      "consecutiveFailures": 0,
+      "lastHealthyAt": "2026-12-16T12:46:49.605Z",
+      "lastError": null,
+      "parsedCount": 44,
+      "preservedCount": 0,
       "baselineCount": 43,
-      "recommendedAction": "wait_next_run"
+      "recommendedAction": null
     },
     "ΦΟΝΙ": {
-      "status": "data_loss",
-      "consecutiveFetchFallbacks": 1,
-      "consecutiveFailures": 1,
-      "lastHealthyAt": "2026-12-16T05:06:13.649Z",
-      "lastError": "HTTP 403 (Cloudflare / anti-bot)",
+      "status": "healthy",
+      "consecutiveFetchFallbacks": 0,
+      "consecutiveFailures": 0,
+      "lastHealthyAt": "2026-12-16T12:46:49.605Z",
+      "lastError": null,
       "parsedCount": 0,
+      "pastParsedCount": 21,
+      "latestPastDate": "2026-12-13",
       "preservedCount": 0,
       "baselineCount": 0,
-      "recommendedAction": "local_self_heal"
+      "recommendedAction": null
     },
     "ΦΟΠ": {
       "status": "healthy",
       "consecutiveFetchFallbacks": 0,
       "consecutiveFailures": 0,
-      "lastHealthyAt": "2026-12-16T09:33:05.071Z",
+      "lastHealthyAt": "2026-12-16T12:46:49.605Z",
       "lastError": null,
       "parsedCount": 22,
       "preservedCount": 0,
