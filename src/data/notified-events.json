@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T08:03:29.032Z",
+  "updatedAt": "2026-12-17T17:16:32.833Z",
   "events": [
     {
       "club": "ΕΟΣ Αθηνών",
@@ -1246,9 +1246,9 @@
       "title": "Κουβαράς: Κυκλική ανάβαση στη Μαυρηνόρα (405μ.) από τη Μονή Μεταμορφώσεως Σωτήρος",
       "url": "https://eposfilis.gr/event/%ce%ba%ce%bf%cf%85%ce%b2%ce%b1%cf%81%ce%ac%cf%82-%ce%ba%cf%85%ce%ba%ce%bb%ce%b9%ce%ba%ce%ae-%ce%b1%ce%bd%ce%ac%ce%b2%ce%b1%cf%83%ce%b7-%cf%83%cf%84%ce%b7-%ce%bc%ce%b1%cf%85%cf%81%ce%b7%ce%bd%cf%8c/",
       "difficulty": "1+",
-      "status": "active",
+      "status": "cancelled",
       "firstNotifiedAt": "2026-12-14T09:35:07.844Z",
-      "lastUpdatedAt": "2026-12-14T09:35:07.844Z"
+      "lastUpdatedAt": "2026-12-17T17:16:32.833Z"
     },
     {
       "club": "ΕΠΟΣ Φυλής",
