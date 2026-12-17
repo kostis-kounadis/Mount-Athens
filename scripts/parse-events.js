@@ -3,6 +3,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import * as cheerio from 'cheerio';
 import { isDedicatedEventUrl, normalizeUrl, isValidCalendarDate } from './lib/event-utils.js';
+import { getSlug } from './fetch-raw.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -517,31 +518,84 @@ function parseEosAcharnon() {
 // ----------------------------------------------------
 // PARSER: AOS (Multi-file & HTML URL Mapper)
 // ----------------------------------------------------
-function parseAos() {
-  const urlMap = {};
+export function extractAosDifficulty(textOrHtml, isHtml = false) {
+  if (!textOrHtml) return '';
+  const text = isHtml ? cheerio.load(textOrHtml).text().replace(/\s+/g, ' ') : textOrHtml;
+  const matches = [
+    ...text.matchAll(
+      /(?:Β\.?\s*Δ\.?|Βαθμ[οό]ς\s+Δυσκολ[ιί]ας)\s*[:=.]?\s*([1-6]\+?(?!\d)(?:\s*(?:\([^)]*\)\s*)?(?:\/|ή|&|-)\s*[1-6]\+?(?!\d))*)/gi
+    )
+  ];
+  if (matches.length === 0) return '';
+  const order = ['1', '1+', '2', '2+', '3', '3+', '4', '4+', '5', '5+', '6', '6+'];
+  const grades = new Set();
+  for (const m of matches) {
+    const tokens = m[1]
+      .replace(/\([^)]*\)/g, ' ')
+      .split(/\/|ή|&|-/)
+      .map(t => t.trim())
+      .filter(Boolean);
+    tokens.forEach(t => grades.add(t));
+  }
+  return Array.from(grades).sort((a, b) => order.indexOf(a) - order.indexOf(b)).join(', ');
+}
+
+function isAosWordMonthDateLine(line) {
+  const lineNoDays = line
+    .replace(/(Δευτέρα|Τρίτη|Τετάρτη|Πέμπτη|Παρασκευή|Σάββατο|Κυριακή|δευτερα|τριτη|τεταρτη|πεμπτη|παρασκευη|σαββατο|κυριακη)/gi, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  const isRange = /^(\d+)(?:\s*[-–—]\s*\d+)*(?:\s*[-–—&,]\s*|\s+)(\d+)\s+([Α-Ωα-ωίϊΐόάέύώήώ]+)(?:\s+(\d{4}))?$/i.test(lineNoDays);
+  const isSingle = /^(\d+)\s+([Α-Ωα-ωίϊΐόάέύώήώ]+)(?:\s+(\d{4}))?$/i.test(lineNoDays);
+  const isMultiMonth = /^(\d+)\s+([Α-Ωα-ωίϊΐόάέύώήώ]+)\s+(?:έως|εως|[-–—&]|και)\s+(\d+)\s+([Α-Ωα-ωίϊΐόάέύώήώ]+)(?:\s+(\d{4}))?$/i.test(lineNoDays);
+  return isRange || isSingle || isMultiMonth;
+}
+
+function isAosMonthHeader(line) {
+  const words = line.trim().split(/\s+/);
+  if (words.length === 1) return Boolean(parseGreekMonth(words[0]));
+  if (words.length === 2 && /^\d{4}$/.test(words[1])) return Boolean(parseGreekMonth(words[0]));
+  return false;
+}
+
+function isAosBlockBoundary(line) {
+  return (
+    /^\d+(?:-\d+)*\/\d+/.test(line) ||
+    isAosWordMonthDateLine(line) ||
+    isAosMonthHeader(line) ||
+    /^\d{4}-\d{2}-\d{2}$/.test(line) ||
+    /^Ετικ[εέ]τες/i.test(line)
+  );
+}
+
+function collectAosBlockLines(lines, dateLineIndex, contentStartIndex = dateLineIndex + 1, initialLines = [lines[dateLineIndex]], maxLines = 35) {
+  const blockLines = [...initialLines];
+  for (let k = contentStartIndex; k <= Math.min(dateLineIndex + maxLines, lines.length - 1); k++) {
+    const nextL = lines[k].trim();
+    if (!nextL) continue;
+    if (isAosBlockBoundary(nextL)) break;
+    blockLines.push(nextL);
+  }
+  return blockLines;
+}
+
+export function parseAos(aosUrls = [], inputDir = INPUT_DIR) {
+  const globalUrlMap = {};
+  const fileUrlMaps = {};
   const dateUrlMap = {};
   const urlDifficultyMap = {};
   const events = [];
   const defaultUrl = 'https://aos.gr/trechouses-kai-eperchomenes-anavaseis-kai-ekdiloseis/';
-  const aosHtmlFiles = fs.readdirSync(INPUT_DIR).filter(f => f.startsWith('aos_gr_') && f.endsWith('.html'));
-
-  const extractAosDifficulty = (textOrHtml, isHtml = false) => {
-    if (!textOrHtml) return '';
-    const text = isHtml ? cheerio.load(textOrHtml).text().replace(/\s+/g, ' ') : textOrHtml;
-    const matches = [...text.matchAll(/(?:Β\.?\s*Δ\.?|Βαθμ[οό]ς\s+Δυσκολ[ιί]ας)\s*[:=.]?\s*([1-6]\+?(?:\s*(?:\/|ή|&|-)\s*[1-6]\+?)*)/gi)];
-    if (matches.length === 0) return '';
-    const order = ['1', '1+', '2', '2+', '3', '3+', '4', '4+', '5', '5+', '6', '6+'];
-    const grades = new Set();
-    for (const m of matches) {
-      const tokens = m[1].split(/\/|ή|&|-/).map(t => t.trim()).filter(Boolean);
-      tokens.forEach(t => grades.add(t));
-    }
-    return Array.from(grades).sort((a, b) => order.indexOf(a) - order.indexOf(b)).join(', ');
-  };
+  const slugToUrl = {};
+  for (const u of (aosUrls || [])) {
+    slugToUrl[getSlug(u)] = u;
+  }
+  const aosHtmlFiles = fs.readdirSync(inputDir).filter(f => f.startsWith('aos_gr_') && f.endsWith('.html'));
 
   // Pre-load sub-link difficulties from AOS WordPress REST API posts if available
   for (const htmlFile of aosHtmlFiles.filter(f => f.includes('wp-json-wp-v2-posts'))) {
-    const filePath = path.join(INPUT_DIR, htmlFile);
+    const filePath = path.join(inputDir, htmlFile);
     if (!fs.existsSync(filePath)) continue;
     try {
       const rawContent = fs.readFileSync(filePath, 'utf-8').trim();
@@ -571,9 +625,12 @@ function parseAos() {
     });
 
   for (const file of orderedAosHtmlFiles) {
-    const filePath = path.join(INPUT_DIR, file);
+    const filePath = path.join(inputDir, file);
     if (!fs.existsSync(filePath)) continue;
 
+    const baseName = file.replace(/\.html$/, '');
+    const isCurrentPage = baseName.includes('trechouses');
+    const targetUrlMap = isCurrentPage ? globalUrlMap : (fileUrlMaps[baseName] ??= {});
     const html = fs.readFileSync(filePath, 'utf-8');
     const $ = cheerio.load(html);
 
@@ -607,8 +664,8 @@ function parseAos() {
       if (!title || title.length < 3 || isPlaceholderTitle(title)) return;
 
       if (href) {
-        urlMap[title] = href;
-        if (h2Text) urlMap[h2Text] = href;
+        targetUrlMap[title] = href;
+        if (h2Text) targetUrlMap[h2Text] = href;
         dateUrlMap[parsedDate.startDate] = dateUrlMap[parsedDate.startDate] || href;
       }
 
@@ -618,12 +675,13 @@ function parseAos() {
         displayDate: parsedDate.displayDate,
         title,
         club: 'ΑΟΣ',
-        url: href || matchTitleToUrl(title, urlMap, defaultUrl),
+        url: href || matchTitleToUrl(title, targetUrlMap, slugToUrl[baseName] || defaultUrl),
         difficulty: ''
       });
     });
 
     // 2. Build urlMap across headings/strong paragraphs for annual program tables
+    // Scoped per file (unless trechouses) so 2026 post links cannot match 2027 events.
     let lastSeenTitle = '';
     $('*').each((i, el) => {
       const tagName = el.tagName.toLowerCase();
@@ -641,7 +699,7 @@ function parseAos() {
           const cleanText = stripGreekAccents(text);
           if (cleanText.includes('λεπτομερειες') || cleanText.includes('δηλωση') || cleanText.includes('πατηστε') || cleanText.includes('details')) {
             if (lastSeenTitle) {
-              urlMap[lastSeenTitle] = href;
+              targetUrlMap[lastSeenTitle] = href;
             }
           }
         }
@@ -649,12 +707,16 @@ function parseAos() {
     });
   }
 
-  const aosTxtFiles = fs.readdirSync(INPUT_DIR).filter(f => f.startsWith('aos_gr_') && f.endsWith('.txt'));
+  const aosTxtFiles = fs.readdirSync(inputDir)
+    .filter(f => f.startsWith('aos_gr_') && f.endsWith('.txt') && !f.includes('wp-json-wp-v2-posts'));
 
   for (const txtFile of aosTxtFiles) {
-    const txtPath = path.join(INPUT_DIR, txtFile);
+    const txtPath = path.join(inputDir, txtFile);
     if (!fs.existsSync(txtPath)) continue;
 
+    const baseName = txtFile.replace(/\.txt$/, '');
+    const fileDefaultUrl = slugToUrl[baseName] || defaultUrl;
+    const activeUrlMap = { ...globalUrlMap, ...(fileUrlMaps[baseName] || {}) };
     const content = fs.readFileSync(txtPath, 'utf-8');
     const lines = content.split('\n');
 
@@ -773,16 +835,11 @@ function parseAos() {
         cleanTitle = cleanTitle.split('Αρχηγοί')[0].trim();
         cleanTitle = cleanTitle.replace(/^[–\-:\s]+|[–\-:\s]+$/g, '').trim();
 
-        const blockLines = [lines[i]];
-        for (let k = i + 1; k <= Math.min(i + 35, lines.length - 1); k++) {
-          const nextL = lines[k].trim();
-          if (/^\d+[\/\-]/.test(nextL) || parseGreekMonth(nextL)) break;
-          blockLines.push(nextL);
-        }
+        const blockLines = collectAosBlockLines(lines, i, i + 1, [lines[i]]);
         let difficulty = extractAosDifficulty(blockLines.join(' '), false);
 
         if (cleanTitle && cleanTitle.length >= 3 && !isPlaceholderTitle(cleanTitle) && !/^\d+η\s+ημ[εέ]ρα/i.test(cleanTitle)) {
-          const matchedUrl = matchTitleToUrl(cleanTitle, urlMap, defaultUrl);
+          const matchedUrl = matchTitleToUrl(cleanTitle, activeUrlMap, fileDefaultUrl);
           const cleanHref = (matchedUrl || '').replace(/\/$/, '');
           if (!difficulty && urlDifficultyMap[cleanHref]) {
             difficulty = urlDifficultyMap[cleanHref];
@@ -800,31 +857,29 @@ function parseAos() {
         continue;
       }
 
-      // Word-month date lines (e.g. "12-14 Ιουνίου 2026", "Κυριακή 22 Νοεμβρίου 2026", "Σάββατο 14 Κυριακή 15 Νοεμβρίου 2026")
-      const lineNoDays = line
-        .replace(/(Δευτέρα|Τρίτη|Τετάρτη|Πέμπτη|Παρασκευή|Σάββατο|Κυριακή|δευτερα|τριτη|τεταρτη|πεμπτη|παρασκευη|σαββατο|κυριακη)/gi, '')
-        .replace(/\s+/g, ' ')
-        .trim();
-
-      const isRange = /^(\d+)(?:\s*[-–—]\s*\d+)*(?:\s*[-–—&,]\s*|\s+)(\d+)\s+([Α-Ωα-ωίϊΐόάέύώήώ]+)(?:\s+(\d{4}))?$/i.test(lineNoDays);
-      const isSingle = /^(\d+)\s+([Α-Ωα-ωίϊΐόάέύώήώ]+)(?:\s+(\d{4}))?$/i.test(lineNoDays);
-      const isMultiMonth = /^(\d+)\s+([Α-Ωα-ωίϊΐόάέύώήώ]+)\s+(?:έως|εως|[-–—&]|και)\s+(\d+)\s+([Α-Ωα-ωίϊΐόάέύώήώ]+)(?:\s+(\d{4}))?$/i.test(lineNoDays);
-
-      if (isRange || isSingle || isMultiMonth) {
+      // Word-month date lines (e.g. "12-14 Ιουνίου 2026", "Κυριακή 17 Ιανουαρίου 2027", "Σάββατο 30 & Κυριακή 31 Ιανουαρίου 2027")
+      if (isAosWordMonthDateLine(line)) {
         const dateStr = line;
         let title = '';
+        let titleIndex = i;
         for (let k = i + 1; k <= Math.min(i + 4, lines.length - 1); k++) {
           const candidate = lines[k].trim();
           if (candidate) {
             title = candidate.replace(/\.$/, '').trim();
+            titleIndex = k;
             break;
           }
         }
 
         const parsed = parseDateRange(dateStr, currentSectionYear);
         if (parsed && title.length >= 3 && !isPlaceholderTitle(title) && !isMetadataLine(title)) {
-          const matchedUrl = matchTitleToUrl(title, urlMap, defaultUrl);
+          const blockLines = collectAosBlockLines(lines, i, titleIndex + 1, [lines[i], lines[titleIndex]]);
+          let difficulty = extractAosDifficulty(blockLines.join(' '), false);
+          const matchedUrl = matchTitleToUrl(title, activeUrlMap, fileDefaultUrl);
           const cleanHref = (matchedUrl || '').replace(/\/$/, '');
+          if (!difficulty && urlDifficultyMap[cleanHref]) {
+            difficulty = urlDifficultyMap[cleanHref];
+          }
           events.push({
             startDate: parsed.startDate,
             endDate: parsed.endDate,
@@ -832,7 +887,7 @@ function parseAos() {
             title,
             club: 'ΑΟΣ',
             url: matchedUrl,
-            difficulty: urlDifficultyMap[cleanHref] || ''
+            difficulty
           });
         }
       }
@@ -1863,6 +1918,13 @@ function parseFop() {
   });
 }
 
+function wordsMatchFuzzy(w1, w2) {
+  if (w1 === w2) return true;
+  const minLen = Math.min(w1.length, w2.length);
+  if (minLen < 5 || Math.abs(w1.length - w2.length) > 2) return false;
+  return w1.slice(0, minLen - 1) === w2.slice(0, minLen - 1);
+}
+
 export function deduplicateEvents(events, genericUrls = []) {
   const dedupedEvents = [];
   for (const ev of events) {
@@ -1888,17 +1950,27 @@ export function deduplicateEvents(events, genericUrls = []) {
 
       const t2 = stripGreekAccents(u.title).toLowerCase().trim();
       const words2 = getSignificantWords(u.title);
-      const overlap = words1.filter(w => words2.includes(w)).length;
+      const used2 = new Set();
+      let overlap = 0;
+      for (const w1 of words1) {
+        const idx = words2.findIndex((w2, i) => !used2.has(i) && wordsMatchFuzzy(w1, w2));
+        if (idx !== -1) {
+          used2.add(idx);
+          overlap++;
+        }
+      }
 
       const isSubset = t1.includes(t2) || t2.includes(t1);
       const minWords = Math.min(words1.length, words2.length);
-      const isWordMatch = minWords > 0 && overlap >= 1 && (overlap / minWords) >= 0.4;
+      const isWordMatch = minWords === 1
+        ? overlap === 1
+        : (minWords >= 2 && overlap >= 2 && (overlap / minWords) >= 0.5);
 
       if (u.endDate === ev.endDate) {
         return isSubset || isWordMatch;
       }
       // Also deduplicate if endDate differs slightly (e.g. single-day summary vs multi-day detail) when title clearly matches
-      return isSubset || (minWords >= 2 && (overlap / minWords) >= 0.6);
+      return isSubset || (minWords >= 2 && overlap >= 2 && (overlap / minWords) >= 0.6);
     });
 
     if (duplicate) {
@@ -2084,6 +2156,27 @@ export function resolveClubEventsWithFallback({
 // ----------------------------------------------------
 // MAIN AGGREGATOR
 // ----------------------------------------------------
+
+/**
+ * Lists source pages that were auto-discovered during fetch (i.e. not in LINKS.md),
+ * carrying over `firstSeenAt` from the previous status.json so the notifier can
+ * alert the admin only once, on the run where a new page first appears.
+ */
+export function buildDiscoveredSources(fetchReport, clubUrls = {}, previousDiscovered = [], nowIso = new Date().toISOString()) {
+  if (!fetchReport) return [];
+  const previousByUrl = new Map((previousDiscovered || []).map(d => [d.url, d]));
+  const clubForUrl = (url) => Object.entries(clubUrls || {}).find(([, list]) => (list || []).includes(url))?.[0] || null;
+  return Object.entries(fetchReport)
+    .filter(([, log]) => log && log.discovered)
+    .map(([url, log]) => ({
+      url,
+      club: clubForUrl(url),
+      via: log.discoveredVia || 'unknown',
+      fetched: Boolean(log.success),
+      firstSeenAt: previousByUrl.get(url)?.firstSeenAt || nowIso
+    }));
+}
+
 export function main() {
   console.log('Starting parsing across all clubs...');
   
@@ -2209,7 +2302,7 @@ export function main() {
   }
 
   try {
-    const aos = parseAos();
+    const aos = parseAos(CLUB_URLS['ΑΟΣ'] || []);
     console.log(`Parsed ${aos.length} events from AOS`);
     addClubEvents('ΑΟΣ', aos);
   } catch (e) {
@@ -2285,9 +2378,18 @@ export function main() {
 
   // Write execution status logs
   const statusFile = path.join(path.dirname(OUTPUT_FILE), 'status.json');
+  const nowIso = new Date().toISOString();
+  let previousStatus = null;
+  try {
+    previousStatus = fs.existsSync(statusFile) ? JSON.parse(fs.readFileSync(statusFile, 'utf-8')) : null;
+  } catch {
+    previousStatus = null;
+  }
+  const discoveredSources = buildDiscoveredSources(fetchReport, CLUB_URLS, previousStatus?.discoveredSources, nowIso);
   fs.writeFileSync(statusFile, JSON.stringify({
-    lastUpdated: new Date().toISOString(),
-    logs: statusLogs
+    lastUpdated: nowIso,
+    logs: statusLogs,
+    ...(discoveredSources.length > 0 ? { discoveredSources } : {})
   }, null, 2), 'utf-8');
   console.log(`Saved execution status logs to ${statusFile}`);
 }
