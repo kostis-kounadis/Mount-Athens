@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-16T20:21:51.596Z",
+  "lastUpdated": "2026-12-17T01:49:57.804Z",
   "logs": [
     {
       "club": "ΕΟΣ Αχαρνών",
@@ -17,7 +17,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 83176,
+          "size": 83175,
           "slug": "eosacharnon_xmiddleware_com_api-events"
         }
       ]
@@ -54,7 +54,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 858519,
+          "size": 858522,
           "slug": "aos_gr_wp-json-wp-v2-posts_per_page-25"
         },
         {
@@ -104,7 +104,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 171002,
+          "size": 170975,
           "slug": "eosathinon_gr_anavaseis-programma"
         },
         {
@@ -120,10 +120,10 @@
     {
       "club": "ΕΟΣ Ηλιούπολης",
       "status": "success",
-      "details": "Parsed 24 events",
-      "parsedCount": 24,
+      "details": "Parsed 23 events",
+      "parsedCount": 23,
       "preservedCount": 0,
-      "totalCount": 24,
+      "totalCount": 23,
       "fallback": "none",
       "fetchFailed": false,
       "fetchErrorSummary": null,
