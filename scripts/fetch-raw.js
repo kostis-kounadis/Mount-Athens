@@ -41,6 +41,75 @@ export function getSlug(url) {
   }
 }
 
+// ----------------------------------------------------
+// AOS seasonal / annual program discovery
+// ----------------------------------------------------
+// AOS publishes a new program page every season/year under a new slug
+// (e.g. /programma-exormiseon-ianouarios-2026-septemvrios-2026/ -> /programma-exormiseon-2027/).
+// We discover these automatically through two independent channels:
+//   1. Links to /programma-* found on the "current & upcoming" page (HTML).
+//   2. The public WordPress REST pages endpoint, ordered by last modification.
+// Channel 2 keeps working even if AOS stops linking the new program from the
+// "current & upcoming" page.
+export const AOS_PAGES_API_URL = 'https://aos.gr/wp-json/wp/v2/pages?per_page=30&orderby=modified&order=desc&_fields=link,slug,modified';
+
+export function normalizeAosProgramUrl(href) {
+  if (!href || typeof href !== 'string') return null;
+  const trimmed = href.trim();
+  if (!trimmed.startsWith('https://aos.gr/programma-')) return null;
+  if (trimmed.includes('/tag/') || trimmed.includes('/category/') || trimmed.includes('/wp-content/')) return null;
+  return trimmed.split('#')[0].split('?')[0].replace(/\/$/, '') + '/';
+}
+
+function maxYearIn(str) {
+  const years = [...String(str || '').matchAll(/(20\d{2})/g)].map(m => parseInt(m[1], 10));
+  return years.length ? Math.max(...years) : 0;
+}
+
+/**
+ * Extracts AOS /programma-* links from an HTML page.
+ */
+export function extractAosProgramLinksFromHtml(html) {
+  if (!html) return [];
+  const $ = cheerio.load(html);
+  const found = [];
+  $('a').each((i, el) => {
+    const clean = normalizeAosProgramUrl($(el).attr('href'));
+    if (clean && !found.includes(clean)) found.push(clean);
+  });
+  return found;
+}
+
+/**
+ * Extracts current/future AOS program pages from the WP REST pages endpoint.
+ * Kept: pages whose slug references a future year, or the current year AND were
+ * modified within the last `recentDays` days. This ignores old programs such as
+ * programma-exormiseon-dekemvriou-2025 or programma-exormiseon-2025-2026.
+ */
+export function extractAosProgramLinksFromPagesApi(raw, currentYear = new Date().getFullYear(), now = new Date(), recentDays = 120) {
+  let pages;
+  try {
+    pages = typeof raw === 'string' ? JSON.parse(raw) : raw;
+  } catch {
+    return [];
+  }
+  if (!Array.isArray(pages)) return [];
+  const found = [];
+  for (const page of pages) {
+    const slug = String(page?.slug || '');
+    if (!slug.startsWith('programma-')) continue;
+    const slugYear = maxYearIn(slug);
+    if (slugYear < Number(currentYear)) continue;
+    if (slugYear === Number(currentYear)) {
+      const modified = Date.parse(page?.modified || '');
+      if (!Number.isFinite(modified) || (now.getTime() - modified) > recentDays * 86400000) continue;
+    }
+    const clean = normalizeAosProgramUrl(page.link || `https://aos.gr/${slug}/`);
+    if (clean && !found.includes(clean)) found.push(clean);
+  }
+  return found;
+}
+
 /**
  * Clears stale scraped artifacts in _input/ before a fresh fetch run
  * so old club pages or retired URLs can never pollute parse-events.js.
@@ -235,6 +304,36 @@ export async function main() {
 
   const fetchLogs = {};
   const newHashes = {};
+  // URL -> discovery channel, for source pages that are NOT listed in LINKS.md
+  const discoveredSources = {};
+  const registerDiscoveredSource = (club, url, via) => {
+    if (urls.includes(url)) return false;
+    console.log(`✨ Dynamically discovered new ${club} program URL (${via}): ${url}`);
+    urls.push(url);
+    discoveredSources[url] = { club, via };
+    if (linkConfig[club] && !linkConfig[club].includes(url)) {
+      linkConfig[club].push(url);
+    }
+    return true;
+  };
+
+  // Discovery channel 2 for AOS: WordPress REST pages endpoint (fetched in-memory only,
+  // never written to _input/ so it cannot leak into the parsers).
+  if (linkConfig['ΑΟΣ']) {
+    try {
+      const apiResult = await fetchPage(AOS_PAGES_API_URL, 2);
+      if (apiResult.success) {
+        const athensYear = Number(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Athens', year: 'numeric' }).format(new Date()));
+        for (const url of extractAosProgramLinksFromPagesApi(apiResult.html, athensYear)) {
+          registerDiscoveredSource('ΑΟΣ', url, 'aos-wp-pages-api');
+        }
+      } else {
+        console.warn(`AOS pages API discovery skipped: ${apiResult.status}`);
+      }
+    } catch (e) {
+      console.error('Error discovering AOS program pages via WP REST API:', e.message);
+    }
+  }
 
   // Process queue to allow dynamic link discovery
   for (let idx = 0; idx < urls.length; idx++) {
@@ -248,7 +347,8 @@ export async function main() {
       status: result.status,
       code: result.code,
       size: result.html ? result.html.length : 0,
-      slug
+      slug,
+      ...(discoveredSources[url] ? { discovered: true, discoveredVia: discoveredSources[url].via } : {})
     };
 
     if (result.html) {
@@ -260,20 +360,9 @@ export async function main() {
       // Dynamic discovery for AOS seasonal program URLs
       if (url.includes('aos.gr/trechouses-kai-eperchomenes-anavaseis-kai-ekdiloseis')) {
         try {
-          const $ = cheerio.load(result.html);
-          $('a').each((i, el) => {
-            const href = $(el).attr('href');
-            if (href && href.startsWith('https://aos.gr/programma-') && !href.includes('/tag/') && !href.includes('/category/') && !href.includes('/wp-content/')) {
-              const cleanHref = href.split('#')[0].replace(/\/$/, '') + '/';
-              if (!urls.includes(cleanHref)) {
-                console.log(`✨ Dynamically discovered new AOS seasonal program URL: ${cleanHref}`);
-                urls.push(cleanHref);
-                if (linkConfig['ΑΟΣ'] && !linkConfig['ΑΟΣ'].includes(cleanHref)) {
-                  linkConfig['ΑΟΣ'].push(cleanHref);
-                }
-              }
-            }
-          });
+          for (const cleanHref of extractAosProgramLinksFromHtml(result.html)) {
+            registerDiscoveredSource('ΑΟΣ', cleanHref, 'aos-current-page-link');
+          }
         } catch (e) {
           console.error('Error discovering AOS dynamic links:', e.message);
         }
@@ -354,6 +443,17 @@ export async function main() {
   const configPath = path.join(INPUT_DIR, 'link-config.json');
   fs.writeFileSync(configPath, JSON.stringify(linkConfig, null, 2), 'utf-8');
   console.log(`Saved link configuration mapping to ${configPath}`);
+
+  const discoveredList = Object.entries(discoveredSources);
+  if (discoveredList.length > 0) {
+    console.log(`\n⚠️  ${discoveredList.length} source page(s) were auto-discovered but are NOT listed in LINKS.md:`);
+    for (const [url, meta] of discoveredList) {
+      console.log(`  - [${meta.club}] ${url} (via ${meta.via})`);
+      if (process.env.GITHUB_ACTIONS === 'true') {
+        console.log(`::warning title=New ${meta.club} source discovered::${url} is being scraped automatically but is not listed in LINKS.md. Add it to LINKS.md to make it permanent.`);
+      }
+    }
+  }
 
   const reportPath = path.join(INPUT_DIR, 'fetch-status.json');
   fs.writeFileSync(reportPath, JSON.stringify(fetchLogs, null, 2), 'utf-8');

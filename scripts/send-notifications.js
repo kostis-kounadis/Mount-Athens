@@ -869,6 +869,35 @@ export function buildSubscriberMessages({
 }
 
 /**
+ * Builds a one-time admin Telegram notice when the scraper auto-discovers a new
+ * source page (e.g. a new AOS annual program URL) that is not yet in LINKS.md.
+ * Only sources whose firstSeenAt equals this run's status timestamp are reported,
+ * so each discovery is announced once.
+ */
+export function buildNewSourceAlert({ statusData = null, runUrl = '' } = {}) {
+  const discovered = Array.isArray(statusData?.discoveredSources) ? statusData.discoveredSources : [];
+  const fresh = discovered.filter(d => d && d.url && statusData?.lastUpdated && d.firstSeenAt === statusData.lastUpdated);
+  if (fresh.length === 0) return null;
+
+  const lines = fresh.map(d => {
+    const club = d.club ? `<b>${escapeHtml(d.club)}</b>: ` : '';
+    const fetchNote = d.fetched ? '' : ' <i>(απέτυχε η λήψη)</i>';
+    return `• ${club}<a href="${escapeHtml(d.url)}">${escapeHtml(d.url)}</a>${fetchNote}`;
+  });
+  const linksLine = runUrl ? `\n\n🔗 <a href="${escapeHtml(runUrl)}">GitHub Actions Run</a>` : '';
+  const msg = [
+    `🆕 <b>Mount Athens — Εντοπίστηκε νέα σελίδα προγράμματος</b>`,
+    '',
+    ...lines,
+    '',
+    `<b>Τι συνέβη:</b> Το scraper βρήκε αυτόματα νέα σελίδα που δεν υπάρχει στο LINKS.md και την αναλύει ήδη.`,
+    '',
+    `<b>Τι προτείνεται να κάνεις:</b> Πρόσθεσέ την στο LINKS.md ώστε να γίνει μόνιμη πηγή και έλεγξε ότι οι εξορμήσεις της εμφανίζονται σωστά στο site.${linksLine}`
+  ].join('\n');
+  return chunkHtmlText(msg, 3900);
+}
+
+/**
  * Builds plain-language Greek Admin Telegram alerts explaining exactly what happened,
  * whether users/subscribers were impacted, and the single best option to take.
  */
@@ -1618,6 +1647,28 @@ export async function runNotifications(options = {}) {
     }
   }
 
+  // One-time admin notice for newly auto-discovered source pages (not yet in LINKS.md)
+  let newSourceAlertSent = false;
+  if ((isScrapeRun || isSelfHealPush) && !isTestAdmin && !simArg) {
+    const newSourceChunks = buildNewSourceAlert({ statusData, runUrl });
+    if (newSourceChunks && newSourceChunks.length > 0) {
+      if (isDryRun) {
+        console.log('\n--- [DRY RUN] New Source Discovery Admin Alert ---');
+        for (const chunk of newSourceChunks) console.log(chunk);
+      } else if (botToken && adminChatId) {
+        try {
+          for (const chunk of newSourceChunks) {
+            await sendTelegramMessage(botToken, adminChatId, chunk, fetchImpl);
+          }
+          newSourceAlertSent = true;
+          console.log(`[notifications] Sent new-source discovery alert to Admin (${adminChatId}).`);
+        } catch (err) {
+          console.error('[notifications] Failed to send new-source discovery alert:', err.message);
+        }
+      }
+    }
+  }
+
   return {
     bootstrapped,
     hasUserUpdates,
@@ -1627,7 +1678,8 @@ export async function runNotifications(options = {}) {
     suppressedMassCancellations,
     broadcastErrors,
     ledgerPersisted,
-    adminHealthAlertSent
+    adminHealthAlertSent,
+    newSourceAlertSent
   };
 }
 

@@ -1,5 +1,24 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import fs from 'node:fs';
+import path from 'node:path';
+import contentHashes from '../data/content-hashes.json';
+
+// Resolve the newest AOS annual program page automatically.
+// Sources: LINKS.md (manually curated) + content-hashes.json (updated by every cron
+// scrape, includes dynamically discovered pages such as /programma-exormiseon-2027/).
+const AOS_PROGRAM_FALLBACK = 'https://aos.gr/programma-exormiseon-2027/';
+const maxYearInUrl = (url: string) => Math.max(0, ...[...url.matchAll(/(20\d{2})/g)].map(m => Number(m[1])));
+const linksMd = (() => {
+  try { return fs.readFileSync(path.join(process.cwd(), 'LINKS.md'), 'utf-8'); } catch { return ''; }
+})();
+const aosProgramCandidates = [
+  ...(linksMd.match(/https:\/\/aos\.gr\/programma-[^\s)]+/g) || []),
+  ...Object.keys(contentHashes)
+].filter(u => /^https:\/\/aos\.gr\/programma-/.test(u));
+const aosProgramUrl = [...new Set(aosProgramCandidates)]
+  .sort((a, b) => maxYearInUrl(b) - maxYearInUrl(a))[0] || AOS_PROGRAM_FALLBACK;
+const aosProgramYear = maxYearInUrl(aosProgramUrl);
 ---
 
 <Layout title="Πληροφορίες | Ορειβατικό Ημερολόγιο" footerClass="px-6 md:px-12">
@@ -31,7 +50,7 @@ import Layout from '../layouts/Layout.astro';
           <div class="font-bold text-slate-900 mb-1">ΑΟΣ (Αθηναϊκός Ορειβατικός Σύλλογος)</div>
           <div class="flex flex-wrap gap-x-3 gap-y-1 text-slate-500">
             <a href="https://aos.gr/trechouses-kai-eperchomenes-anavaseis-kai-ekdiloseis/" target="_blank" rel="noopener noreferrer" class="text-slate-700 underline hover:text-slate-900">Τρέχουσες αναβάσεις</a>
-            <a href="https://aos.gr/programma-exormiseon-ianouarios-2026-septemvrios-2026/" target="_blank" rel="noopener noreferrer" class="text-slate-700 underline hover:text-slate-900">Ετήσιο πρόγραμμα</a>
+            <a href={aosProgramUrl} target="_blank" rel="noopener noreferrer" class="text-slate-700 underline hover:text-slate-900">Ετήσιο πρόγραμμα{aosProgramYear ? ` ${aosProgramYear}` : ''}</a>
             <a href="https://aos.gr/wp-json/wp/v2/posts?per_page=25" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:underline">API</a>
           </div>
         </div>

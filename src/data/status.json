@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-17T01:49:57.804Z",
+  "lastUpdated": "2026-12-17T07:56:40.546Z",
   "logs": [
     {
       "club": "ΕΟΣ Αχαρνών",
@@ -50,20 +50,20 @@
           "slug": "aos_gr_programma-exormiseon-ianouarios-2026-septemvrios-2026"
         },
         {
-          "url": "https://aos.gr/wp-json/wp/v2/posts?per_page=25",
-          "success": true,
-          "status": "OK",
-          "code": 200,
-          "size": 858522,
-          "slug": "aos_gr_wp-json-wp-v2-posts_per_page-25"
-        },
-        {
           "url": "https://aos.gr/programma-exormiseon-2027/",
           "success": true,
           "status": "OK",
           "code": 200,
           "size": 76091,
           "slug": "aos_gr_programma-exormiseon-2027"
+        },
+        {
+          "url": "https://aos.gr/wp-json/wp/v2/posts?per_page=25",
+          "success": true,
+          "status": "OK",
+          "code": 200,
+          "size": 858521,
+          "slug": "aos_gr_wp-json-wp-v2-posts_per_page-25"
         }
       ]
     },
@@ -104,7 +104,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 170975,
+          "size": 170635,
           "slug": "eosathinon_gr_anavaseis-programma"
         },
         {
@@ -112,7 +112,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 223486,
+          "size": 223119,
           "slug": "eosathinon_gr_anavaseis-anavaseis-exoterikoy"
         }
       ]
@@ -133,7 +133,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 378995,
+          "size": 375280,
           "slug": "eosh_gr_api-trips"
         }
       ]
@@ -199,7 +199,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 130466,
+          "size": 130463,
           "slug": "fop_gr"
         }
       ]
