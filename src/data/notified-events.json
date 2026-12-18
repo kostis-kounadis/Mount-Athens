@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T17:16:32.833Z",
+  "updatedAt": "2026-12-18T16:51:41.797Z",
   "events": [
     {
       "club": "ΕΟΣ Αθηνών",
@@ -1483,12 +1483,12 @@
       "startDate": "2027-03-28",
       "endDate": "2027-03-28",
       "displayDate": "28/3",
-      "title": "Κορινθία: Ακροκόρινθος (575μ.), Κάστρο Πεντεσκούφι (476μ.), Αρχαία Κόρινθος, Λουτρό της Αφροδίτης",
+      "title": "Κορινθία: Ακροκόρινθος (575μ.), Κάστρο Πεντεσκούφι(476μ.), Αρχαία Κόρινθος, Λουτρό Αφροδίτης",
       "url": "https://eposfilis.gr/event/%ce%ba%ce%bf%cf%81%ce%b9%ce%bd%ce%b8%ce%af%ce%b1-%ce%b1%ce%ba%cf%81%ce%bf%ce%ba%cf%8c%cf%81%ce%b9%ce%bd%ce%b8%ce%bf%cf%82-575%ce%bc-%ce%ba%ce%ac%cf%83%cf%84%cf%81%ce%bf-%cf%80%ce%b5%ce%bd%cf%84/",
       "difficulty": "1",
       "status": "active",
       "firstNotifiedAt": "2026-12-15T15:29:45.035Z",
-      "lastUpdatedAt": "2026-12-15T15:29:45.035Z"
+      "lastUpdatedAt": "2026-12-18T16:51:41.797Z"
     },
     {
       "club": "ΦΟΠ",
@@ -1981,6 +1981,18 @@
       "status": "active",
       "firstNotifiedAt": "2026-12-15T08:47:27.560Z",
       "lastUpdatedAt": "2026-12-15T08:47:27.560Z"
+    },
+    {
+      "club": "ΕΟΣ Ηλιούπολης",
+      "startDate": "2027-06-04",
+      "endDate": "2027-06-06",
+      "displayDate": "4-6/6",
+      "title": "Τζουμέρκα ΠΟΣΑΕ (Ρόκα -Στρογγούλα)",
+      "url": "https://eosh.gr/expeditions/tzoumerka-posae-roka-strongoula",
+      "difficulty": "1",
+      "status": "active",
+      "firstNotifiedAt": "2026-12-18T16:51:41.797Z",
+      "lastUpdatedAt": "2026-12-18T16:51:41.797Z"
     },
     {
       "club": "ΠΟΑ",
