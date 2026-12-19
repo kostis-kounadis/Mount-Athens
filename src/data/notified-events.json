@@ -1,19 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T16:51:41.797Z",
+  "updatedAt": "2026-12-19T00:39:44.341Z",
   "events": [
-    {
-      "club": "ΕΟΣ Αθηνών",
-      "startDate": "2026-12-11",
-      "endDate": "2026-12-11",
-      "displayDate": "11/12",
-      "title": "ΠΡΟΒΟΛΗ ΓΙΑ ΤΑΞΙΔΙ ΚΑΝΑΔΑ",
-      "url": "https://www.eosathinon.gr/anavaseis/programma/#12-26:~:text=%CE%A0%CE%A1%CE%9F%CE%92%CE%9F%CE%9B%CE%97%20%CE%93%CE%99%CE%91%20%CE%A4%CE%91%CE%9E%CE%99%CE%94%CE%99%20%CE%9A%CE%91%CE%9D%CE%91%CE%94%CE%91",
-      "difficulty": "",
-      "status": "expired",
-      "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-12-12T04:21:28.840Z"
-    },
     {
       "club": "ΕΠΟΣ Φυλής",
       "startDate": "2026-12-12",
@@ -142,9 +130,9 @@
       "title": "Πεζοπορία στην μεταλλευτική ιστορία του Λαυρίου",
       "url": "https://eosacharnon.xmiddleware.com/el/booking/cmvi81h42003xk801wiad3yw5",
       "difficulty": "Α",
-      "status": "active",
+      "status": "expired",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+      "lastUpdatedAt": "2026-12-19T00:39:44.341Z"
     },
     {
       "club": "ΕΠΟΣ Φυλής",
