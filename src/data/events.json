@@ -1,15 +1,6 @@
 [
   {
     "startDate": "2026-12-19",
-    "endDate": "2026-12-19",
-    "displayDate": "19/12",
-    "title": "Πολιτιστικές διαδρομές: Πεζοπορία στους λόφους της Αθήνας Νυμφών, Μουσών (Φιλοπάππου) και Πνύκας.",
-    "club": "ΕΠΟΣ Φυλής",
-    "url": "https://eposfilis.gr/event/%cf%80%ce%bf%ce%bb%ce%b9%cf%84%ce%b9%cf%83%cf%84%ce%b9%ce%ba%ce%ad%cf%82-%ce%b4%ce%b9%ce%b1%ce%b4%cf%81%ce%bf%ce%bc%ce%ad%cf%82-%cf%80%ce%b5%ce%b6%ce%bf%cf%80%ce%bf%cf%81%ce%af%ce%b1-%cf%83%cf%84/",
-    "difficulty": ""
-  },
-  {
-    "startDate": "2026-12-19",
     "endDate": "2026-12-28",
     "displayDate": "19/12 - 28/12",
     "title": "ΑΙΓΥΠΤΟΣ – ΟΑΣΕΙΣ",
@@ -1119,7 +1110,7 @@
     "startDate": "2027-04-17",
     "endDate": "2027-04-18",
     "displayDate": "17-18/4",
-    "title": "Οίτη με αντίσκηνα (Υπάτη-Γρεβενό-Πύργος)",
+    "title": "Οίτη με αντίσκηνα (Υπάτη-Γρεβενό)",
     "club": "ΕΟΣ Ηλιούπολης",
     "url": "https://eosh.gr/expeditions/oeta-hardcore-ypati-greveno-pyrgos",
     "difficulty": "2"
