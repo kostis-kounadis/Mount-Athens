@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T00:39:44.341Z",
+  "updatedAt": "2026-12-19T23:56:41.410Z",
   "events": [
     {
       "club": "ΕΠΟΣ Φυλής",
@@ -142,9 +142,9 @@
       "title": "Πολιτιστικές διαδρομές: Πεζοπορία στους λόφους της Αθήνας Νυμφών, Μουσών (Φιλοπάππου) και Πνύκας.",
       "url": "https://eposfilis.gr/event/%cf%80%ce%bf%ce%bb%ce%b9%cf%84%ce%b9%cf%83%cf%84%ce%b9%ce%ba%ce%ad%cf%82-%ce%b4%ce%b9%ce%b1%ce%b4%cf%81%ce%bf%ce%bc%ce%ad%cf%82-%cf%80%ce%b5%ce%b6%ce%bf%cf%80%ce%bf%cf%81%ce%af%ce%b1-%cf%83%cf%84/",
       "difficulty": "",
-      "status": "active",
+      "status": "expired",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+      "lastUpdatedAt": "2026-12-19T23:56:41.410Z"
     },
     {
       "club": "ΕΟΣ Αθηνών",
@@ -1651,12 +1651,12 @@
       "startDate": "2027-04-17",
       "endDate": "2027-04-18",
       "displayDate": "17-18/4",
-      "title": "Οίτη με αντίσκηνα (Υπάτη-Γρεβενό-Πύργος)",
+      "title": "Οίτη με αντίσκηνα (Υπάτη-Γρεβενό)",
       "url": "https://eosh.gr/expeditions/oeta-hardcore-ypati-greveno-pyrgos",
       "difficulty": "2",
       "status": "active",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+      "lastUpdatedAt": "2026-12-19T23:56:41.410Z"
     },
     {
       "club": "ΦΟΠ",
