@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-21T08:18:55.722Z",
+  "lastUpdated": "2026-12-21T20:21:15.258Z",
   "logs": [
     {
       "club": "ΕΟΣ Αχαρνών",
@@ -17,7 +17,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 90406,
+          "size": 90405,
           "slug": "eosacharnon_xmiddleware_com_api-events"
         }
       ]
@@ -25,10 +25,10 @@
     {
       "club": "ΑΟΣ",
       "status": "success",
-      "details": "Parsed 18 events",
-      "parsedCount": 18,
+      "details": "Parsed 22 events",
+      "parsedCount": 22,
       "preservedCount": 0,
-      "totalCount": 18,
+      "totalCount": 22,
       "fallback": "none",
       "fetchFailed": false,
       "fetchErrorSummary": null,
@@ -38,7 +38,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 83660,
+          "size": 88427,
           "slug": "aos_gr_trechouses-kai-eperchomenes-anavaseis-kai-ekdiloseis"
         },
         {
@@ -54,7 +54,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 76091,
+          "size": 76895,
           "slug": "aos_gr_programma-exormiseon-2027"
         },
         {
@@ -62,57 +62,57 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 808682,
+          "size": 688329,
           "slug": "aos_gr_wp-json-wp-v2-posts_per_page-25"
         }
       ]
     },
     {
       "club": "ΠΟΑ",
-      "status": "success",
-      "details": "Parsed 42 events",
-      "parsedCount": 42,
-      "preservedCount": 0,
-      "totalCount": 42,
-      "fallback": "none",
-      "fetchFailed": false,
-      "fetchErrorSummary": null,
+      "status": "warning",
+      "details": "Error: 0 parsed (bot challenge/network error) - preserved 41 healthy events",
+      "parsedCount": 0,
+      "preservedCount": 41,
+      "totalCount": 41,
+      "fallback": "full",
+      "fetchFailed": true,
+      "fetchErrorSummary": "HTTP 403 (Cloudflare / anti-bot)",
       "fetch": [
         {
           "url": "https://poa.gr/index.php/programma/",
-          "success": true,
-          "status": "OK",
-          "code": 200,
-          "size": 214920,
+          "success": false,
+          "status": "Cloudflare / Anti-bot Challenge Detected",
+          "code": 403,
+          "size": 0,
           "slug": "poa_gr_index_php-programma"
         }
       ]
     },
     {
       "club": "ΕΟΣ Αθηνών",
-      "status": "success",
-      "details": "Parsed 13 events",
-      "parsedCount": 13,
-      "preservedCount": 0,
+      "status": "warning",
+      "details": "Error: 0 parsed (bot challenge/network error) - preserved 13 healthy events",
+      "parsedCount": 0,
+      "preservedCount": 13,
       "totalCount": 13,
-      "fallback": "none",
-      "fetchFailed": false,
-      "fetchErrorSummary": null,
+      "fallback": "full",
+      "fetchFailed": true,
+      "fetchErrorSummary": "HTTP 403 (Cloudflare / anti-bot)",
       "fetch": [
         {
           "url": "https://www.eosathinon.gr/anavaseis/programma/",
-          "success": true,
-          "status": "OK",
-          "code": 200,
-          "size": 170635,
+          "success": false,
+          "status": "Cloudflare / Anti-bot Challenge Detected",
+          "code": 403,
+          "size": 0,
           "slug": "eosathinon_gr_anavaseis-programma"
         },
         {
           "url": "https://www.eosathinon.gr/anavaseis/anavaseis-exoterikoy/",
-          "success": true,
-          "status": "OK",
-          "code": 200,
-          "size": 223119,
+          "success": false,
+          "status": "Cloudflare / Anti-bot Challenge Detected",
+          "code": 403,
+          "size": 0,
           "slug": "eosathinon_gr_anavaseis-anavaseis-exoterikoy"
         }
       ]
@@ -140,21 +140,21 @@
     },
     {
       "club": "ΦΟΝΙ",
-      "status": "success",
-      "details": "Parsed 2 events",
-      "parsedCount": 2,
-      "preservedCount": 0,
+      "status": "warning",
+      "details": "Error: 0 parsed (bot challenge/network error) - preserved 2 healthy events",
+      "parsedCount": 0,
+      "preservedCount": 2,
       "totalCount": 2,
-      "fallback": "none",
-      "fetchFailed": false,
-      "fetchErrorSummary": null,
+      "fallback": "full",
+      "fetchFailed": true,
+      "fetchErrorSummary": "HTTP 403 (Cloudflare / anti-bot)",
       "fetch": [
         {
           "url": "https://www.foni.org.gr/wp-json/wp/v2/posts?categories=59&per_page=25",
-          "success": true,
-          "status": "OK",
-          "code": 200,
-          "size": 674061,
+          "success": false,
+          "status": "Cloudflare / Anti-bot Challenge Detected",
+          "code": 403,
+          "size": 0,
           "slug": "foni_org_gr_wp-json-wp-v2-posts_categories-59-per_page-25"
         }
       ]
@@ -162,10 +162,10 @@
     {
       "club": "ΕΠΟΣ Φυλής",
       "status": "success",
-      "details": "Parsed 28 events",
-      "parsedCount": 28,
+      "details": "Parsed 27 events",
+      "parsedCount": 27,
       "preservedCount": 0,
-      "totalCount": 28,
+      "totalCount": 27,
       "fallback": "none",
       "fetchFailed": false,
       "fetchErrorSummary": null,
@@ -175,7 +175,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 529272,
+          "size": 498505,
           "slug": "eposfilis_gr_wp-json-tribe-events-v1-events_per_page-50"
         }
       ]
