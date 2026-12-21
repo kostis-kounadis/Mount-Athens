@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
+import { cleanHtml } from '../scripts/extract-text.js';
 import {
   extractAosDifficulty,
   parseAos,
@@ -134,4 +135,54 @@ test('deduplicateEvents: keeps distinct same-day hikes sharing one word while me
   assert.ok(deduped.some(e => e.title === 'Ξεροβούνι Ευβοίας' && e.difficulty === '5, 6'));
   assert.ok(deduped.some(e => e.title === 'Συντήρηση μονοπατιού Λάκκα Τσαούση κορφή Ξεροβούνι Πάρνηθας'));
   assert.equal(deduped.filter(e => e.startDate === '2026-12-20').length, 1);
+});
+
+test('cleanHtml and parseAos: ignore AOS post header publish date and category pills', () => {
+  const html = `
+    <div id="loop-meta">
+      <div class="entry-header">
+        <h1 class="loop-title">Πρόγραμμα πεζοποριών και αναβάσεων</h1>
+        <div class="entry-byline">
+          <div class="entry-byline-block entry-byline-date">
+            <time class="entry-published updated" datetime="2026-12-21T15:25:27+02:00">21 Δεκεμβρίου 2026</time>
+          </div>
+          <div class="entry-byline-block entry-byline-cats">
+            <a href="https://aos.gr/category/oreivasia/" rel="category tag">Ορειβασία</a>
+            <a href="https://aos.gr/category/pezoporia/" rel="category tag">Πεζοπορία</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <article><div class="entry-content"><p>Κυριακή 17 Ιανουαρίου 2027</p><p>Πεντέλη – Διόνυσος</p></div></article>`;
+
+  const cleaned = cleanHtml(html);
+  assert.equal(cleaned.includes('21 Δεκεμβρίου 2026'), false);
+  assert.equal(cleaned.includes('Ορειβασία Πεζοπορία'), false);
+  assert.equal(cleaned.includes('Πεντέλη – Διόνυσος'), true);
+
+  // Defense in depth: even if byline text appears directly in .txt, parseAos rejects category-only titles
+  const dir = makeTempDir();
+  try {
+    const url = 'https://aos.gr/trechouses-kai-eperchomenes-anavaseis-kai-ekdiloseis/';
+    fs.writeFileSync(path.join(dir, 'aos_gr_trechouses-kai-eperchomenes-anavaseis-kai-ekdiloseis.html'), html, 'utf-8');
+    fs.writeFileSync(
+      path.join(dir, 'aos_gr_trechouses-kai-eperchomenes-anavaseis-kai-ekdiloseis.txt'),
+      [
+        'Πρόγραμμα πεζοποριών και αναβάσεων',
+        '21 Δεκεμβρίου 2026',
+        'Ορειβασία Πεζοπορία',
+        'Τρέχουσες και επερχόμενες πεζοπορίες και αναβάσεις. Δηλώσεις συμμετοχής.',
+        'Κυριακή 17 Ιανουαρίου 2027',
+        'Πεντέλη – Διόνυσος'
+      ].join('\n'),
+      'utf-8'
+    );
+
+    const events = parseAos([url], dir);
+    assert.equal(events.some(e => e.title.includes('Ορειβασία')), false);
+    assert.equal(events.some(e => e.startDate === '2026-12-21'), false);
+    assert.equal(events.some(e => e.title === 'Πεντέλη – Διόνυσος' && e.startDate === '2027-01-17'), true);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });

@@ -8,11 +8,11 @@ const __dirname = path.dirname(__filename);
 
 const INPUT_DIR = path.join(__dirname, '..', '_input');
 
-function cleanHtml(html) {
+export function cleanHtml(html) {
   const $ = cheerio.load(html);
   
-  // Remove script, style, nav, footer, header elements
-  $('script, style, nav, footer, header, iframe, noscript').remove();
+  // Remove script, style, nav, footer, header, and post-byline metadata elements
+  $('script, style, nav, footer, header, iframe, noscript, .entry-byline, .entry-published').remove();
   
   // Get text and replace multiple spaces/newlines with a single one
   let text = $('body').text();
@@ -32,7 +32,7 @@ function cleanHtml(html) {
   return lines.filter(l => l.length > 2).join('\n');
 }
 
-function main() {
+export function main() {
   const files = fs.readdirSync(INPUT_DIR).filter(f => f.endsWith('.html'));
   
   console.log(`Cleaning ${files.length} HTML files...`);
@@ -51,4 +51,7 @@ function main() {
   console.log('Done cleaning.');
 }
 
-main();
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === __filename;
+if (isMain) {
+  main();
+}

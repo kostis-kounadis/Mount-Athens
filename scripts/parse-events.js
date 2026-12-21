@@ -614,7 +614,18 @@ export function parseAos(aosUrls = [], inputDir = INPUT_DIR) {
   }
 
   const isPlaceholderTitle = (t) => /^αναμ[εέ]ν(εται|ονται)/i.test(stripGreekAccents(t).trim());
-  const isMetadataLine = (t) => /^(αρχηγοι|ομαδα|ω\.?π|ωρα|διαθεσιμοτητα|συμμετοχες|κοστος|αναχωρηση|σημειωση|λεπτομερειες|για λεπτομερειες|ετικετες|τρεχουσες και επερχομενες)/i.test(stripGreekAccents(t).trim());
+  const isMetadataLine = (t) => /^(αρχηγοι|ομαδα|ω\.?π|ωρα|διαθεσιμοτητα|συμμετοχες|κοστος|αναχωρηση|σημειωση|λεπτομερειες|για λεπτομερειες|ετικετες|τρεχουσες και επερχομενες|δηλωσεις\s+(?:απο|συμμετοχης)|προγραμμα\s+(?:πεζοποριων|αναβασεων|εξορμησεων))/i.test(stripGreekAccents(t).trim());
+  const AOS_CATEGORY_LABELS = new Set([
+    'ορειβασια', 'πεζοπορια', 'αναρριχηση', 'περιβαλλον',
+    'σχολες', 'ταξιδια', 'ποδηλασια', 'αος', 'uncategorized', 'photo', 'gallery'
+  ]);
+  const isAosCategoryTitle = (t) => {
+    const tokens = stripGreekAccents(t)
+      .split(/[\s,·•|/–—-]+/)
+      .map(w => w.replace(/[^a-zα-ω0-9]/g, '').trim())
+      .filter(Boolean);
+    return tokens.length > 0 && tokens.every(w => AOS_CATEGORY_LABELS.has(w));
+  };
 
   const orderedAosHtmlFiles = aosHtmlFiles
     .filter(f => !f.includes('wp-json-wp-v2-posts'))
@@ -661,7 +672,7 @@ export function parseAos(aosUrls = [], inputDir = INPUT_DIR) {
         title = `${title}: ${pClean.replace(/\.$/, '').trim()}`;
       }
 
-      if (!title || title.length < 3 || isPlaceholderTitle(title)) return;
+      if (!title || title.length < 3 || isPlaceholderTitle(title) || isAosCategoryTitle(title)) return;
 
       if (href) {
         targetUrlMap[title] = href;
@@ -838,7 +849,7 @@ export function parseAos(aosUrls = [], inputDir = INPUT_DIR) {
         const blockLines = collectAosBlockLines(lines, i, i + 1, [lines[i]]);
         let difficulty = extractAosDifficulty(blockLines.join(' '), false);
 
-        if (cleanTitle && cleanTitle.length >= 3 && !isPlaceholderTitle(cleanTitle) && !/^\d+η\s+ημ[εέ]ρα/i.test(cleanTitle)) {
+        if (cleanTitle && cleanTitle.length >= 3 && !isPlaceholderTitle(cleanTitle) && !isAosCategoryTitle(cleanTitle) && !/^\d+η\s+ημ[εέ]ρα/i.test(cleanTitle)) {
           const matchedUrl = matchTitleToUrl(cleanTitle, activeUrlMap, fileDefaultUrl);
           const cleanHref = (matchedUrl || '').replace(/\/$/, '');
           if (!difficulty && urlDifficultyMap[cleanHref]) {
@@ -872,7 +883,7 @@ export function parseAos(aosUrls = [], inputDir = INPUT_DIR) {
         }
 
         const parsed = parseDateRange(dateStr, currentSectionYear);
-        if (parsed && title.length >= 3 && !isPlaceholderTitle(title) && !isMetadataLine(title)) {
+        if (parsed && title.length >= 3 && !isPlaceholderTitle(title) && !isMetadataLine(title) && !isAosCategoryTitle(title)) {
           const blockLines = collectAosBlockLines(lines, i, titleIndex + 1, [lines[i], lines[titleIndex]]);
           let difficulty = extractAosDifficulty(blockLines.join(' '), false);
           const matchedUrl = matchTitleToUrl(title, activeUrlMap, fileDefaultUrl);
