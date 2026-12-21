@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T08:19:51.863Z",
+  "updatedAt": "2026-12-21T20:21:47.978Z",
   "events": [
     {
       "club": "ΕΟΣ Ηλιούπολης",
@@ -121,6 +121,18 @@
       "status": "expired",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
       "lastUpdatedAt": "2026-12-21T00:30:03.048Z"
+    },
+    {
+      "club": "ΑΟΣ",
+      "startDate": "2026-12-21",
+      "endDate": "2026-12-21",
+      "displayDate": "21 Δεκε",
+      "title": "Ορειβασία Πεζοπορία",
+      "url": "https://aos.gr/trechouses-kai-eperchomenes-anavaseis-kai-ekdiloseis/#:~:text=%CE%9F%CF%81%CE%B5%CE%B9%CE%B2%CE%B1%CF%83%CE%AF%CE%B1%20%CE%A0%CE%B5%CE%B6%CE%BF%CF%80%CE%BF%CF%81%CE%AF%CE%B1",
+      "difficulty": "",
+      "status": "active",
+      "firstNotifiedAt": "2026-12-21T20:21:47.978Z",
+      "lastUpdatedAt": "2026-12-21T20:21:47.978Z"
     },
     {
       "club": "ΕΟΣ Ηλιούπολης",
@@ -295,12 +307,24 @@
       "startDate": "2027-01-17",
       "endDate": "2027-01-17",
       "displayDate": "17 Ιανο",
+      "title": "Μεγάλη Ζήρεια 2375μ",
+      "url": "https://aos.gr/trechouses-kai-eperchomenes-anavaseis-kai-ekdiloseis/#:~:text=%CE%9C%CE%B5%CE%B3%CE%AC%CE%BB%CE%B7%20%CE%96%CE%AE%CF%81%CE%B5%CE%B9%CE%B1%202375%CE%BC",
+      "difficulty": "5",
+      "status": "active",
+      "firstNotifiedAt": "2026-12-21T20:21:47.978Z",
+      "lastUpdatedAt": "2026-12-21T20:21:47.978Z"
+    },
+    {
+      "club": "ΑΟΣ",
+      "startDate": "2027-01-17",
+      "endDate": "2027-01-17",
+      "displayDate": "17 Ιανο",
       "title": "Πεντέλη – Διόνυσος",
-      "url": "https://aos.gr/programma-exormiseon-2027/#:~:text=%CE%A0%CE%B5%CE%BD%CF%84%CE%AD%CE%BB%CE%B7%20%E2%80%93%20%CE%94%CE%B9%CF%8C%CE%BD%CF%85%CF%83%CE%BF%CF%82",
+      "url": "https://aos.gr/kyriaki-17-ianouariou-2027-penteli-dionysos/",
       "difficulty": "1",
       "status": "active",
       "firstNotifiedAt": "2026-12-11T04:31:33.180Z",
-      "lastUpdatedAt": "2026-12-17T08:03:29.032Z"
+      "lastUpdatedAt": "2026-12-21T20:21:47.978Z"
     },
     {
       "club": "ΑΟΣ",
@@ -310,9 +334,9 @@
       "title": "Συντήρηση μονοπατιού από προσκοπικό καταφύγιο στο Κατσιμίδι μέχρι Λάκκα Τσαούση Πάρνηθας",
       "url": "https://aos.gr/programma-exormiseon-2027/#:~:text=%CE%A3%CF%85%CE%BD%CF%84%CE%AE%CF%81%CE%B7%CF%83%CE%B7%20%CE%BC%CE%BF%CE%BD%CE%BF%CF%80%CE%B1%CF%84%CE%B9%CE%BF%CF%8D%20%CE%B1%CF%80%CF%8C%20%CF%80%CF%81%CE%BF%CF%83%CE%BA%CE%BF%CF%80%CE%B9%CE%BA%CF%8C%20%CE%BA%CE%B1%CF%84%CE%B1%CF%86%CF%8D%CE%B3%CE%B9%CE%BF%20%CF%83%CF%84%CE%BF%20%CE%9A%CE%B1%CF%84%CF%83%CE%B9%CE%BC%CE%AF%CE%B4%CE%B9%20%CE%BC%CE%AD%CF%87%CF%81%CE%B9%20%CE%9B%CE%AC%CE%BA%CE%BA%CE%B1%20%CE%A4%CF%83%CE%B1%CE%BF%CF%8D%CF%83%CE%B7%20%CE%A0%CE%AC%CF%81%CE%BD%CE%B7%CE%B8%CE%B1%CF%82",
       "difficulty": "",
-      "status": "active",
+      "status": "cancelled",
       "firstNotifiedAt": "2026-12-11T04:31:33.180Z",
-      "lastUpdatedAt": "2026-12-17T08:03:29.032Z"
+      "lastUpdatedAt": "2026-12-21T20:21:47.978Z"
     },
     {
       "club": "ΕΟΣ Αθηνών",
@@ -428,11 +452,11 @@
       "endDate": "2027-01-24",
       "displayDate": "24 Ιανο",
       "title": "Δίρφυ Ευβοίας – 2 Ομάδες",
-      "url": "https://aos.gr/programma-exormiseon-2027/#:~:text=%CE%94%CE%AF%CF%81%CF%86%CF%85%20%CE%95%CF%85%CE%B2%CE%BF%CE%AF%CE%B1%CF%82%20%E2%80%93%202%20%CE%9F%CE%BC%CE%AC%CE%B4%CE%B5%CF%82",
-      "difficulty": "1, 5",
+      "url": "https://aos.gr/dipli-exormisi-dirfy-24-1-pezoporiko-kai-oreivatiko-programma/",
+      "difficulty": "1, 6",
       "status": "active",
       "firstNotifiedAt": "2026-12-11T04:31:33.180Z",
-      "lastUpdatedAt": "2026-12-17T08:03:29.032Z"
+      "lastUpdatedAt": "2026-12-21T20:21:47.978Z"
     },
     {
       "club": "ΕΟΣ Αθηνών",
@@ -512,11 +536,11 @@
       "endDate": "2027-01-31",
       "displayDate": "30-31 Ιανο",
       "title": "Χειμερινός Ερύμανθος – Κορυφή Δόντι και Τρεις Γυναίκες",
-      "url": "https://aos.gr/programma-exormiseon-2027/#:~:text=%CE%A7%CE%B5%CE%B9%CE%BC%CE%B5%CF%81%CE%B9%CE%BD%CF%8C%CF%82%20%CE%95%CF%81%CF%8D%CE%BC%CE%B1%CE%BD%CE%B8%CE%BF%CF%82%20%E2%80%93%20%CE%9A%CE%BF%CF%81%CF%85%CF%86%CE%AE%20%CE%94%CF%8C%CE%BD%CF%84%CE%B9%20%CE%BA%CE%B1%CE%B9%20%CE%A4%CF%81%CE%B5%CE%B9%CF%82%20%CE%93%CF%85%CE%BD%CE%B1%CE%AF%CE%BA%CE%B5%CF%82",
+      "url": "https://aos.gr/30-01-31-01-2027-erymanthos-koryfi-donti-treis-gynaikes/",
       "difficulty": "2+, 6",
       "status": "active",
       "firstNotifiedAt": "2026-12-11T04:31:33.180Z",
-      "lastUpdatedAt": "2026-12-17T08:03:29.032Z"
+      "lastUpdatedAt": "2026-12-21T20:21:47.978Z"
     },
     {
       "club": "ΠΟΑ",
@@ -547,12 +571,12 @@
       "startDate": "2027-01-31",
       "endDate": "2027-01-31",
       "displayDate": "31 Ιανο",
-      "title": "Λίμνη Τσιβλού – Περιστέρα",
-      "url": "https://aos.gr/programma-exormiseon-2027/#:~:text=%CE%9B%CE%AF%CE%BC%CE%BD%CE%B7%20%CE%A4%CF%83%CE%B9%CE%B2%CE%BB%CE%BF%CF%8D%20%E2%80%93%20%CE%A0%CE%B5%CF%81%CE%B9%CF%83%CF%84%CE%AD%CF%81%CE%B1",
+      "title": "Λίμνη Τσιβλού",
+      "url": "https://aos.gr/kyriaki-31-1-2027-limni-tsivlou-peristera/",
       "difficulty": "1",
       "status": "active",
       "firstNotifiedAt": "2026-12-11T04:31:33.180Z",
-      "lastUpdatedAt": "2026-12-17T08:03:29.032Z"
+      "lastUpdatedAt": "2026-12-21T20:21:47.978Z"
     },
     {
       "club": "ΑΟΣ",
@@ -560,11 +584,11 @@
       "endDate": "2027-01-31",
       "displayDate": "31 Ιανο",
       "title": "Climbing Bus",
-      "url": "https://aos.gr/programma-exormiseon-2027/#:~:text=Climbing%20Bus",
+      "url": "https://aos.gr/trechouses-kai-eperchomenes-anavaseis-kai-ekdiloseis/#:~:text=Climbing%20Bus",
       "difficulty": "",
       "status": "active",
       "firstNotifiedAt": "2026-12-11T04:31:33.180Z",
-      "lastUpdatedAt": "2026-12-17T08:03:29.032Z"
+      "lastUpdatedAt": "2026-12-21T20:21:47.978Z"
     },
     {
       "club": "ΕΟΣ Αθηνών",
@@ -718,9 +742,9 @@
       "title": "Κυλλήνη (Ζήρεια) κορυφή Χιόνι (2.117μ.) δάσος Μογγοστού. Σαϊτάς (1.814μ.). Κοπή πρωτοχρονιάτικης πίτας Κεφαλάρι",
       "url": "https://eposfilis.gr/event/%ce%ba%cf%85%ce%bb%ce%bb%ce%ae%ce%bd%ce%b7-%ce%b6%ce%ae%cf%81%ce%b5%ce%b9%ce%b1-%ce%ba%ce%bf%cf%81%cf%85%cf%86%ce%ae-%cf%87%ce%b9%cf%8c%ce%bd%ce%b9-2-117%ce%bc-%ce%b4%ce%ac%cf%83%ce%bf%cf%82/",
       "difficulty": "1, 2, 6",
-      "status": "active",
+      "status": "cancelled",
       "firstNotifiedAt": "2026-12-01T00:10:49.955Z",
-      "lastUpdatedAt": "2026-12-01T00:10:49.955Z"
+      "lastUpdatedAt": "2026-12-21T20:21:47.978Z"
     },
     {
       "club": "ΑΟΣ",
@@ -783,6 +807,18 @@
       "lastUpdatedAt": "2026-12-17T08:03:29.032Z"
     },
     {
+      "club": "ΑΟΣ",
+      "startDate": "2027-02-13",
+      "endDate": "2027-02-13",
+      "displayDate": "13 Φεβρ",
+      "title": "Συντήρηση μονοπατιού Λάκκα Τσαούση κορφή Ξεροβούνι Πάρνηθας",
+      "url": "https://aos.gr/programma-exormiseon-2027/#:~:text=%CE%A3%CF%85%CE%BD%CF%84%CE%AE%CF%81%CE%B7%CF%83%CE%B7%20%CE%BC%CE%BF%CE%BD%CE%BF%CF%80%CE%B1%CF%84%CE%B9%CE%BF%CF%8D%20%CE%9B%CE%AC%CE%BA%CE%BA%CE%B1%20%CE%A4%CF%83%CE%B1%CE%BF%CF%8D%CF%83%CE%B7%20%CE%BA%CE%BF%CF%81%CF%86%CE%AE%20%CE%9E%CE%B5%CF%81%CE%BF%CE%B2%CE%BF%CF%8D%CE%BD%CE%B9%20%CE%A0%CE%AC%CF%81%CE%BD%CE%B7%CE%B8%CE%B1%CF%82",
+      "difficulty": "",
+      "status": "active",
+      "firstNotifiedAt": "2026-12-11T04:31:33.180Z",
+      "lastUpdatedAt": "2026-12-21T20:21:47.978Z"
+    },
+    {
       "club": "ΦΟΠ",
       "startDate": "2027-02-13",
       "endDate": "2027-02-13",
@@ -828,18 +864,6 @@
       "difficulty": "5, 6",
       "status": "active",
       "firstNotifiedAt": "2026-12-17T08:03:29.032Z",
-      "lastUpdatedAt": "2026-12-17T08:03:29.032Z"
-    },
-    {
-      "club": "ΑΟΣ",
-      "startDate": "2027-02-14",
-      "endDate": "2027-02-14",
-      "displayDate": "14 Φεβρ",
-      "title": "Συντήρηση μονοπατιού Λάκκα Τσαούση κορφή Ξεροβούνι Πάρνηθας",
-      "url": "https://aos.gr/programma-exormiseon-2027/#:~:text=%CE%A3%CF%85%CE%BD%CF%84%CE%AE%CF%81%CE%B7%CF%83%CE%B7%20%CE%BC%CE%BF%CE%BD%CE%BF%CF%80%CE%B1%CF%84%CE%B9%CE%BF%CF%8D%20%CE%9B%CE%AC%CE%BA%CE%BA%CE%B1%20%CE%A4%CF%83%CE%B1%CE%BF%CF%8D%CF%83%CE%B7%20%CE%BA%CE%BF%CF%81%CF%86%CE%AE%20%CE%9E%CE%B5%CF%81%CE%BF%CE%B2%CE%BF%CF%8D%CE%BD%CE%B9%20%CE%A0%CE%AC%CF%81%CE%BD%CE%B7%CE%B8%CE%B1%CF%82",
-      "difficulty": "",
-      "status": "active",
-      "firstNotifiedAt": "2026-12-11T04:31:33.180Z",
       "lastUpdatedAt": "2026-12-17T08:03:29.032Z"
     },
     {
