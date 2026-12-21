@@ -1,43 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T23:56:41.410Z",
+  "updatedAt": "2026-12-21T00:30:03.048Z",
   "events": [
-    {
-      "club": "ΕΠΟΣ Φυλής",
-      "startDate": "2026-12-12",
-      "endDate": "2026-12-13",
-      "displayDate": "12-13/12",
-      "title": "Αχαϊα: Χελμός, «Χτένια» Ψηλή Κορφή (2.355μ.) διάσχιση κορυφογραμμής (Λίμνη Δόξας – Ψηλή Κορφή – Χτένια – Χιονοδρομικό Κέντρο Καλαβρύτων)",
-      "url": "https://eposfilis.gr/event/11-13-12-%ce%b1%cf%87%ce%b1%cf%8a%ce%b1-%cf%87%ce%b5%ce%bb%ce%bc%cf%8c%cf%82-%cf%87%cf%84%ce%ad%ce%bd%ce%b9%ce%b1-%ce%b3%ce%b1%cf%81%ce%b4%ce%af%ce%ba%ce%b9-2-182%ce%bc/",
-      "difficulty": "3, 4",
-      "status": "expired",
-      "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-12-14T02:33:40.334Z"
-    },
-    {
-      "club": "ΦΟΠ",
-      "startDate": "2026-12-12",
-      "endDate": "2026-12-13",
-      "displayDate": "12-13/12",
-      "title": "ΓΚΙΩΝΑ",
-      "url": "https://fop.gr/#:~:text=%CE%93%CE%9A%CE%99%CE%A9%CE%9D%CE%91",
-      "difficulty": "3",
-      "status": "expired",
-      "firstNotifiedAt": "2026-12-05T19:24:20.250Z",
-      "lastUpdatedAt": "2026-12-14T02:33:40.334Z"
-    },
-    {
-      "club": "ΑΟΣ",
-      "startDate": "2026-12-13",
-      "endDate": "2026-12-13",
-      "displayDate": "13 Δεκε",
-      "title": "Μικρή Ζήρεια – Χαράδρα Φλαμπουρίτσας",
-      "url": "https://aos.gr/13-12-pezoporia-sti-charadra-tis-flabouritsas-zireia/",
-      "difficulty": "1",
-      "status": "expired",
-      "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-12-14T02:33:40.334Z"
-    },
     {
       "club": "ΕΟΣ Αθηνών",
       "startDate": "2026-12-13",
@@ -46,30 +10,6 @@
       "title": "ΣΤΕΜΝΙΤΣΑ – ΚΟΡΥΦΗ ΚΛΙΝΙΤΣΑ (1546 μ.)",
       "url": "https://www.eosathinon.gr/anavaseis/programma/#12-26:~:text=%CE%A3%CE%A4%CE%95%CE%9C%CE%9D%CE%99%CE%A4%CE%A3%CE%91%20%E2%80%93%20%CE%9A%CE%9F%CE%A1%CE%A5%CE%A6%CE%97%20%CE%9A%CE%9B%CE%99%CE%9D%CE%99%CE%A4%CE%A3%CE%91%20(1546%20%CE%BC.)",
       "difficulty": "2",
-      "status": "expired",
-      "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-12-14T02:33:40.334Z"
-    },
-    {
-      "club": "ΕΟΣ Ηλιούπολης",
-      "startDate": "2026-12-13",
-      "endDate": "2026-12-13",
-      "displayDate": "13/12",
-      "title": "Παρνασσός κυκλική (Πολύδροσος-Αγία Ελεούσα-Ιερό Δήμητρας)",
-      "url": "https://eosh.gr/expeditions/parnassus-polydrosos-agia-eleusa-sanctuary-of-demeter-polydrosos-circular",
-      "difficulty": "1",
-      "status": "expired",
-      "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-12-14T02:33:40.334Z"
-    },
-    {
-      "club": "ΕΟΣ Ηλιούπολης",
-      "startDate": "2026-12-13",
-      "endDate": "2026-12-13",
-      "displayDate": "13/12",
-      "title": "Υμηττός (Καισαριανή-OTE-κεραίες-Καλοπούλα)",
-      "url": "https://eosh.gr/expeditions/hymettus-kaisariani-ote-keraies-kalopoula",
-      "difficulty": "1+",
       "status": "expired",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
       "lastUpdatedAt": "2026-12-14T02:33:40.334Z"
@@ -97,18 +37,6 @@
       "status": "expired",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
       "lastUpdatedAt": "2026-12-14T12:49:25.156Z"
-    },
-    {
-      "club": "ΦΟΠ",
-      "startDate": "2026-12-13",
-      "endDate": "2026-12-13",
-      "displayDate": "13/12",
-      "title": "ΧΕΛΜΟΣ (ΛΙΜΝΗ ΔΟΞΑ-ΠΛΑΝΗΤΕΡΟ)",
-      "url": "https://fop.gr/#:~:text=%CE%A7%CE%95%CE%9B%CE%9C%CE%9F%CE%A3%20(%CE%9B%CE%99%CE%9C%CE%9D%CE%97%20%CE%94%CE%9F%CE%9E%CE%91-%CE%A0%CE%9B%CE%91%CE%9D%CE%97%CE%A4%CE%95%CE%A1%CE%9F)",
-      "difficulty": "1-2",
-      "status": "cancelled",
-      "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-12-05T19:24:20.250Z"
     },
     {
       "club": "ΕΟΣ Ηλιούπολης",
@@ -166,9 +94,9 @@
       "title": "Υμηττός – Δρακόσπιτο",
       "url": "https://aos.gr/kyriaki-20-dekemvriou-ymittos-drakospito/",
       "difficulty": "1",
-      "status": "active",
+      "status": "expired",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-12-11T04:31:33.180Z"
+      "lastUpdatedAt": "2026-12-21T00:30:03.048Z"
     },
     {
       "club": "ΕΟΣ Αθηνών",
@@ -190,9 +118,9 @@
       "title": "Υμηττός διάσχιση νο10 (πορεία Π Αλεκιζόγλου: Αγ Ιωάννης Κυνηγός-Βάρη)",
       "url": "https://eosh.gr/expeditions/20-dec-2026-hymettus-crossing-10-ag-ioannis-kynigos-vari-p-alekizoglou-hike",
       "difficulty": "3",
-      "status": "active",
+      "status": "expired",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+      "lastUpdatedAt": "2026-12-21T00:30:03.048Z"
     },
     {
       "club": "ΠΟΑ",
@@ -226,9 +154,9 @@
       "title": "ΠΑΡΝΗΘΑ (ΑΓ. ΜΕΡΚΟΥΡΙΟΣ – ΜΟΛΑ - ΜΑΚΡΥΧΩΡΑΦΟ)",
       "url": "https://fop.gr/#:~:text=%CE%A0%CE%91%CE%A1%CE%9D%CE%97%CE%98%CE%91%20(%CE%91%CE%93.%20%CE%9C%CE%95%CE%A1%CE%9A%CE%9F%CE%A5%CE%A1%CE%99%CE%9F%CE%A3%20%E2%80%93%20%CE%9C%CE%9F%CE%9B%CE%91%20-%20%CE%9C%CE%91%CE%9A%CE%A1%CE%A5%CE%A7%CE%A9%CE%A1%CE%91%CE%A6%CE%9F)",
       "difficulty": "",
-      "status": "active",
+      "status": "expired",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+      "lastUpdatedAt": "2026-12-21T00:30:03.048Z"
     },
     {
       "club": "ΕΟΣ Ηλιούπολης",
@@ -289,6 +217,18 @@
       "status": "active",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
       "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+    },
+    {
+      "club": "ΕΟΣ Αχαρνών",
+      "startDate": "2027-01-09",
+      "endDate": "2027-01-10",
+      "displayDate": "9-10/1",
+      "title": "ΠΑΡΝΩΝΑΣ (ΑΠΟΦΟΙΤΟΙ ΣΧΟΛΩΝ ΟΡΕΙΒΑΣΙΑΣ ΕΟΣ ΑΧΑΡΝΩΝ)",
+      "url": "https://eosacharnon.xmiddleware.com/el/booking/cmxw8rvfu007cpm01hwwj4qw8",
+      "difficulty": "Α, Β",
+      "status": "active",
+      "firstNotifiedAt": "2026-12-21T00:30:03.048Z",
+      "lastUpdatedAt": "2026-12-21T00:30:03.048Z"
     },
     {
       "club": "ΠΟΑ",
@@ -481,6 +421,18 @@
       "status": "active",
       "firstNotifiedAt": "2026-12-15T08:47:27.560Z",
       "lastUpdatedAt": "2026-12-15T08:47:27.560Z"
+    },
+    {
+      "club": "ΕΟΣ Αχαρνών",
+      "startDate": "2027-01-23",
+      "endDate": "2027-01-24",
+      "displayDate": "23-24/1",
+      "title": "ΤΑΥΓΕΤΟΣ (ΑΠΟΦΟΙΤΟΙ ΣΧΟΛΩΝ ΟΡΕΙΒΑΣΙΑΣ ΕΟΣ ΑΧΑΡΝΩΝ)",
+      "url": "https://eosacharnon.xmiddleware.com/el/booking/cmxw8yj4x007epm01rcu1m2q8",
+      "difficulty": "Δ+",
+      "status": "active",
+      "firstNotifiedAt": "2026-12-21T00:30:03.048Z",
+      "lastUpdatedAt": "2026-12-21T00:30:03.048Z"
     },
     {
       "club": "ΕΟΣ Ηλιούπολης",
@@ -747,6 +699,18 @@
       "lastUpdatedAt": "2026-12-15T08:47:27.560Z"
     },
     {
+      "club": "ΕΟΣ Αχαρνών",
+      "startDate": "2027-02-06",
+      "endDate": "2027-02-07",
+      "displayDate": "6-7/2",
+      "title": "ΜΑΙΝΑΛΟ (ΑΠΟΦΟΙΤΟΙ ΣΧΟΛΩΝ ΟΡΕΙΒΑΣΙΑΣ ΕΟΣ ΑΧΑΡΝΩΝ)",
+      "url": "https://eosacharnon.xmiddleware.com/el/booking/cmxw98yuk007jpm010ebjtz1u",
+      "difficulty": "Β",
+      "status": "active",
+      "firstNotifiedAt": "2026-12-21T00:30:03.048Z",
+      "lastUpdatedAt": "2026-12-21T00:30:03.048Z"
+    },
+    {
       "club": "ΕΟΣ Ηλιούπολης",
       "startDate": "2027-02-06",
       "endDate": "2027-02-07",
@@ -967,6 +931,18 @@
       "startDate": "2027-02-20",
       "endDate": "2027-02-21",
       "displayDate": "20-21/2",
+      "title": "ΒΕΛΟΥΧΙ  (ΑΠΟΦΟΙΤΟΙ ΣΧΟΛΩΝ ΟΡΕΙΒΑΣΙΑΣ ΕΟΣ ΑΧΑΡΝΩΝ)",
+      "url": "https://eosacharnon.xmiddleware.com/el/booking/cmxw9imzl007mpm01ubj34a9r",
+      "difficulty": "Δ+",
+      "status": "active",
+      "firstNotifiedAt": "2026-12-21T00:30:03.048Z",
+      "lastUpdatedAt": "2026-12-21T00:30:03.048Z"
+    },
+    {
+      "club": "ΕΟΣ Αχαρνών",
+      "startDate": "2027-02-20",
+      "endDate": "2027-02-21",
+      "displayDate": "20-21/2",
       "title": "Χειμερινή ανάβαση στην Νεμέρτσικα (Δούσκος), με ΦΟΣ Πωγωνίου",
       "url": "https://eosacharnon.xmiddleware.com/el/booking/cmvjngosk0018t401ohujhhgo",
       "difficulty": "Δ+",
@@ -1040,11 +1016,11 @@
       "endDate": "2027-02-28",
       "displayDate": "26-28/2",
       "title": "Ορειβατικό Σκι Τζουμέρκα Θεοδώριανα Καταφίδι και Πινακούλι",
-      "url": "https://eosacharnon.xmiddleware.com/el/booking/cmvxm88ip00x1t401e6cse8zs",
+      "url": "https://eosacharnon.xmiddleware.com/el/booking/cmwcan6rg019ot401g2jvb0bq",
       "difficulty": "Γ+",
       "status": "active",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+      "lastUpdatedAt": "2026-12-21T00:30:03.048Z"
     },
     {
       "club": "ΕΟΣ Αχαρνών",
@@ -1177,6 +1153,18 @@
       "status": "active",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
       "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+    },
+    {
+      "club": "ΕΟΣ Αχαρνών",
+      "startDate": "2027-03-06",
+      "endDate": "2027-03-07",
+      "displayDate": "6-7/3",
+      "title": "ΠΑΡΝΑΣΣΟΣ (ΑΠΟΦΟΙΤΟΙ ΣΧΟΛΩΝ ΟΡΕΙΒΑΣΙΑΣ ΕΟΣ ΑΧΑΡΝΩΝ)",
+      "url": "https://eosacharnon.xmiddleware.com/el/booking/cmxw9uno1007spm01v7ew0sbb",
+      "difficulty": "Δ+",
+      "status": "active",
+      "firstNotifiedAt": "2026-12-21T00:30:03.048Z",
+      "lastUpdatedAt": "2026-12-21T00:30:03.048Z"
     },
     {
       "club": "ΕΟΣ Ηλιούπολης",
@@ -1333,6 +1321,18 @@
       "status": "active",
       "firstNotifiedAt": "2026-12-15T08:47:27.560Z",
       "lastUpdatedAt": "2026-12-15T08:47:27.560Z"
+    },
+    {
+      "club": "ΕΟΣ Αχαρνών",
+      "startDate": "2027-03-20",
+      "endDate": "2027-03-21",
+      "displayDate": "20-21/3",
+      "title": "ΒΑΡΔΟΥΣΙΑ (ΑΠΟΦΟΙΤΟΙ ΣΧΟΛΩΝ ΟΡΕΙΒΑΣΙΑΣ ΕΟΣ ΑΧΑΡΝΩΝ)",
+      "url": "https://eosacharnon.xmiddleware.com/el/booking/cmxwa43he007upm01wirpb4m0",
+      "difficulty": "Δ+",
+      "status": "active",
+      "firstNotifiedAt": "2026-12-21T00:30:03.048Z",
+      "lastUpdatedAt": "2026-12-21T00:30:03.048Z"
     },
     {
       "club": "ΕΟΣ Αχαρνών",
