@@ -165,24 +165,6 @@
   ],
   "ΠΟΑ": [
     {
-      "startDate": "2026-12-20",
-      "endDate": "2026-12-20",
-      "displayDate": "20/12",
-      "title": "Μονοπάτι Παρνασσού",
-      "club": "ΠΟΑ",
-      "url": "https://poa.gr/index.php/programma/#:~:text=%CE%9C%CE%BF%CE%BD%CE%BF%CF%80%CE%AC%CF%84%CE%B9%20%CE%A0%CE%B1%CF%81%CE%BD%CE%B1%CF%83%CF%83%CE%BF%CF%8D",
-      "difficulty": "Χ1"
-    },
-    {
-      "startDate": "2026-12-20",
-      "endDate": "2026-12-20",
-      "displayDate": "20/12",
-      "title": "Παρνασσός: Κορφούλες (1764μ.)",
-      "club": "ΠΟΑ",
-      "url": "https://poa.gr/index.php/programma/#:~:text=%CE%A0%CE%B1%CF%81%CE%BD%CE%B1%CF%83%CF%83%CF%8C%CF%82%3A%20%CE%9A%CE%BF%CF%81%CF%86%CE%BF%CF%8D%CE%BB%CE%B5%CF%82%20(1764%CE%BC.)",
-      "difficulty": "Χ2"
-    },
-    {
       "startDate": "2026-12-24",
       "endDate": "2026-12-27",
       "displayDate": "24-27/12",
@@ -1235,15 +1217,6 @@
       "difficulty": ""
     },
     {
-      "startDate": "2026-12-20",
-      "endDate": "2026-12-20",
-      "displayDate": "20/12",
-      "title": "ΕΛΑΤΗ – ΣΤΕΜΝΙΤΣΑ",
-      "club": "ΕΟΣ Αθηνών",
-      "url": "https://www.eosathinon.gr/anavaseis/programma/#12-26:~:text=%CE%95%CE%9B%CE%91%CE%A4%CE%97%20%E2%80%93%20%CE%A3%CE%A4%CE%95%CE%9C%CE%9D%CE%99%CE%A4%CE%A3%CE%91",
-      "difficulty": "2"
-    },
-    {
       "startDate": "2027-01-10",
       "endDate": "2027-01-10",
       "displayDate": "10/1",
@@ -1563,13 +1536,22 @@
   ],
   "ΦΟΝΙ": [
     {
-      "startDate": "2026-12-13",
-      "endDate": "2026-12-13",
-      "displayDate": "13 Δεκε",
-      "title": "Οι Λόφοι της Αθήνας",
+      "startDate": "2027-01-17",
+      "endDate": "2027-01-17",
+      "displayDate": "17 Ιανο",
+      "title": "Πεζοπορική & Περιηγητική : Μυκήνες",
       "club": "ΦΟΝΙ",
-      "url": "https://www.foni.org.gr/13-dekemvriou-2026-pezoporiki-oi-lofoi-tis-athinas/",
-      "difficulty": "1, 2"
+      "url": "https://www.foni.org.gr/17-ianouariou-2027-pezoporiki-periigitiki-mykines/",
+      "difficulty": "1"
+    },
+    {
+      "startDate": "2027-01-30",
+      "endDate": "2027-01-31",
+      "displayDate": "30-31 Ιανο",
+      "title": "Πεζοπορική & Ευεξίας : Λουτρά Σμοκόβου – Ρεντίνα – κορυφή Βουλγάρα",
+      "club": "ΦΟΝΙ",
+      "url": "https://www.foni.org.gr/30-31-ianouariou-2027-pezoporiki-evexias-loutra-smokovou-rentina-koryfi-voulgara/",
+      "difficulty": "Μέτρια"
     }
   ]
 }

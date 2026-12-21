@@ -171,6 +171,15 @@
     "difficulty": "1 ή Χ1"
   },
   {
+    "startDate": "2027-01-17",
+    "endDate": "2027-01-17",
+    "displayDate": "17 Ιανο",
+    "title": "Πεζοπορική & Περιηγητική : Μυκήνες",
+    "club": "ΦΟΝΙ",
+    "url": "https://www.foni.org.gr/17-ianouariou-2027-pezoporiki-periigitiki-mykines/",
+    "difficulty": "1"
+  },
+  {
     "startDate": "2027-01-19",
     "endDate": "2027-01-19",
     "displayDate": "19/1",
@@ -295,6 +304,15 @@
     "club": "ΠΟΑ",
     "url": "https://poa.gr/index.php/programma/#:~:text=%CE%A3%CF%80%CE%AC%CE%BD%CE%B9%CE%B5%CF%82%20%CE%A7%CE%B5%CE%B9%CE%BC%CE%B5%CF%81%CE%B9%CE%BD%CE%AD%CF%82.%20%CE%93%CE%BA%CE%B9%CF%8E%CE%BD%CE%B1%3A%20%CE%A0%CF%85%CF%81%CE%B1%CE%BC%CE%AF%CE%B4%CE%B1%20(2508%CE%BC.)%20%E2%80%93%20%CE%A0%CF%81%CE%BF%CF%86.%20%CE%97%CE%BB%CE%AF%CE%B1%CF%82%20(2299%CE%BC.)",
     "difficulty": "Χ2"
+  },
+  {
+    "startDate": "2027-01-30",
+    "endDate": "2027-01-31",
+    "displayDate": "30-31 Ιανο",
+    "title": "Πεζοπορική & Ευεξίας : Λουτρά Σμοκόβου – Ρεντίνα – κορυφή Βουλγάρα",
+    "club": "ΦΟΝΙ",
+    "url": "https://www.foni.org.gr/30-31-ianouariou-2027-pezoporiki-evexias-loutra-smokovou-rentina-koryfi-voulgara/",
+    "difficulty": "Μέτρια"
   },
   {
     "startDate": "2027-01-31",

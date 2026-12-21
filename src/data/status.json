@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-21T00:29:21.891Z",
+  "lastUpdated": "2026-12-21T08:18:55.722Z",
   "logs": [
     {
       "club": "ΕΟΣ Αχαρνών",
@@ -62,57 +62,57 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 808683,
+          "size": 808682,
           "slug": "aos_gr_wp-json-wp-v2-posts_per_page-25"
         }
       ]
     },
     {
       "club": "ΠΟΑ",
-      "status": "warning",
-      "details": "Error: 0 parsed (bot challenge/network error) - preserved 41 healthy events",
-      "parsedCount": 0,
-      "preservedCount": 41,
-      "totalCount": 41,
-      "fallback": "full",
-      "fetchFailed": true,
-      "fetchErrorSummary": "HTTP 403 (Cloudflare / anti-bot)",
+      "status": "success",
+      "details": "Parsed 42 events",
+      "parsedCount": 42,
+      "preservedCount": 0,
+      "totalCount": 42,
+      "fallback": "none",
+      "fetchFailed": false,
+      "fetchErrorSummary": null,
       "fetch": [
         {
           "url": "https://poa.gr/index.php/programma/",
-          "success": false,
-          "status": "Cloudflare / Anti-bot Challenge Detected",
-          "code": 403,
-          "size": 0,
+          "success": true,
+          "status": "OK",
+          "code": 200,
+          "size": 214920,
           "slug": "poa_gr_index_php-programma"
         }
       ]
     },
     {
       "club": "ΕΟΣ Αθηνών",
-      "status": "warning",
-      "details": "Error: 0 parsed (bot challenge/network error) - preserved 13 healthy events",
-      "parsedCount": 0,
-      "preservedCount": 13,
+      "status": "success",
+      "details": "Parsed 13 events",
+      "parsedCount": 13,
+      "preservedCount": 0,
       "totalCount": 13,
-      "fallback": "full",
-      "fetchFailed": true,
-      "fetchErrorSummary": "HTTP 403 (Cloudflare / anti-bot)",
+      "fallback": "none",
+      "fetchFailed": false,
+      "fetchErrorSummary": null,
       "fetch": [
         {
           "url": "https://www.eosathinon.gr/anavaseis/programma/",
-          "success": false,
-          "status": "Cloudflare / Anti-bot Challenge Detected",
-          "code": 403,
-          "size": 0,
+          "success": true,
+          "status": "OK",
+          "code": 200,
+          "size": 170635,
           "slug": "eosathinon_gr_anavaseis-programma"
         },
         {
           "url": "https://www.eosathinon.gr/anavaseis/anavaseis-exoterikoy/",
-          "success": false,
-          "status": "Cloudflare / Anti-bot Challenge Detected",
-          "code": 403,
-          "size": 0,
+          "success": true,
+          "status": "OK",
+          "code": 200,
+          "size": 223119,
           "slug": "eosathinon_gr_anavaseis-anavaseis-exoterikoy"
         }
       ]
@@ -133,28 +133,28 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 383423,
+          "size": 368937,
           "slug": "eosh_gr_api-trips"
         }
       ]
     },
     {
       "club": "ΦΟΝΙ",
-      "status": "error",
-      "details": "Error: 0",
-      "parsedCount": 0,
+      "status": "success",
+      "details": "Parsed 2 events",
+      "parsedCount": 2,
       "preservedCount": 0,
-      "totalCount": 0,
+      "totalCount": 2,
       "fallback": "none",
-      "fetchFailed": true,
-      "fetchErrorSummary": "HTTP 403 (Cloudflare / anti-bot)",
+      "fetchFailed": false,
+      "fetchErrorSummary": null,
       "fetch": [
         {
           "url": "https://www.foni.org.gr/wp-json/wp/v2/posts?categories=59&per_page=25",
-          "success": false,
-          "status": "Cloudflare / Anti-bot Challenge Detected",
-          "code": 403,
-          "size": 0,
+          "success": true,
+          "status": "OK",
+          "code": 200,
+          "size": 674061,
           "slug": "foni_org_gr_wp-json-wp-v2-posts_categories-59-per_page-25"
         }
       ]
@@ -196,7 +196,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 130455,
+          "size": 130454,
           "slug": "fop_gr"
         }
       ]
