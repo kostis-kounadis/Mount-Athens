@@ -29,6 +29,7 @@ import {
   buildSubscriberMessages,
   buildAdminHealthAlert,
   createLedgerEntry,
+  formatFetchError,
   runNotifications
 } from '../scripts/send-notifications.js';
 
@@ -1209,6 +1210,7 @@ test('end-to-end runNotifications: --dry-run has zero disk side effects; total f
       env: baseEnv,
       argv: [],
       todayStr: '2026-11-27',
+      retryDelaysMs: [0, 0],
       fetchImpl: async (url, opts) => {
         const body = JSON.parse(opts.body);
         requestsFail.push({ url, chatId: body.chat_id, text: body.text });
@@ -1230,6 +1232,7 @@ test('end-to-end runNotifications: --dry-run has zero disk side effects; total f
       env: baseEnv,
       argv: [],
       todayStr: '2026-11-27',
+      retryDelaysMs: [0, 0],
       fetchImpl: async (url) => {
         if (url.includes('buttondown.com')) {
           return { ok: false, status: 429, text: async () => 'Rate limited' };
@@ -1660,6 +1663,121 @@ test('regression: natural end-of-season schedule gap (0 upcoming + 0 active base
     const rDropped = detectAnomalies({ paths, todayStr: '2026-12-14', nowIso: '2026-12-14T06:35:00.000Z' });
     assert.equal(rDropped.hasCriticalAnomalies, true);
     assert.equal(rDropped.clubHealth.clubs['ΦΟΝΙ'].status, 'parser_error');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('send-notifications: retries transient fetch failed errors, surfaces err.cause, skips retry on 401, and tailors admin guidance', async () => {
+  // 1. formatFetchError surfaces nested err.cause code and message
+  const netErr = new TypeError('fetch failed', {
+    cause: Object.assign(new Error('read ECONNRESET'), { code: 'ECONNRESET' })
+  });
+  assert.equal(formatFetchError(netErr), 'fetch failed (ECONNRESET: read ECONNRESET)');
+  assert.equal(formatFetchError(new Error('plain error')), 'plain error');
+
+  // 2. Admin guidance distinguishes transient network/5xx errors from 401/403 auth errors
+  const transientAlert = buildAdminHealthAlert({
+    broadcastErrors: [{ channel: 'Telegram Channel', message: 'fetch failed (ECONNRESET: read ECONNRESET)' }],
+    isScrapeRun: true
+  });
+  assert.ok(transientAlert[0].includes('προσωρινό σφάλμα δικτύου'));
+  assert.ok(!transientAlert[0].includes('Έλεγξε το API token'));
+
+  const authAlert = buildAdminHealthAlert({
+    broadcastErrors: [{ channel: 'Telegram Channel', message: 'Telegram API error (401) for chat @c: Unauthorized' }],
+    isScrapeRun: true
+  });
+  assert.ok(authAlert[0].includes('Έλεγξε το API token'));
+
+  // 3. End-to-end: transient Telegram Channel failure on attempt 1 recovers on attempt 2; 401 fails fast without retry
+  const dir = makeTempDir();
+  try {
+    const paths = {
+      eventsFile: path.join(dir, 'events.json'),
+      ledgerFile: path.join(dir, 'notified-events.json'),
+      statusFile: path.join(dir, 'status.json'),
+      clubHealthFile: path.join(dir, 'club-health.json'),
+      anomalyReportFile: path.join(dir, 'anomaly_report.md'),
+      localSummaryFile: path.join(dir, 'last_sync_summary.md')
+    };
+    const ev1 = {
+      startDate: '2027-03-08', endDate: '2027-03-08', displayDate: '8/3',
+      title: 'Μαυρηνόρα', club: 'ΕΠΟΣ Φυλής', url: 'https://eposfilis.gr/event/1/', difficulty: '1+'
+    };
+    const ev2 = {
+      startDate: '2027-03-15', endDate: '2027-03-15', displayDate: '15/3',
+      title: 'Πάρνηθα', club: 'ΕΠΟΣ Φυλής', url: 'https://eposfilis.gr/event/2/', difficulty: '1'
+    };
+    fs.writeFileSync(paths.eventsFile, JSON.stringify([ev1, ev2]));
+    fs.writeFileSync(paths.ledgerFile, JSON.stringify({
+      version: 1,
+      updatedAt: '2026-12-17T00:00:00.000Z',
+      events: [createLedgerEntry(ev1, '2026-12-17T00:00:00.000Z')]
+    }));
+    fs.writeFileSync(paths.statusFile, JSON.stringify({
+      lastUpdated: '2026-12-17T17:16:00.000Z',
+      logs: [{ club: 'ΕΠΟΣ Φυλής', status: 'success', parsedCount: 2, preservedCount: 0, fetchFailed: false }]
+    }));
+    fs.writeFileSync(paths.clubHealthFile, JSON.stringify({
+      version: 1,
+      lastProcessedStatusTimestamp: '2026-12-17T17:16:00.000Z',
+      clubs: { 'ΕΠΟΣ Φυλής': { status: 'healthy' } }
+    }));
+
+    const baseEnv = {
+      TELEGRAM_BOT_TOKEN: 'test-token',
+      TELEGRAM_ADMIN_CHAT_ID: 'admin-123',
+      TELEGRAM_CHANNEL_ID: '@test_channel',
+      BUTTONDOWN_API_KEY: 'bd-key',
+      IS_SCRAPE_RUN: 'true'
+    };
+
+    let channelAttempts = 0;
+    const recoveredRes = await runNotifications({
+      paths,
+      env: baseEnv,
+      argv: [],
+      todayStr: '2026-12-17',
+      retryDelaysMs: [0, 0],
+      fetchImpl: async (url, opts) => {
+        const body = JSON.parse(opts.body);
+        if (body.chat_id === '@test_channel') {
+          channelAttempts++;
+          if (channelAttempts === 1) throw netErr;
+        }
+        return { ok: true, status: 200, text: async () => '{}' };
+      }
+    });
+    assert.equal(channelAttempts, 2);
+    assert.equal(recoveredRes.broadcastErrors.length, 0);
+    assert.equal(recoveredRes.ledgerPersisted, true);
+
+    // Reset ledger so ev2 is pending again, and verify 401 does NOT retry
+    fs.writeFileSync(paths.ledgerFile, JSON.stringify({
+      version: 1,
+      updatedAt: '2026-12-17T00:00:00.000Z',
+      events: [createLedgerEntry(ev1, '2026-12-17T00:00:00.000Z')]
+    }));
+    let authFailAttempts = 0;
+    const authFailRes = await runNotifications({
+      paths,
+      env: baseEnv,
+      argv: [],
+      todayStr: '2026-12-17',
+      retryDelaysMs: [0, 0],
+      fetchImpl: async (url, opts) => {
+        const body = JSON.parse(opts.body);
+        if (body.chat_id === '@test_channel') {
+          authFailAttempts++;
+          return { ok: false, status: 401, text: async () => 'Unauthorized' };
+        }
+        return { ok: true, status: 200, text: async () => '{}' };
+      }
+    });
+    assert.equal(authFailAttempts, 1, '401 Unauthorized must fail fast without retrying');
+    assert.equal(authFailRes.broadcastErrors.length, 1);
+    assert.ok(authFailRes.broadcastErrors[0].message.includes('(401)'));
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }

@@ -1121,7 +1121,12 @@ export function buildAdminHealthAlert({
 
   const guidanceLines = [`<b>Τι προτείνεται να κάνεις:</b>`];
   if (broadcastErrors.length > 0) {
-    guidanceLines.push(`• Έλεγξε το API token/κλειδί για το κανάλι που απέτυχε στο GitHub Actions Run. Αν απέτυχαν όλα τα κανάλια, οι εκκρεμείς ειδοποιήσεις θα ξανασταλούν αυτόματα στο επόμενο run.`);
+    const hasAuthOrClientError = broadcastErrors.some(e => /\b(?:400|401|403|404)\b/.test(String(e.message || '')));
+    if (hasAuthOrClientError) {
+      guidanceLines.push(`• Έλεγξε το API token/κλειδί ή τις ρυθμίσεις για το κανάλι που απέτυχε στο GitHub Actions Run. Αν απέτυχαν όλα τα κανάλια, οι εκκρεμείς ειδοποιήσεις θα ξανασταλούν αυτόματα στο επόμενο run.`);
+    } else {
+      guidanceLines.push(`• Πιθανό προσωρινό σφάλμα δικτύου ή υπηρεσίας (έγιναν ήδη αυτόματες επαναλήψεις). Δες το GitHub Actions Run για λεπτομέρειες — αν απέτυχαν όλα τα κανάλια, οι εκκρεμείς ειδοποιήσεις θα ξανασταλούν αυτόματα στο επόμενο run.`);
+    }
   }
   if (parserErrorClubs.length > 0) {
     guidanceLines.push(`• <b>Καλύτερη επιλογή (Parser/Site):</b> Άνοιξε το GitHub Issue και στείλε το έτοιμο prompt στον Antigravity Remote Agent για να διορθώσει τον parser ή το URL.`);
@@ -1253,45 +1258,115 @@ function recordAdminChangeLog({
   }
 }
 
-async function sendTelegramMessage(botToken, chatId, htmlText, fetchImpl = fetch) {
-  const url = `https://api.telegram.org/bot${botToken}/sendMessage`;
-  const res = await fetchImpl(url, {
-    method: 'POST',
-    signal: AbortSignal.timeout(15000),
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      chat_id: chatId,
-      text: htmlText,
-      parse_mode: 'HTML',
-      disable_web_page_preview: true
-    })
-  });
+const DEFAULT_RETRY_DELAYS_MS = [1000, 3000];
 
-  if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`Telegram API error (${res.status}) for chat ${chatId}: ${errText}`);
+export function formatFetchError(err) {
+  if (!err) return 'Unknown error';
+  const base = err.message || String(err);
+  const cause = err.cause;
+  if (!cause) return base;
+  const causeParts = [];
+  if (cause.code) causeParts.push(cause.code);
+  if (cause.message && cause.message !== base) causeParts.push(cause.message);
+  if (causeParts.length === 0) return base;
+  return `${base} (${causeParts.join(': ')})`;
+}
+
+function isRetryableStatus(status) {
+  return status === 429 || status >= 500;
+}
+
+async function sleep(ms) {
+  if (ms > 0) {
+    await new Promise(resolve => setTimeout(resolve, ms));
   }
 }
 
-async function sendButtondownEmail(apiKey, subject, body, fetchImpl = fetch) {
-  const res = await fetchImpl('https://api.buttondown.com/v1/emails', {
-    method: 'POST',
-    signal: AbortSignal.timeout(15000),
-    headers: {
-      'Authorization': `Token ${apiKey}`,
-      'Content-Type': 'application/json',
-      'X-Buttondown-Live-Dangerously': 'true'
-    },
-    body: JSON.stringify({
-      subject,
-      body,
-      status: 'about_to_send'
-    })
-  });
+async function sendTelegramMessage(botToken, chatId, htmlText, fetchImpl = fetch, retryDelaysMs = DEFAULT_RETRY_DELAYS_MS) {
+  const url = `https://api.telegram.org/bot${botToken}/sendMessage`;
+  let lastErr;
 
-  if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`Buttondown API error (${res.status}): ${errText}`);
+  for (let attempt = 0; attempt <= retryDelaysMs.length; attempt++) {
+    try {
+      const res = await fetchImpl(url, {
+        method: 'POST',
+        signal: AbortSignal.timeout(15000),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: chatId,
+          text: htmlText,
+          parse_mode: 'HTML',
+          disable_web_page_preview: true
+        })
+      });
+
+      if (res.ok) return;
+
+      const errText = await res.text();
+      const err = new Error(`Telegram API error (${res.status}) for chat ${chatId}: ${errText}`);
+      err.status = res.status;
+      if (!isRetryableStatus(res.status) || attempt === retryDelaysMs.length) {
+        throw err;
+      }
+      lastErr = err;
+    } catch (err) {
+      if (err?.status && !isRetryableStatus(err.status)) {
+        throw err;
+      }
+      lastErr = err;
+      if (attempt === retryDelaysMs.length) {
+        throw err;
+      }
+    }
+
+    const delayMs = retryDelaysMs[attempt];
+    console.warn(`[notifications] Telegram send attempt ${attempt + 1}/${retryDelaysMs.length + 1} failed (${formatFetchError(lastErr)}); retrying in ${delayMs}ms...`);
+    await sleep(delayMs);
+  }
+}
+
+async function sendButtondownEmail(apiKey, subject, body, fetchImpl = fetch, retryDelaysMs = DEFAULT_RETRY_DELAYS_MS) {
+  let lastErr;
+
+  for (let attempt = 0; attempt <= retryDelaysMs.length; attempt++) {
+    try {
+      const res = await fetchImpl('https://api.buttondown.com/v1/emails', {
+        method: 'POST',
+        signal: AbortSignal.timeout(15000),
+        headers: {
+          'Authorization': `Token ${apiKey}`,
+          'Content-Type': 'application/json',
+          'X-Buttondown-Live-Dangerously': 'true'
+        },
+        body: JSON.stringify({
+          subject,
+          body,
+          status: 'about_to_send'
+        })
+      });
+
+      if (res.ok) return;
+
+      const errText = await res.text();
+      const err = new Error(`Buttondown API error (${res.status}): ${errText}`);
+      err.status = res.status;
+      if (!isRetryableStatus(res.status) || attempt === retryDelaysMs.length) {
+        throw err;
+      }
+      lastErr = err;
+    } catch (err) {
+      if (err?.status && !isRetryableStatus(err.status)) {
+        throw err;
+      }
+      lastErr = err;
+      if (attempt === retryDelaysMs.length) {
+        throw err;
+      }
+    }
+
+    const delayMs = retryDelaysMs[attempt];
+    console.warn(`[notifications] Buttondown send attempt ${attempt + 1}/${retryDelaysMs.length + 1} failed (${formatFetchError(lastErr)}); retrying in ${delayMs}ms...`);
+    await sleep(delayMs);
   }
 }
 
@@ -1308,6 +1383,7 @@ export async function runNotifications(options = {}) {
   const paths = { ...DEFAULT_PATHS, ...(options.paths || {}) };
   const env = options.env || process.env;
   const fetchImpl = options.fetchImpl || fetch;
+  const retryDelaysMs = Array.isArray(options.retryDelaysMs) ? options.retryDelaysMs : DEFAULT_RETRY_DELAYS_MS;
   const args = options.argv || process.argv.slice(2);
 
   const isDryRun = args.includes('--dry-run');
@@ -1513,7 +1589,7 @@ export async function runNotifications(options = {}) {
         const adminChunks = [...telegramMessages];
         adminChunks[adminChunks.length - 1] += footer;
         for (const chunk of adminChunks.flatMap(m => chunkHtmlText(m, 3900))) {
-          await sendTelegramMessage(botToken, adminChatId, chunk, fetchImpl);
+          await sendTelegramMessage(botToken, adminChatId, chunk, fetchImpl, retryDelaysMs);
         }
         console.log(`[notifications] Sent --test-admin preview to Admin (${adminChatId}).`);
       } else {
@@ -1527,13 +1603,14 @@ export async function runNotifications(options = {}) {
         telegramAttempted = true;
         try {
           for (const msg of telegramMessages) {
-            await sendTelegramMessage(botToken, channelId, msg, fetchImpl);
+            await sendTelegramMessage(botToken, channelId, msg, fetchImpl, retryDelaysMs);
           }
           telegramSucceeded = true;
           console.log(`[notifications] Broadcast Telegram notification to Channel (${channelId}) in ${telegramMessages.length} message(s).`);
         } catch (err) {
-          console.error('[notifications] Failed to broadcast to Telegram Channel:', err.message);
-          broadcastErrors.push({ channel: 'Telegram Channel', message: err.message });
+          const errMsg = formatFetchError(err);
+          console.error('[notifications] Failed to broadcast to Telegram Channel:', errMsg);
+          broadcastErrors.push({ channel: 'Telegram Channel', message: errMsg });
         }
       } else {
         console.log('[notifications] TELEGRAM_BOT_TOKEN or TELEGRAM_CHANNEL_ID not set; skipping channel broadcast.');
@@ -1545,12 +1622,13 @@ export async function runNotifications(options = {}) {
       if (buttondownKey) {
         emailAttempted = true;
         try {
-          await sendButtondownEmail(buttondownKey, emailSubject, emailBody, fetchImpl);
+          await sendButtondownEmail(buttondownKey, emailSubject, emailBody, fetchImpl, retryDelaysMs);
           emailSucceeded = true;
           console.log('[notifications] Triggered Buttondown email broadcast.');
         } catch (err) {
-          console.error('[notifications] Failed to trigger Buttondown email broadcast:', err.message);
-          broadcastErrors.push({ channel: 'Buttondown Email', message: err.message });
+          const errMsg = formatFetchError(err);
+          console.error('[notifications] Failed to trigger Buttondown email broadcast:', errMsg);
+          broadcastErrors.push({ channel: 'Buttondown Email', message: errMsg });
         }
       } else {
         console.log('[notifications] BUTTONDOWN_API_KEY not set; skipping email broadcast.');
@@ -1588,11 +1666,11 @@ export async function runNotifications(options = {}) {
           const adminChunks = [...telegramMessages];
           adminChunks[adminChunks.length - 1] += adminFooter;
           for (const chunk of adminChunks.flatMap(m => chunkHtmlText(m, 3900))) {
-            await sendTelegramMessage(botToken, adminChatId, chunk, fetchImpl);
+            await sendTelegramMessage(botToken, adminChatId, chunk, fetchImpl, retryDelaysMs);
           }
           console.log(`[notifications] Sent broadcast summary to Admin (${adminChatId}).`);
         } catch (err) {
-          console.error('[notifications] Failed to send Admin broadcast summary:', err.message);
+          console.error('[notifications] Failed to send Admin broadcast summary:', formatFetchError(err));
         }
       }
     }
@@ -1636,12 +1714,12 @@ export async function runNotifications(options = {}) {
       } else if (botToken && adminChatId) {
         try {
           for (const chunk of adminHealthChunks) {
-            await sendTelegramMessage(botToken, adminChatId, chunk, fetchImpl);
+            await sendTelegramMessage(botToken, adminChatId, chunk, fetchImpl, retryDelaysMs);
           }
           adminHealthAlertSent = true;
           console.log(`[notifications] Sent plain-language Admin health alert (${adminHealthChunks.length} msg) to Admin (${adminChatId}).`);
         } catch (err) {
-          console.error('[notifications] Failed to send Admin health alert:', err.message);
+          console.error('[notifications] Failed to send Admin health alert:', formatFetchError(err));
         }
       }
     }
@@ -1658,12 +1736,12 @@ export async function runNotifications(options = {}) {
       } else if (botToken && adminChatId) {
         try {
           for (const chunk of newSourceChunks) {
-            await sendTelegramMessage(botToken, adminChatId, chunk, fetchImpl);
+            await sendTelegramMessage(botToken, adminChatId, chunk, fetchImpl, retryDelaysMs);
           }
           newSourceAlertSent = true;
           console.log(`[notifications] Sent new-source discovery alert to Admin (${adminChatId}).`);
         } catch (err) {
-          console.error('[notifications] Failed to send new-source discovery alert:', err.message);
+          console.error('[notifications] Failed to send new-source discovery alert:', formatFetchError(err));
         }
       }
     }
