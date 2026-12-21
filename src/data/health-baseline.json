@@ -1,15 +1,6 @@
 {
   "ΑΟΣ": [
     {
-      "startDate": "2026-12-20",
-      "endDate": "2026-12-20",
-      "displayDate": "20 Δεκε",
-      "title": "Υμηττός – Δρακόσπιτο",
-      "club": "ΑΟΣ",
-      "url": "https://aos.gr/kyriaki-20-dekemvriou-ymittos-drakospito/",
-      "difficulty": "1"
-    },
-    {
       "startDate": "2026-12-26",
       "endDate": "2026-12-26",
       "displayDate": "26 Δεκε",
@@ -817,6 +808,15 @@
       "difficulty": "Β, Γ"
     },
     {
+      "startDate": "2027-01-09",
+      "endDate": "2027-01-10",
+      "displayDate": "9-10/1",
+      "title": "ΠΑΡΝΩΝΑΣ (ΑΠΟΦΟΙΤΟΙ ΣΧΟΛΩΝ ΟΡΕΙΒΑΣΙΑΣ ΕΟΣ ΑΧΑΡΝΩΝ)",
+      "club": "ΕΟΣ Αχαρνών",
+      "url": "https://eosacharnon.xmiddleware.com/el/booking/cmxw8rvfu007cpm01hwwj4qw8",
+      "difficulty": "Α, Β"
+    },
+    {
       "startDate": "2027-01-16",
       "endDate": "2027-01-16",
       "displayDate": "16/1",
@@ -824,6 +824,15 @@
       "club": "ΕΟΣ Αχαρνών",
       "url": "https://eosacharnon.xmiddleware.com/el/booking/cmvi8a2ew0041k801tpyhkn9n",
       "difficulty": "Β, Δ"
+    },
+    {
+      "startDate": "2027-01-23",
+      "endDate": "2027-01-24",
+      "displayDate": "23-24/1",
+      "title": "ΤΑΥΓΕΤΟΣ (ΑΠΟΦΟΙΤΟΙ ΣΧΟΛΩΝ ΟΡΕΙΒΑΣΙΑΣ ΕΟΣ ΑΧΑΡΝΩΝ)",
+      "club": "ΕΟΣ Αχαρνών",
+      "url": "https://eosacharnon.xmiddleware.com/el/booking/cmxw8yj4x007epm01rcu1m2q8",
+      "difficulty": "Δ+"
     },
     {
       "startDate": "2027-01-24",
@@ -853,6 +862,15 @@
       "difficulty": "Δ"
     },
     {
+      "startDate": "2027-02-06",
+      "endDate": "2027-02-07",
+      "displayDate": "6-7/2",
+      "title": "ΜΑΙΝΑΛΟ (ΑΠΟΦΟΙΤΟΙ ΣΧΟΛΩΝ ΟΡΕΙΒΑΣΙΑΣ ΕΟΣ ΑΧΑΡΝΩΝ)",
+      "club": "ΕΟΣ Αχαρνών",
+      "url": "https://eosacharnon.xmiddleware.com/el/booking/cmxw98yuk007jpm010ebjtz1u",
+      "difficulty": "Β"
+    },
+    {
       "startDate": "2027-02-07",
       "endDate": "2027-02-07",
       "displayDate": "7/2",
@@ -874,6 +892,15 @@
       "startDate": "2027-02-20",
       "endDate": "2027-02-21",
       "displayDate": "20-21/2",
+      "title": "ΒΕΛΟΥΧΙ  (ΑΠΟΦΟΙΤΟΙ ΣΧΟΛΩΝ ΟΡΕΙΒΑΣΙΑΣ ΕΟΣ ΑΧΑΡΝΩΝ)",
+      "club": "ΕΟΣ Αχαρνών",
+      "url": "https://eosacharnon.xmiddleware.com/el/booking/cmxw9imzl007mpm01ubj34a9r",
+      "difficulty": "Δ+"
+    },
+    {
+      "startDate": "2027-02-20",
+      "endDate": "2027-02-21",
+      "displayDate": "20-21/2",
       "title": "Χειμερινή ανάβαση στην Νεμέρτσικα (Δούσκος), με ΦΟΣ Πωγωνίου",
       "club": "ΕΟΣ Αχαρνών",
       "url": "https://eosacharnon.xmiddleware.com/el/booking/cmvjngosk0018t401ohujhhgo",
@@ -885,7 +912,7 @@
       "displayDate": "26-28/2",
       "title": "Ορειβατικό Σκι Τζουμέρκα Θεοδώριανα Καταφίδι και Πινακούλι",
       "club": "ΕΟΣ Αχαρνών",
-      "url": "https://eosacharnon.xmiddleware.com/el/booking/cmvxm88ip00x1t401e6cse8zs",
+      "url": "https://eosacharnon.xmiddleware.com/el/booking/cmwcan6rg019ot401g2jvb0bq",
       "difficulty": "Γ+"
     },
     {
@@ -907,6 +934,15 @@
       "difficulty": "Γ"
     },
     {
+      "startDate": "2027-03-06",
+      "endDate": "2027-03-07",
+      "displayDate": "6-7/3",
+      "title": "ΠΑΡΝΑΣΣΟΣ (ΑΠΟΦΟΙΤΟΙ ΣΧΟΛΩΝ ΟΡΕΙΒΑΣΙΑΣ ΕΟΣ ΑΧΑΡΝΩΝ)",
+      "club": "ΕΟΣ Αχαρνών",
+      "url": "https://eosacharnon.xmiddleware.com/el/booking/cmxw9uno1007spm01v7ew0sbb",
+      "difficulty": "Δ+"
+    },
+    {
       "startDate": "2027-03-13",
       "endDate": "2027-03-15",
       "displayDate": "13-15/3",
@@ -914,6 +950,15 @@
       "club": "ΕΟΣ Αχαρνών",
       "url": "https://eosacharnon.xmiddleware.com/el/booking/cmwau20z2018ft401m13rtepb",
       "difficulty": "Δ"
+    },
+    {
+      "startDate": "2027-03-20",
+      "endDate": "2027-03-21",
+      "displayDate": "20-21/3",
+      "title": "ΒΑΡΔΟΥΣΙΑ (ΑΠΟΦΟΙΤΟΙ ΣΧΟΛΩΝ ΟΡΕΙΒΑΣΙΑΣ ΕΟΣ ΑΧΑΡΝΩΝ)",
+      "club": "ΕΟΣ Αχαρνών",
+      "url": "https://eosacharnon.xmiddleware.com/el/booking/cmxwa43he007upm01wirpb4m0",
+      "difficulty": "Δ+"
     },
     {
       "startDate": "2027-03-20",
@@ -989,15 +1034,6 @@
     }
   ],
   "ΦΟΠ": [
-    {
-      "startDate": "2026-12-20",
-      "endDate": "2026-12-20",
-      "displayDate": "20/12",
-      "title": "ΠΑΡΝΗΘΑ (ΑΓ. ΜΕΡΚΟΥΡΙΟΣ – ΜΟΛΑ - ΜΑΚΡΥΧΩΡΑΦΟ)",
-      "club": "ΦΟΠ",
-      "url": "https://fop.gr/#:~:text=%CE%A0%CE%91%CE%A1%CE%9D%CE%97%CE%98%CE%91%20(%CE%91%CE%93.%20%CE%9C%CE%95%CE%A1%CE%9A%CE%9F%CE%A5%CE%A1%CE%99%CE%9F%CE%A3%20%E2%80%93%20%CE%9C%CE%9F%CE%9B%CE%91%20-%20%CE%9C%CE%91%CE%9A%CE%A1%CE%A5%CE%A7%CE%A9%CE%A1%CE%91%CE%A6%CE%9F)",
-      "difficulty": ""
-    },
     {
       "startDate": "2027-01-10",
       "endDate": "2027-01-10",
@@ -1317,15 +1353,6 @@
     }
   ],
   "ΕΟΣ Ηλιούπολης": [
-    {
-      "startDate": "2026-12-20",
-      "endDate": "2026-12-20",
-      "displayDate": "20/12",
-      "title": "Υμηττός διάσχιση νο10 (πορεία Π Αλεκιζόγλου: Αγ Ιωάννης Κυνηγός-Βάρη)",
-      "club": "ΕΟΣ Ηλιούπολης",
-      "url": "https://eosh.gr/expeditions/20-dec-2026-hymettus-crossing-10-ag-ioannis-kynigos-vari-p-alekizoglou-hike",
-      "difficulty": "3"
-    },
     {
       "startDate": "2027-01-16",
       "endDate": "2027-01-17",

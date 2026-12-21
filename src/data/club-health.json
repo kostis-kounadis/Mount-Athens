@@ -1,63 +1,72 @@
 {
   "version": 1,
-  "lastRunAt": "2026-12-20T16:14:19.428Z",
-  "lastProcessedStatusTimestamp": "2026-12-20T16:14:19.205Z",
+  "lastRunAt": "2026-12-21T00:29:24.008Z",
+  "lastProcessedStatusTimestamp": "2026-12-21T00:29:21.891Z",
   "baselineAcceptedForTimestamp": null,
-  "overallStatus": "healthy",
-  "hasCriticalAnomalies": false,
-  "degradedClubs": [],
-  "transientFallbackClubs": [],
-  "criticalClubs": [],
+  "overallStatus": "critical",
+  "hasCriticalAnomalies": true,
+  "degradedClubs": [
+    "ΕΟΣ Αθηνών",
+    "ΠΟΑ",
+    "ΦΟΝΙ"
+  ],
+  "transientFallbackClubs": [
+    "ΕΟΣ Αθηνών",
+    "ΠΟΑ"
+  ],
+  "criticalClubs": [
+    "ΦΟΝΙ"
+  ],
   "clubs": {
     "ΑΟΣ": {
       "status": "healthy",
       "consecutiveFetchFallbacks": 0,
       "consecutiveFailures": 0,
-      "lastHealthyAt": "2026-12-20T16:14:19.205Z",
+      "lastHealthyAt": "2026-12-21T00:29:21.891Z",
       "lastError": null,
-      "parsedCount": 20,
+      "parsedCount": 18,
       "preservedCount": 0,
-      "baselineCount": 19,
+      "baselineCount": 18,
       "recommendedAction": null
     },
     "ΕΟΣ Αθηνών": {
-      "status": "healthy",
-      "consecutiveFetchFallbacks": 0,
-      "consecutiveFailures": 0,
+      "status": "transient_fallback",
+      "consecutiveFetchFallbacks": 1,
+      "consecutiveFailures": 1,
       "lastHealthyAt": "2026-12-20T16:14:19.205Z",
-      "lastError": null,
-      "parsedCount": 14,
-      "preservedCount": 0,
-      "baselineCount": 14,
-      "recommendedAction": null
+      "lastError": "HTTP 403 (Cloudflare / anti-bot)",
+      "parsedCount": 0,
+      "preservedCount": 13,
+      "baselineCount": 13,
+      "recommendedAction": "wait_next_run"
     },
     "ΕΟΣ Αχαρνών": {
       "status": "healthy",
       "consecutiveFetchFallbacks": 0,
       "consecutiveFailures": 0,
-      "lastHealthyAt": "2026-12-20T16:14:19.205Z",
+      "lastHealthyAt": "2026-12-21T00:29:21.891Z",
       "lastError": null,
-      "parsedCount": 21,
+      "parsedCount": 27,
       "preservedCount": 0,
-      "baselineCount": 20,
+      "baselineCount": 26,
       "recommendedAction": null
     },
     "ΕΟΣ Ηλιούπολης": {
       "status": "healthy",
       "consecutiveFetchFallbacks": 0,
       "consecutiveFailures": 0,
-      "lastHealthyAt": "2026-12-20T16:14:19.205Z",
+      "lastHealthyAt": "2026-12-21T00:29:21.891Z",
       "lastError": null,
-      "parsedCount": 24,
+      "parsedCount": 23,
       "preservedCount": 0,
-      "baselineCount": 24,
+      "baselineCount": 23,
       "recommendedAction": null
     },
     "ΕΠΟΣ Φυλής": {
       "status": "healthy",
       "consecutiveFetchFallbacks": 0,
       "consecutiveFailures": 0,
-      "lastHealthyAt": "2026-12-20T16:14:19.205Z",
+      "lastHealthyAt": "2026-12-21T00:29:21.891Z",
       "lastError": null,
       "parsedCount": 28,
       "preservedCount": 0,
@@ -65,38 +74,36 @@
       "recommendedAction": null
     },
     "ΠΟΑ": {
-      "status": "healthy",
-      "consecutiveFetchFallbacks": 0,
-      "consecutiveFailures": 0,
+      "status": "transient_fallback",
+      "consecutiveFetchFallbacks": 1,
+      "consecutiveFailures": 1,
       "lastHealthyAt": "2026-12-20T16:14:19.205Z",
-      "lastError": null,
-      "parsedCount": 44,
-      "preservedCount": 0,
-      "baselineCount": 43,
-      "recommendedAction": null
+      "lastError": "HTTP 403 (Cloudflare / anti-bot)",
+      "parsedCount": 0,
+      "preservedCount": 41,
+      "baselineCount": 41,
+      "recommendedAction": "wait_next_run"
     },
     "ΦΟΝΙ": {
-      "status": "healthy",
-      "consecutiveFetchFallbacks": 0,
-      "consecutiveFailures": 0,
+      "status": "data_loss",
+      "consecutiveFetchFallbacks": 1,
+      "consecutiveFailures": 1,
       "lastHealthyAt": "2026-12-20T16:14:19.205Z",
-      "lastError": null,
+      "lastError": "HTTP 403 (Cloudflare / anti-bot)",
       "parsedCount": 0,
-      "pastParsedCount": 21,
-      "latestPastDate": "2026-12-13",
       "preservedCount": 0,
       "baselineCount": 0,
-      "recommendedAction": null
+      "recommendedAction": "local_self_heal"
     },
     "ΦΟΠ": {
       "status": "healthy",
       "consecutiveFetchFallbacks": 0,
       "consecutiveFailures": 0,
-      "lastHealthyAt": "2026-12-20T16:14:19.205Z",
+      "lastHealthyAt": "2026-12-21T00:29:21.891Z",
       "lastError": null,
-      "parsedCount": 22,
+      "parsedCount": 21,
       "preservedCount": 0,
-      "baselineCount": 22,
+      "baselineCount": 21,
       "recommendedAction": null
     }
   }
