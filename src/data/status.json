@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-21T20:21:15.258Z",
+  "lastUpdated": "2026-12-22T02:45:00.997Z",
   "logs": [
     {
       "club": "ΕΟΣ Αχαρνών",
@@ -25,10 +25,10 @@
     {
       "club": "ΑΟΣ",
       "status": "success",
-      "details": "Parsed 22 events",
-      "parsedCount": 22,
+      "details": "Parsed 21 events",
+      "parsedCount": 21,
       "preservedCount": 0,
-      "totalCount": 22,
+      "totalCount": 21,
       "fallback": "none",
       "fetchFailed": false,
       "fetchErrorSummary": null,
@@ -62,7 +62,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 688329,
+          "size": 688330,
           "slug": "aos_gr_wp-json-wp-v2-posts_per_page-25"
         }
       ]
@@ -196,7 +196,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 130454,
+          "size": 130466,
           "slug": "fop_gr"
         }
       ]
