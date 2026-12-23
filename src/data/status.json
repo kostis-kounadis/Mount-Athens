@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-22T18:03:00.550Z",
+  "lastUpdated": "2026-12-23T01:28:42.711Z",
   "logs": [
     {
       "club": "ΕΟΣ Αχαρνών",
@@ -17,7 +17,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 103500,
+          "size": 103499,
           "slug": "eosacharnon_xmiddleware_com_api-events"
         }
       ]
@@ -25,10 +25,10 @@
     {
       "club": "ΑΟΣ",
       "status": "success",
-      "details": "Parsed 21 events",
-      "parsedCount": 21,
+      "details": "Parsed 17 events",
+      "parsedCount": 17,
       "preservedCount": 0,
-      "totalCount": 21,
+      "totalCount": 17,
       "fallback": "none",
       "fetchFailed": false,
       "fetchErrorSummary": null,
@@ -38,7 +38,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 88427,
+          "size": 88968,
           "slug": "aos_gr_trechouses-kai-eperchomenes-anavaseis-kai-ekdiloseis"
         },
         {
@@ -54,7 +54,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 76895,
+          "size": 77040,
           "slug": "aos_gr_programma-exormiseon-2027"
         },
         {
@@ -62,7 +62,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 736243,
+          "size": 788748,
           "slug": "aos_gr_wp-json-wp-v2-posts_per_page-25"
         }
       ]
@@ -112,7 +112,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 223459,
+          "size": 223486,
           "slug": "eosathinon_gr_anavaseis-anavaseis-exoterikoy"
         }
       ]
@@ -133,7 +133,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 368937,
+          "size": 368938,
           "slug": "eosh_gr_api-trips"
         }
       ]
@@ -196,7 +196,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 130464,
+          "size": 130468,
           "slug": "fop_gr"
         }
       ]
