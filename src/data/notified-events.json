@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T01:29:20.377Z",
+  "updatedAt": "2026-12-23T17:58:59.215Z",
   "events": [
     {
       "club": "ΕΟΣ Ηλιούπολης",
@@ -337,6 +337,18 @@
       "status": "active",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
       "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+    },
+    {
+      "club": "ΕΟΣ Ηλιούπολης",
+      "startDate": "2027-01-17",
+      "endDate": "2027-01-17",
+      "displayDate": "17/1",
+      "title": "Παρνασσός (Δελφοί-Δεσφίνα)",
+      "url": "https://eosh.gr/expeditions/parnassus-delphi-desthina",
+      "difficulty": "1",
+      "status": "active",
+      "firstNotifiedAt": "2026-12-23T17:58:59.215Z",
+      "lastUpdatedAt": "2026-12-23T17:58:59.215Z"
     },
     {
       "club": "ΕΠΟΣ Φυλής",
