@@ -1,14 +1,14 @@
 {
-  "https://aos.gr/trechouses-kai-eperchomenes-anavaseis-kai-ekdiloseis/": "5c7c3176cfe55dfb8614bac67627dc6b941a0d4c1170803148c763a18aefb68e",
-  "https://aos.gr/programma-exormiseon-ianouarios-2026-septemvrios-2026/": "2f85ef89f36486947e30fb4305399f033c4185c1ea8c1a34a119e921272d3f03",
-  "https://aos.gr/programma-exormiseon-2027/": "b834b6ecf25994a98eea7705e42c3e3638df07ad9f8c649300c8fb3460906115",
-  "https://aos.gr/wp-json/wp/v2/posts?per_page=25": "cd7443028162e3ccda794738cd3cfd1a344bc3696c819fa67a83091f3e922a83",
-  "https://eosacharnon.xmiddleware.com/api/events": "f01d405be9135a0548ab43efe98280d4025accfc79c48c95a515492cc9fa5a88",
-  "https://eosh.gr/api/trips": "7e516156bf8dc1501eeecd3c66956df4dbaa02e55043df0d92a9f11af8ad91b7",
+  "https://aos.gr/trechouses-kai-eperchomenes-anavaseis-kai-ekdiloseis/": "b572a270e48104be05474394e004ecd13d4176fc504c3c3e4d3fffbccda0a9df",
+  "https://aos.gr/programma-exormiseon-ianouarios-2026-septemvrios-2026/": "1bb9cac514b1ee498c85db80a4fb8bc1a5885289fd1f01a6f97577342977acc9",
+  "https://aos.gr/programma-exormiseon-2027/": "8ed2dd4ae1267aa625043844bfa72a3ba0db46ad72862da9a733c27018134516",
+  "https://aos.gr/wp-json/wp/v2/posts?per_page=25": "76ed4203f85c3d87f3ab71c66ae2aae1b22302ccd6177a58c083c38f756244d3",
+  "https://www.eosathinon.gr/anavaseis/programma/": "1057772daaf09dd5b59559a3ba832d285aa5a90a8e6d25cf0a73106531c787e3",
+  "https://www.eosathinon.gr/anavaseis/anavaseis-exoterikoy/": "5aa8ba44cd1fe28424fe4ea3134cc0f1fb3b05628bc8ea564d457df18372bbfc",
+  "https://eosacharnon.xmiddleware.com/api/events": "27d423520dc4895d1949e565764bedd731d49e264fb638da9f0f7daeb423c6d4",
+  "https://eosh.gr/api/trips": "9837e3a7276192877fcde4cf8da73441e9adc55991379cdbed88711c351e201a",
   "https://eposfilis.gr/wp-json/tribe/events/v1/events?per_page=50": "456dce3e3cd518fbb9a7d69173820ac36b7f4c177d939ccfe89479ce246792d1",
-  "https://fop.gr/": "89bb930434fb1a65e56a68e5a442efcfdd413d84963d344bc4f7ec941a5b2d57",
-  "https://www.eosathinon.gr/anavaseis/programma/": "50c360171768372edc0949e320830deacd4df5969852852e5e67bcdb022cf3ff",
-  "https://www.eosathinon.gr/anavaseis/anavaseis-exoterikoy/": "63f0c87cc279626d44f884bccbc8ceadbd0dcd816d2ef05798f9eab99dd7d145",
-  "https://poa.gr/index.php/programma/": "665981f5fa39c96ff905a805429dddb48979e346f3debeb66d60b88a58ac45b4",
-  "https://www.foni.org.gr/wp-json/wp/v2/posts?categories=59&per_page=25": "25ac2a7b2f9fb1e0cbb66bd7a49a29c74550d322e25c725bfa395e0d9a863002"
+  "https://poa.gr/index.php/programma/": "cd5d1950ada5162e5592b11c2c30d2c2a9e6e1eeb3f654216e07956d46846570",
+  "https://www.foni.org.gr/wp-json/wp/v2/posts?categories=59&per_page=25": "25ac2a7b2f9fb1e0cbb66bd7a49a29c74550d322e25c725bfa395e0d9a863002",
+  "https://fop.gr/": "28177190185480f832f775a1e250c8b7a0829117b111aa804b60894bab606178"
 }
