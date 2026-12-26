@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-26T01:17:57.783Z",
+  "lastUpdated": "2026-12-26T16:54:37.717Z",
   "logs": [
     {
       "club": "ΕΟΣ Αχαρνών",
@@ -196,7 +196,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 130461,
+          "size": 130462,
           "slug": "fop_gr"
         }
       ]
