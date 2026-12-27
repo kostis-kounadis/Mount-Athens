@@ -939,8 +939,9 @@ export function buildAdminHealthAlert({
     ? effectiveLogs.filter(l => l.status === 'warning' || l.status === 'error')
     : [];
 
-  const hasPerClubOrLogIssues =
-    transientClubs.length > 0 ||
+  // Run 1/2 transient fetch blocks stay logged in club-health.json without pinging Telegram;
+  // only send an Admin Telegram alert on Run 2+ (critical_fallback) or other actionable anomalies.
+  const hasActionableClubOrLogIssues =
     criticalFallbackClubs.length > 0 ||
     parserErrorClubs.length > 0 ||
     fetchDataLossClubs.length > 0 ||
@@ -951,7 +952,7 @@ export function buildAdminHealthAlert({
   // that triggered a real anomaly issue even when no individual club entry is flagged.
   const hasOverallCriticalAnomaly = Boolean(
     checkClubHealth &&
-    !hasPerClubOrLogIssues &&
+    !hasActionableClubOrLogIssues &&
     (
       (healthMatchesStatus && clubHealth?.hasCriticalAnomalies) ||
       (!isTestAlert && isScrapeRun && (issueAction === 'created' || issueAction === 'commented'))
@@ -959,13 +960,13 @@ export function buildAdminHealthAlert({
   );
 
   const hasIssues =
-    hasPerClubOrLogIssues ||
+    hasActionableClubOrLogIssues ||
     hasOverallCriticalAnomaly ||
     suppressedMassCancellations.length > 0 ||
     broadcastErrors.length > 0;
 
-  const isRecovery = !hasIssues && isScrapeRun && !isTestAlert && issueAction === 'closed';
-  const isSelfHealConfirmation = !hasIssues && isSelfHealPush && !isTestAlert;
+  const isRecovery = !hasIssues && transientClubs.length === 0 && isScrapeRun && !isTestAlert && issueAction === 'closed';
+  const isSelfHealConfirmation = !hasIssues && transientClubs.length === 0 && isSelfHealPush && !isTestAlert;
   const isTestAlertNotification = !hasIssues && Boolean(isTestAlert);
   if (!hasIssues && !isRecovery && !isSelfHealConfirmation && !isTestAlertNotification) {
     return null;
@@ -987,10 +988,13 @@ export function buildAdminHealthAlert({
   const linksLine = links.length > 0 ? `\n\n🔗 ${links.join(' · ')}` : '';
 
   if (isTestAlertNotification) {
+    const clubsText = healthyClubsCount >= totalClubsCount
+      ? `Όλοι οι <b>${healthyClubsCount}/${totalClubsCount}</b> σύλλογοι είναι υγιείς.`
+      : `Υγιείς σύλλογοι: <b>${healthyClubsCount}/${totalClubsCount}</b> (${transientClubs.length} σε προσωρινό fallback 1ης φοράς).`;
     const msg = [
       `🧪 <b>Mount Athens — Δοκιμαστική Ειδοποίηση (Test Alert)</b>`,
       '',
-      `Το pipeline ελέγχου ανωμαλιών, GitHub Issues και ειδοποίησης διαχειριστή λειτουργεί κανονικά. Όλοι οι <b>${healthyClubsCount}/${totalClubsCount}</b> σύλλογοι είναι υγιείς.`,
+      `Το pipeline ελέγχου ανωμαλιών, GitHub Issues και ειδοποίησης διαχειριστή λειτουργεί κανονικά. ${clubsText}`,
       '',
       `<b>Τι προτείνεται να κάνεις:</b>`,
       `Κλείσε το δοκιμαστικό GitHub Issue όποτε θέλεις.${linksLine}`
@@ -1039,7 +1043,6 @@ export function buildAdminHealthAlert({
     !hasFetchDataLoss &&
     !hasOverallCriticalAnomaly &&
     !hasCriticalBlock &&
-    transientClubs.length === 0 &&
     rawDegradedLogs.length === 0;
 
   if (hasOnlyBroadcastErrors) {
@@ -1053,7 +1056,7 @@ export function buildAdminHealthAlert({
   } else if (hasCriticalBlock) {
     title = `🟠 <b>Mount Athens — Επίμονο Μπλοκάρισμα IP (2+ runs)</b>`;
   } else {
-    title = `🟡 <b>Mount Athens — Προσωρινό Μπλοκάρισμα (1η φορά)</b>`;
+    title = `🟡 <b>Mount Athens — Προειδοποίηση Scraper</b>`;
   }
 
   const whatHappenedLines = [];

@@ -738,7 +738,7 @@ test('send-notifications: subscriber messages & plain-language admin alerts cont
   // Cancelled event must NOT link to a broken #ev-2027-01-17 anchor
   assert.ok(!tg.includes('#ev-2027-01-17'));
 
-  // Admin alert: Run-1 transient block
+  // Admin alert: Run-1 transient block stays silent on Telegram (logged only in club-health.json)
   const transientAlert = buildAdminHealthAlert({
     clubHealth: {
       clubs: {
@@ -750,29 +750,30 @@ test('send-notifications: subscriber messages & plain-language admin alerts cont
     healthyClubsCount: 7,
     totalClubsCount: 8
   });
-  assert.ok(transientAlert && transientAlert.length === 1);
-  assert.ok(transientAlert[0].includes('Προσωρινό Μπλοκάρισμα (1η φορά)'));
-  assert.ok(transientAlert[0].includes('Καμία ενέργεια τώρα'));
-  assert.ok(transientAlert[0].includes('Στάλθηκαν: +1 νέες (ΕΠΟΣ Φυλής)'));
-  assert.ok(transientAlert[0].includes('GitHub Actions Run'));
-  assert.ok(!transientAlert[0].includes('**'));
+  assert.equal(transientAlert, null);
 
-  // Admin alert: Run-2 critical block
+  // Admin alert: Run-2 critical block (with concurrent Run-1 club included as context)
   const criticalAlert = buildAdminHealthAlert({
     clubHealth: {
       clubs: {
-        'ΠΟΑ': { status: 'critical_fallback', consecutiveFetchFallbacks: 2, lastError: 'HTTP 403', preservedCount: 16 }
+        'ΠΟΑ': { status: 'critical_fallback', consecutiveFetchFallbacks: 2, lastError: 'HTTP 403', preservedCount: 16 },
+        'ΦΟΝΙ': { status: 'transient_fallback', consecutiveFetchFallbacks: 1, lastError: 'HTTP 403', preservedCount: 2 }
       }
     },
+    subscriberSummary: 'Στάλθηκαν: +1 νέες (ΕΠΟΣ Φυλής)',
     runUrl: 'https://github.com/kostis-kounadis/Mount-Athens/actions/runs/124',
     issueUrl: 'https://github.com/kostis-kounadis/Mount-Athens/issues/19',
     issueAction: 'created',
-    healthyClubsCount: 7,
+    healthyClubsCount: 6,
     totalClubsCount: 8
   });
+  assert.ok(criticalAlert && criticalAlert.length === 1);
   assert.ok(criticalAlert[0].includes('Επίμονο Μπλοκάρισμα IP'));
   assert.ok(criticalAlert[0].includes('local self-heal'));
   assert.ok(criticalAlert[0].includes('GitHub Issue #19'));
+  assert.ok(criticalAlert[0].includes('ΦΟΝΙ'));
+  assert.ok(criticalAlert[0].includes('Στάλθηκαν: +1 νέες (ΕΠΟΣ Φυλής)'));
+  assert.ok(!criticalAlert[0].includes('**'));
 
   // Admin alert: Recovery
   const recoveryAlert = buildAdminHealthAlert({
@@ -1374,7 +1375,7 @@ test('regression: buildAdminHealthAlert handles isSelfHealPush confirmations/err
   const testAlertWithRealIssue = buildAdminHealthAlert({
     clubHealth: {
       lastProcessedStatusTimestamp: '2026-11-27T11:17:00.000Z',
-      clubs: { 'ΠΟΑ': { status: 'transient_fallback', consecutiveFetchFallbacks: 1, lastError: 'HTTP 403', preservedCount: 16 } }
+      clubs: { 'ΠΟΑ': { status: 'critical_fallback', consecutiveFetchFallbacks: 2, lastError: 'HTTP 403', preservedCount: 16 } }
     },
     statusData: { lastUpdated: '2026-11-27T11:17:00.000Z', logs: [] },
     runUrl: 'https://github.com/kostis-kounadis/Mount-Athens/actions/runs/600',
@@ -1383,10 +1384,29 @@ test('regression: buildAdminHealthAlert handles isSelfHealPush confirmations/err
     isScrapeRun: true,
     isTestAlert: true
   });
-  assert.ok(testAlertWithRealIssue[0].includes('Προσωρινό Μπλοκάρισμα (1η φορά)'));
+  assert.ok(testAlertWithRealIssue[0].includes('Επίμονο Μπλοκάρισμα IP (2+ runs)'));
   assert.ok(!testAlertWithRealIssue[0].includes('issues/99'), 'Test-alert issue URL must NOT be attached to a real club-health alert');
   assert.ok(!testAlertWithRealIssue[0].includes('GitHub Issue #99'));
   assert.ok(testAlertWithRealIssue[0].includes('actions/runs/600'), 'Run URL must still be attached');
+
+  // 5b. isTestAlert=true with only a silent Run-1 transient_fallback still delivers the Test Alert notification
+  const testAlertWithTransient = buildAdminHealthAlert({
+    clubHealth: {
+      lastProcessedStatusTimestamp: '2026-11-27T11:17:00.000Z',
+      clubs: { 'ΠΟΑ': { status: 'transient_fallback', consecutiveFetchFallbacks: 1, lastError: 'HTTP 403', preservedCount: 16 } }
+    },
+    statusData: { lastUpdated: '2026-11-27T11:17:00.000Z', logs: [] },
+    runUrl: 'https://github.com/kostis-kounadis/Mount-Athens/actions/runs/602',
+    issueUrl: 'https://github.com/kostis-kounadis/Mount-Athens/issues/101',
+    issueAction: 'created',
+    healthyClubsCount: 7,
+    totalClubsCount: 8,
+    isScrapeRun: true,
+    isTestAlert: true
+  });
+  assert.ok(testAlertWithTransient[0].includes('Δοκιμαστική Ειδοποίηση (Test Alert)'));
+  assert.ok(testAlertWithTransient[0].includes('7/8'));
+  assert.ok(testAlertWithTransient[0].includes('GitHub Issue #101'));
 
   // 6. Pure test alert (isTestAlert=true, hasIssues=false) -> DOES attach the test-alert issueUrl
   const pureTestAlert = buildAdminHealthAlert({
