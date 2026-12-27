@@ -1,0 +1,27 @@
+{
+  // Cloudflare Worker fallback relay for Mount Athens club scraping when GitHub Actions'
+  // ephemeral Azure runner IPs hit Imunify360 shared IP graylists.
+  // Secret binding required (never commit secrets here):
+  //   npx wrangler secret put RELAY_AUTH_TOKEN --name mount-athens-fetch-relay
+  "name": "mount-athens-fetch-relay",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-27",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "placement": {
+    "hostname": "poa.gr"
+  },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "invocation_logs": true
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    }
+  }
+}

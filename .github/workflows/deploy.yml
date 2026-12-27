@@ -53,6 +53,9 @@ jobs:
         run: npm ci
 
       - name: Fetch & Parse Latest Excursions
+        env:
+          CF_FETCH_RELAY_URL: ${{ secrets.CF_FETCH_RELAY_URL }}
+          CF_FETCH_RELAY_TOKEN: ${{ secrets.CF_FETCH_RELAY_TOKEN }}
         run: |
           node scripts/fetch-raw.js
           node scripts/extract-text.js
@@ -209,6 +212,33 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
 
+      - name: Auto-Close Open Anomaly Issue After Healthy Self-Heal Push
+        id: self_heal_issue
+        if: "success() && github.event_name == 'push' && startsWith(github.event.head_commit.message, 'chore(data): self-heal')"
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -o pipefail
+          echo "issue_url=" >> "$GITHUB_OUTPUT"
+          ALL_HEALTHY=$(node --input-type=module -e '
+            import fs from "fs";
+            if (!fs.existsSync("src/data/club-health.json")) { console.log("false"); process.exit(0); }
+            const h = JSON.parse(fs.readFileSync("src/data/club-health.json", "utf-8"));
+            const ok = !h.hasCriticalAnomalies && (!h.degradedClubs || h.degradedClubs.length === 0);
+            console.log(ok ? "true" : "false");
+          ')
+          if [ "$ALL_HEALTHY" = "true" ]; then
+            OPEN_ISSUE_NUM=$(gh issue list --state open --label "anomaly" --json number,title --jq '[.[] | select(.title == "⚠️ [Mount Athens] Parsing Anomaly Detected!")][0].number // empty' 2>/dev/null || true)
+            if [ -n "$OPEN_ISSUE_NUM" ] && [ "$OPEN_ISSUE_NUM" != "null" ]; then
+              SHORT_SHA="${GITHUB_SHA:0:7}"
+              gh issue comment "$OPEN_ISSUE_NUM" --body "✅ **Self-Healed via Local Scrape** (commit \`${SHORT_SHA}\`): All 8 clubs are now healthy with 0 anomalies and 0 active fallbacks. Closing this issue automatically."
+              gh issue close "$OPEN_ISSUE_NUM" --reason completed
+              echo "issue_url=https://github.com/${GITHUB_REPOSITORY}/issues/${OPEN_ISSUE_NUM}" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+
       - name: Send Event & Admin Notifications
         if: success()
         continue-on-error: true
@@ -221,7 +251,7 @@ jobs:
           IS_SELF_HEAL_PUSH: "${{ (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'chore(data): self-heal')) && 'true' || 'false' }}"
           IS_TEST_ALERT: ${{ needs.scrape.outputs.is_test_alert == 'true' && 'true' || 'false' }}
           GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          ANOMALY_ISSUE_URL: ${{ needs.scrape.outputs.anomaly_issue_url }}
+          ANOMALY_ISSUE_URL: ${{ needs.scrape.outputs.anomaly_issue_url || steps.self_heal_issue.outputs.issue_url }}
           ANOMALY_ISSUE_ACTION: ${{ needs.scrape.outputs.anomaly_issue_action }}
         run: node scripts/send-notifications.js
 

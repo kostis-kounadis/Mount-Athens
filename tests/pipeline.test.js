@@ -14,7 +14,8 @@ import {
   chunkHtmlText,
   isValidCalendarDate
 } from '../scripts/lib/event-utils.js';
-import { cleanInputDir, mergeContentHashes } from '../scripts/fetch-raw.js';
+import { cleanInputDir, mergeContentHashes, fetchPage, fetchViaRelay } from '../scripts/fetch-raw.js';
+import { findFetchBlockedClubs, shouldRunLocalCatchupHeal } from '../scripts/local-catchup-heal.js';
 import { probeFailedFetches } from '../scripts/debug-fetch.js';
 import {
   deduplicateEvents,
@@ -832,6 +833,11 @@ test('workflow and sidecar static invariants hold', () => {
   assert.ok(gitignore.includes('\n/data/\n'), '.gitignore must anchor /data/');
   assert.ok(!gitignore.split('\n').includes('data/'), '.gitignore must not contain unanchored data/');
 
+  // Verify Fetch & Parse passes additive Cloudflare Worker relay secrets and auto-closes issues on self-heal push
+  assert.ok(workflow.includes('CF_FETCH_RELAY_URL:'), 'Workflow must pass CF_FETCH_RELAY_URL to fetch-raw.js');
+  assert.ok(workflow.includes('CF_FETCH_RELAY_TOKEN:'), 'Workflow must pass CF_FETCH_RELAY_TOKEN to fetch-raw.js');
+  assert.ok(workflow.includes('Auto-Close Open Anomaly Issue After Healthy Self-Heal Push'), 'build-and-deploy must auto-close open anomaly issues on healthy self-heal push');
+
   // Verify sidecar JSON if present on this machine
   const sidecarPath = '/Users/kkounadi/.gemini/config/sidecars/mount-athens-self-heal/sidecar.json';
   if (fs.existsSync(sidecarPath)) {
@@ -840,10 +846,13 @@ test('workflow and sidecar static invariants hold', () => {
     const scheduleArg = parsed.args[0];
     const prompt = parsed.args[parsed.args.length - 1];
     assert.ok(!raw.includes('update_issue'), 'Sidecar must not reference nonexistent update_issue tool');
-    assert.ok(parsed.agent_permissions.access_grants.includes('mcp(github-mcp-server/issue_write)'));
+    assert.ok(!raw.includes('github-mcp-server'), 'Sidecar must use gh CLI instead of disabled github-mcp-server');
+    assert.ok(parsed.agent_permissions.access_grants.includes('command(/Users/kkounadi/.gemini/config/plugins/github/skills/github/scripts/gh issue close)'));
+    assert.ok(parsed.agent_permissions.access_grants.includes('command(gh issue close)'));
     assert.ok(parsed.agent_permissions.access_grants.includes('command(git restore)'), 'Sidecar must have git restore grant to clean failed local scrapes');
-    assert.equal(scheduleArg, 'CRON_TZ=Europe/Athens 45 9,14 * * *', 'Sidecar must run after both daily CI scrapes');
-    assert.ok(prompt.includes('issue_write'));
+    assert.equal(scheduleArg, 'CRON_TZ=Europe/Athens 45 9,14,20 * * *', 'Sidecar must run after morning, afternoon, and delayed evening CI scrapes');
+    assert.ok(prompt.includes('gh issue close'));
+    assert.ok(prompt.includes('app/github-actions'), 'Sidecar must match gh CLI bot author login');
     assert.ok(prompt.includes('github-actions'));
     assert.ok(prompt.includes('club-health.json'));
     assert.ok(prompt.includes('local_self_heal'), 'Sidecar must only run local scrape for local_self_heal anomalies');
@@ -1801,4 +1810,175 @@ test('send-notifications: retries transient fetch failed errors, surfaces err.ca
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('fetch-raw relay fallback (3C): keeps direct fetch primary, recovers anti-bot 403 via relay, skips relay on 404, and preserves fallback on relay failure', async () => {
+  // 1. Direct success -> relay never called
+  let relayCalls = 0;
+  const directOk = await fetchPage('https://poa.gr/index.php/programma/', 2, {
+    retryDelayScaleMs: 0,
+    relayUrl: 'https://relay.example.workers.dev',
+    relayToken: 'secret-123',
+    fetchImpl: async (url) => {
+      if (String(url).includes('relay.example.workers.dev')) {
+        relayCalls++;
+      }
+      return { ok: true, status: 200, text: async () => '<html><body>Κανονικό πρόγραμμα ΠΟΑ</body></html>' };
+    }
+  });
+  assert.equal(directOk.success, true);
+  assert.equal(directOk.viaRelay, undefined);
+  assert.equal(relayCalls, 0);
+
+  // 2. Direct Imunify360 splash page (HTTP 200 challenge -> 403) -> recovers via relay!
+  let directCalls = 0;
+  const recovered = await fetchPage('https://poa.gr/index.php/programma/', 2, {
+    retryDelayScaleMs: 0,
+    relayUrl: 'https://relay.example.workers.dev/',
+    relayToken: 'secret-123',
+    fetchImpl: async (url, opts) => {
+      if (String(url).startsWith('https://relay.example.workers.dev/fetch?url=')) {
+        assert.equal(opts.headers.Authorization, 'Bearer secret-123');
+        return { ok: true, status: 200, text: async () => '<html><body>Πρόγραμμα Εξορμήσεων ΠΟΑ 2027</body></html>' };
+      }
+      directCalls++;
+      return { ok: true, status: 200, text: async () => '<html><body>Περιμένετε μια στιγμή...</body></html>' };
+    }
+  });
+  assert.equal(directCalls, 2, 'Must attempt normal direct retries before falling back to relay');
+  assert.equal(recovered.success, true);
+  assert.equal(recovered.viaRelay, true);
+  assert.ok(recovered.html.includes('Πρόγραμμα Εξορμήσεων ΠΟΑ 2027'));
+
+  // 3. Direct HTTP 404 -> must NOT call relay (real missing URL, not IP block)
+  let relay404Calls = 0;
+  const notFound = await fetchPage('https://aos.gr/retired-page/', 2, {
+    retryDelayScaleMs: 0,
+    relayUrl: 'https://relay.example.workers.dev',
+    relayToken: 'secret-123',
+    fetchImpl: async (url) => {
+      if (String(url).includes('relay.example.workers.dev')) relay404Calls++;
+      return { ok: false, status: 404, text: async () => 'Not found' };
+    }
+  });
+  assert.equal(notFound.success, false);
+  assert.equal(notFound.code, 404);
+  assert.equal(relay404Calls, 0);
+
+  // 4. Both direct and relay hit challenge -> preserves original direct failure status/code for detect-anomalies.js
+  const bothBlocked = await fetchPage('https://www.foni.org.gr/wp-json/wp/v2/posts', 1, {
+    retryDelayScaleMs: 0,
+    relayUrl: 'https://relay.example.workers.dev',
+    relayToken: 'secret-123',
+    fetchImpl: async () => ({
+      ok: true,
+      status: 200,
+      text: async () => '<html><body>Περιμένε μια στιγμή</body></html>'
+    })
+  });
+  assert.equal(bothBlocked.success, false);
+  assert.equal(bothBlocked.code, 403);
+  assert.equal(bothBlocked.status, 'Cloudflare / Anti-bot Challenge Detected');
+
+  // 5. Missing relay credentials -> fetchViaRelay returns null safely
+  const noConfig = await fetchViaRelay('https://poa.gr/', { relayUrl: '', relayToken: '' });
+  assert.equal(noConfig, null);
+});
+
+test('local-catchup-heal (3A): heals Run 1/2 and Run 2/2 fetch blocks while protecting dirty worktrees and skipping parser errors', () => {
+  // 1. Healthy remote -> skip
+  const healthy = shouldRunLocalCatchupHeal({
+    branch: 'main',
+    trackedPorcelain: '',
+    localHead: 'abc',
+    mergeBase: 'abc',
+    remoteClubHealth: {
+      degradedClubs: [],
+      clubs: {
+        'ΠΟΑ': { status: 'healthy' },
+        'ΦΟΝΙ': { status: 'healthy' }
+      }
+    }
+  });
+  assert.equal(healthy.shouldHeal, false);
+  assert.ok(healthy.reason.includes('All 8 clubs healthy'));
+
+  // 2. Run 1/2 transient_fallback -> heal proactively before escalation!
+  const run1 = shouldRunLocalCatchupHeal({
+    branch: 'main',
+    trackedPorcelain: '',
+    localHead: 'abc',
+    mergeBase: 'abc',
+    remoteClubHealth: {
+      degradedClubs: ['ΠΟΑ', 'ΕΟΣ Αθηνών', 'ΦΟΝΙ'],
+      clubs: {
+        'ΠΟΑ': { status: 'transient_fallback', consecutiveFetchFallbacks: 1 },
+        'ΕΟΣ Αθηνών': { status: 'transient_fallback', consecutiveFetchFallbacks: 1 },
+        'ΦΟΝΙ': { status: 'transient_fallback', consecutiveFetchFallbacks: 1 },
+        'ΑΟΣ': { status: 'healthy' }
+      }
+    }
+  });
+  assert.equal(run1.shouldHeal, true);
+  assert.deepEqual(run1.blockedClubs, ['ΠΟΑ', 'ΕΟΣ Αθηνών', 'ΦΟΝΙ']);
+
+  // 3. Run 2/2 critical_fallback + fetch data_loss -> heal
+  assert.deepEqual(
+    findFetchBlockedClubs({
+      clubs: {
+        'ΠΟΑ': { status: 'critical_fallback', recommendedAction: 'local_self_heal' },
+        'ΦΟΝΙ': { status: 'data_loss', recommendedAction: 'local_self_heal' },
+        'ΑΟΣ': { status: 'parser_error', recommendedAction: 'fix_parser_or_url' }
+      }
+    }),
+    ['ΠΟΑ', 'ΦΟΝΙ']
+  );
+
+  // 4. Pure HTTP 200 parser_error or event_drop -> skip residential scrape
+  const parserOnly = shouldRunLocalCatchupHeal({
+    branch: 'main',
+    trackedPorcelain: '',
+    localHead: 'abc',
+    mergeBase: 'abc',
+    remoteClubHealth: {
+      degradedClubs: ['ΑΟΣ'],
+      clubs: {
+        'ΑΟΣ': { status: 'parser_error', recommendedAction: 'fix_parser_or_url' }
+      }
+    }
+  });
+  assert.equal(parserOnly.shouldHeal, false);
+  assert.ok(parserOnly.reason.includes('parser/baseline review'));
+
+  // 5. Dirty tracked files, feature branch, or unpushed commits -> skip safely
+  assert.equal(
+    shouldRunLocalCatchupHeal({
+      branch: 'feature/test',
+      trackedPorcelain: '',
+      localHead: 'abc',
+      mergeBase: 'abc',
+      remoteClubHealth: { clubs: { 'ΠΟΑ': { status: 'transient_fallback' } } }
+    }).shouldHeal,
+    false
+  );
+  assert.equal(
+    shouldRunLocalCatchupHeal({
+      branch: 'main',
+      trackedPorcelain: ' M scripts/parse-events.js\n',
+      localHead: 'abc',
+      mergeBase: 'abc',
+      remoteClubHealth: { clubs: { 'ΠΟΑ': { status: 'transient_fallback' } } }
+    }).shouldHeal,
+    false
+  );
+  assert.equal(
+    shouldRunLocalCatchupHeal({
+      branch: 'main',
+      trackedPorcelain: '',
+      localHead: 'ahead123',
+      mergeBase: 'base000',
+      remoteClubHealth: { clubs: { 'ΠΟΑ': { status: 'transient_fallback' } } }
+    }).shouldHeal,
+    false
+  );
 });

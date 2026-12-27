@@ -184,12 +184,62 @@ export function mergeContentHashes(previousHashes = {}, newHashes = {}, fetchLog
   return merged;
 }
 
-async function fetchPage(url, retries = 3) {
+export async function fetchViaRelay(url, {
+  relayUrl = process.env.CF_FETCH_RELAY_URL,
+  relayToken = process.env.CF_FETCH_RELAY_TOKEN,
+  fetchImpl = fetch,
+  timeoutMs = 25000
+} = {}) {
+  const cleanBase = String(relayUrl || '').trim().replace(/\/+$/, '');
+  const cleanToken = String(relayToken || '').trim();
+  if (!cleanBase || !cleanToken) return null;
+
+  const endpoint = `${cleanBase}/fetch?url=${encodeURIComponent(url)}`;
+  console.log(`Attempting Cloudflare Worker fallback relay for: ${url}...`);
+  try {
+    const response = await fetchImpl(endpoint, {
+      signal: AbortSignal.timeout(timeoutMs),
+      headers: {
+        'Authorization': `Bearer ${cleanToken}`,
+        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,application/json;q=0.9,*/*;q=0.8',
+      },
+    });
+
+    if (!response.ok) {
+      console.warn(`Relay fallback returned HTTP ${response.status} for ${url}.`);
+      return { html: null, success: false, status: `Relay HTTP error! status: ${response.status}`, code: response.status, viaRelay: true };
+    }
+
+    const html = await response.text();
+    if (isChallengeOrBlockPage(html)) {
+      console.warn(`Relay fallback also received challenge/block page (${html.length} bytes) for ${url}.`);
+      return { html: null, success: false, status: 'Cloudflare / Anti-bot Challenge Detected', code: 403, viaRelay: true };
+    }
+
+    console.log(`✅ Recovered ${url} via Cloudflare Worker fallback relay (${html.length} bytes).`);
+    return { html, success: true, status: 'OK (via relay)', code: response.status, viaRelay: true };
+  } catch (error) {
+    console.warn(`Relay fallback failed for ${url}: ${error.message}`);
+    return { html: null, success: false, status: `Relay error: ${error.message}`, code: 0, viaRelay: true };
+  }
+}
+
+export async function fetchPage(url, retries = 3, options = {}) {
+  const {
+    fetchImpl = fetch,
+    retryDelayScaleMs = 1000,
+    timeoutMs = 25000,
+    relayUrl = process.env.CF_FETCH_RELAY_URL,
+    relayToken = process.env.CF_FETCH_RELAY_TOKEN
+  } = options;
+
+  let lastFailure = { html: null, success: false, status: 'Unknown fetch failure', code: 0 };
+
   for (let attempt = 1; attempt <= retries; attempt++) {
     console.log(`Fetching (attempt ${attempt}/${retries}): ${url}...`);
     try {
-      const response = await fetch(url, {
-        signal: AbortSignal.timeout(25000),
+      const response = await fetchImpl(url, {
+        signal: AbortSignal.timeout(timeoutMs),
         headers: {
           'User-Agent': USER_AGENT,
           'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8',
@@ -208,10 +258,11 @@ async function fetchPage(url, retries = 3) {
       if (!response.ok) {
         if (attempt < retries && (response.status >= 500 || response.status === 429)) {
           console.warn(`Attempt ${attempt} returned HTTP ${response.status}. Retrying in ${attempt * 3}s...`);
-          await new Promise(r => setTimeout(r, attempt * 3000));
+          await new Promise(r => setTimeout(r, attempt * 3 * retryDelayScaleMs));
           continue;
         }
-        return { html: null, success: false, status: `HTTP error! status: ${response.status}`, code: response.status };
+        lastFailure = { html: null, success: false, status: `HTTP error! status: ${response.status}`, code: response.status };
+        break;
       }
 
       const html = await response.text();
@@ -219,23 +270,36 @@ async function fetchPage(url, retries = 3) {
       if (isChallengeOrBlockPage(html)) {
         if (attempt < retries) {
           console.warn(`Attempt ${attempt} received Cloudflare / anti-bot challenge page (${html.length} bytes). Retrying in ${attempt * 4}s...`);
-          await new Promise(r => setTimeout(r, attempt * 4000));
+          await new Promise(r => setTimeout(r, attempt * 4 * retryDelayScaleMs));
           continue;
         }
-        return { html: null, success: false, status: 'Cloudflare / Anti-bot Challenge Detected', code: 403 };
+        lastFailure = { html: null, success: false, status: 'Cloudflare / Anti-bot Challenge Detected', code: 403 };
+        break;
       }
 
       return { html, success: true, status: 'OK', code: response.status };
     } catch (error) {
       if (attempt < retries) {
         console.warn(`Attempt ${attempt} failed with network error: ${error.message}. Retrying in ${attempt * 3}s...`);
-        await new Promise(r => setTimeout(r, attempt * 3000));
+        await new Promise(r => setTimeout(r, attempt * 3 * retryDelayScaleMs));
         continue;
       }
       console.error(`Failed to fetch ${url} after ${retries} attempts:`, error.message);
-      return { html: null, success: false, status: error.message, code: 0 };
+      lastFailure = { html: null, success: false, status: error.message, code: 0 };
+      break;
     }
   }
+
+  // Additive fallback: only when direct fetch failed due to IP block (403/429), 5xx, or network error (not 404)
+  const eligibleForRelay = lastFailure.code === 403 || lastFailure.code === 429 || lastFailure.code === 0 || lastFailure.code >= 500;
+  if (eligibleForRelay && relayUrl && relayToken) {
+    const relayResult = await fetchViaRelay(url, { relayUrl, relayToken, fetchImpl, timeoutMs });
+    if (relayResult && relayResult.success) {
+      return relayResult;
+    }
+  }
+
+  return lastFailure;
 }
 
 export async function main() {
@@ -348,6 +412,7 @@ export async function main() {
       code: result.code,
       size: result.html ? result.html.length : 0,
       slug,
+      ...(result.viaRelay ? { viaRelay: true } : {}),
       ...(discoveredSources[url] ? { discovered: true, discoveredVia: discoveredSources[url].via } : {})
     };
 

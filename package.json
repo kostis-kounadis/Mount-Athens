@@ -15,6 +15,7 @@
     "scrape:parse": "node scripts/extract-text.js && node scripts/parse-events.js && node scripts/detect-anomalies.js",
     "test:anomalies": "node scripts/detect-anomalies.js",
     "baseline:accept": "node scripts/detect-anomalies.js --accept-baseline",
+    "heal:catchup": "node scripts/local-catchup-heal.js",
     "notifications:dry-run": "node scripts/send-notifications.js --dry-run",
     "test": "node --test tests/*.test.js"
   },
