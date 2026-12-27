@@ -1,31 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T01:33:54.093Z",
+  "updatedAt": "2026-12-27T00:56:35.425Z",
   "events": [
-    {
-      "club": "ΕΟΣ Αχαρνών",
-      "startDate": "2026-12-19",
-      "endDate": "2026-12-19",
-      "displayDate": "19/12",
-      "title": "Πεζοπορία στην μεταλλευτική ιστορία του Λαυρίου",
-      "url": "https://eosacharnon.xmiddleware.com/el/booking/cmvi81h42003xk801wiad3yw5",
-      "difficulty": "Α",
-      "status": "expired",
-      "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-12-19T00:39:44.341Z"
-    },
-    {
-      "club": "ΕΠΟΣ Φυλής",
-      "startDate": "2026-12-19",
-      "endDate": "2026-12-19",
-      "displayDate": "19/12",
-      "title": "Πολιτιστικές διαδρομές: Πεζοπορία στους λόφους της Αθήνας Νυμφών, Μουσών (Φιλοπάππου) και Πνύκας.",
-      "url": "https://eposfilis.gr/event/%cf%80%ce%bf%ce%bb%ce%b9%cf%84%ce%b9%cf%83%cf%84%ce%b9%ce%ba%ce%ad%cf%82-%ce%b4%ce%b9%ce%b1%ce%b4%cf%81%ce%bf%ce%bc%ce%ad%cf%82-%cf%80%ce%b5%ce%b6%ce%bf%cf%80%ce%bf%cf%81%ce%af%ce%b1-%cf%83%cf%84/",
-      "difficulty": "",
-      "status": "expired",
-      "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-12-19T23:56:41.410Z"
-    },
     {
       "club": "ΕΟΣ Αθηνών",
       "startDate": "2026-12-19",
@@ -154,9 +130,9 @@
       "title": "Πάρνηθα – Κόψη Φλαμπουρίου",
       "url": "https://aos.gr/savvato-26-dekemvriou-2026-epeteiaki-anavasi-parnitha-kopsi-flabouriou/",
       "difficulty": "2",
-      "status": "active",
+      "status": "expired",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+      "lastUpdatedAt": "2026-12-27T00:56:35.425Z"
     },
     {
       "club": "ΕΟΣ Αχαρνών",
