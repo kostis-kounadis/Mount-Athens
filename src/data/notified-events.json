@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T00:56:35.425Z",
+  "updatedAt": "2026-12-28T01:18:45.270Z",
   "events": [
     {
       "club": "ΕΟΣ Αθηνών",
@@ -13,78 +13,6 @@
       "status": "active",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
       "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
-    },
-    {
-      "club": "ΑΟΣ",
-      "startDate": "2026-12-20",
-      "endDate": "2026-12-20",
-      "displayDate": "20 Δεκε",
-      "title": "Υμηττός – Δρακόσπιτο",
-      "url": "https://aos.gr/kyriaki-20-dekemvriou-ymittos-drakospito/",
-      "difficulty": "1",
-      "status": "expired",
-      "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-12-21T00:30:03.048Z"
-    },
-    {
-      "club": "ΕΟΣ Αθηνών",
-      "startDate": "2026-12-20",
-      "endDate": "2026-12-20",
-      "displayDate": "20/12",
-      "title": "ΕΛΑΤΗ – ΣΤΕΜΝΙΤΣΑ",
-      "url": "https://www.eosathinon.gr/anavaseis/programma/#12-26:~:text=%CE%95%CE%9B%CE%91%CE%A4%CE%97%20%E2%80%93%20%CE%A3%CE%A4%CE%95%CE%9C%CE%9D%CE%99%CE%A4%CE%A3%CE%91",
-      "difficulty": "2",
-      "status": "expired",
-      "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-12-21T08:19:51.863Z"
-    },
-    {
-      "club": "ΕΟΣ Ηλιούπολης",
-      "startDate": "2026-12-20",
-      "endDate": "2026-12-20",
-      "displayDate": "20/12",
-      "title": "Υμηττός διάσχιση νο10 (πορεία Π Αλεκιζόγλου: Αγ Ιωάννης Κυνηγός-Βάρη)",
-      "url": "https://eosh.gr/expeditions/20-dec-2026-hymettus-crossing-10-ag-ioannis-kynigos-vari-p-alekizoglou-hike",
-      "difficulty": "3",
-      "status": "expired",
-      "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-12-21T00:30:03.048Z"
-    },
-    {
-      "club": "ΠΟΑ",
-      "startDate": "2026-12-20",
-      "endDate": "2026-12-20",
-      "displayDate": "20/12",
-      "title": "Μονοπάτι Παρνασσού",
-      "url": "https://poa.gr/index.php/programma/#:~:text=%CE%9C%CE%BF%CE%BD%CE%BF%CF%80%CE%AC%CF%84%CE%B9%20%CE%A0%CE%B1%CF%81%CE%BD%CE%B1%CF%83%CF%83%CE%BF%CF%8D",
-      "difficulty": "Χ1",
-      "status": "expired",
-      "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-12-21T08:19:51.863Z"
-    },
-    {
-      "club": "ΠΟΑ",
-      "startDate": "2026-12-20",
-      "endDate": "2026-12-20",
-      "displayDate": "20/12",
-      "title": "Παρνασσός: Κορφούλες (1764μ.)",
-      "url": "https://poa.gr/index.php/programma/#:~:text=%CE%A0%CE%B1%CF%81%CE%BD%CE%B1%CF%83%CF%83%CF%8C%CF%82%3A%20%CE%9A%CE%BF%CF%81%CF%86%CE%BF%CF%8D%CE%BB%CE%B5%CF%82%20(1764%CE%BC.)",
-      "difficulty": "Χ2",
-      "status": "expired",
-      "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-12-21T08:19:51.863Z"
-    },
-    {
-      "club": "ΦΟΠ",
-      "startDate": "2026-12-20",
-      "endDate": "2026-12-20",
-      "displayDate": "20/12",
-      "title": "ΠΑΡΝΗΘΑ (ΑΓ. ΜΕΡΚΟΥΡΙΟΣ – ΜΟΛΑ - ΜΑΚΡΥΧΩΡΑΦΟ)",
-      "url": "https://fop.gr/#:~:text=%CE%A0%CE%91%CE%A1%CE%9D%CE%97%CE%98%CE%91%20(%CE%91%CE%93.%20%CE%9C%CE%95%CE%A1%CE%9A%CE%9F%CE%A5%CE%A1%CE%99%CE%9F%CE%A3%20%E2%80%93%20%CE%9C%CE%9F%CE%9B%CE%91%20-%20%CE%9C%CE%91%CE%9A%CE%A1%CE%A5%CE%A7%CE%A9%CE%A1%CE%91%CE%A6%CE%9F)",
-      "difficulty": "",
-      "status": "expired",
-      "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-12-21T00:30:03.048Z"
     },
     {
       "club": "ΕΟΣ Ηλιούπολης",
@@ -106,9 +34,9 @@
       "title": "Ευρυτανία: Διάσχιση Τυμφρηστού. Κορυσχάδες, Μαύρη Σπηλιά. Κεφαλόβρυσο – Κλαυσί. Γαύρος – Κλαυσί. Κορυφή Κώνισκος.",
       "url": "https://eposfilis.gr/event/24-27-12-%ce%b5%cf%85%cf%81%cf%85%cf%84%ce%b1%ce%bd%ce%af%ce%b1-%ce%b4%ce%b9%ce%ac%cf%83%cf%87%ce%b9%cf%83%ce%b7-%cf%84%cf%85%ce%bc%cf%86%cf%81%ce%b7%cf%83%cf%84%ce%bf%cf%8d-%ce%ba%ce%bf%cf%81%cf%85/",
       "difficulty": "1, 2, 3, 5",
-      "status": "active",
+      "status": "expired",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+      "lastUpdatedAt": "2026-12-28T01:18:45.270Z"
     },
     {
       "club": "ΠΟΑ",
@@ -118,9 +46,9 @@
       "title": "Χριστούγεννα: Φλώρινα – Πρέσπες – Λούτζερ (1977μ.) – Νυμφαίο",
       "url": "https://poa.gr/index.php/programma/#:~:text=%CE%A7%CF%81%CE%B9%CF%83%CF%84%CE%BF%CF%8D%CE%B3%CE%B5%CE%BD%CE%BD%CE%B1%3A%20%CE%A6%CE%BB%CF%8E%CF%81%CE%B9%CE%BD%CE%B1%20%E2%80%93%20%CE%A0%CF%81%CE%AD%CF%83%CF%80%CE%B5%CF%82%20%E2%80%93%20%CE%9B%CE%BF%CF%8D%CF%84%CE%B6%CE%B5%CF%81%20(1977%CE%BC.)%20%E2%80%93%20%CE%9D%CF%85%CE%BC%CF%86%CE%B1%CE%AF%CE%BF",
       "difficulty": "1 & 2 ή Χ1",
-      "status": "active",
+      "status": "expired",
       "firstNotifiedAt": "2026-11-26T20:00:00.000Z",
-      "lastUpdatedAt": "2026-11-26T20:00:00.000Z"
+      "lastUpdatedAt": "2026-12-28T01:18:45.270Z"
     },
     {
       "club": "ΑΟΣ",
