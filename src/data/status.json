@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-29T03:45:50.565Z",
+  "lastUpdated": "2026-12-29T18:57:25.753Z",
   "logs": [
     {
       "club": "ΕΟΣ Αχαρνών",
@@ -162,10 +162,10 @@
     {
       "club": "ΕΠΟΣ Φυλής",
       "status": "success",
-      "details": "Parsed 30 events",
-      "parsedCount": 30,
+      "details": "Parsed 34 events",
+      "parsedCount": 34,
       "preservedCount": 0,
-      "totalCount": 30,
+      "totalCount": 34,
       "fallback": "none",
       "fetchFailed": false,
       "fetchErrorSummary": null,
@@ -175,7 +175,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 538931,
+          "size": 544531,
           "slug": "eposfilis_gr_wp-json-tribe-events-v1-events_per_page-50"
         }
       ]
@@ -196,7 +196,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 124858,
+          "size": 124837,
           "slug": "fop_gr"
         }
       ]

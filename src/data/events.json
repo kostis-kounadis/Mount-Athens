@@ -405,6 +405,15 @@
     "difficulty": "5+"
   },
   {
+    "startDate": "2027-02-06",
+    "endDate": "2027-02-07",
+    "displayDate": "6-7/2",
+    "title": "Κυλλήνη (Ζήρεια) κορυφή Χιόνι (2.117μ.) δάσος Μογγοστού. Σαϊτάς (1.814μ.).",
+    "club": "ΕΠΟΣ Φυλής",
+    "url": "https://eposfilis.gr/event/6-7-2-2027-%ce%ba%cf%85%ce%bb%ce%bb%ce%ae%ce%bd%ce%b7-%ce%b6%ce%ae%cf%81%ce%b5%ce%b9%ce%b1-%ce%ba%ce%bf%cf%81%cf%85%cf%86%ce%ae-%cf%87%ce%b9%cf%8c%ce%bd%ce%b9-2-117%ce%bc-%ce%b4%ce%ac%cf%83%ce%bf/",
+    "difficulty": "1, 1+, 6"
+  },
+  {
     "startDate": "2027-02-07",
     "endDate": "2027-02-07",
     "displayDate": "7 Φεβρ",
@@ -1380,6 +1389,15 @@
     "startDate": "2027-06-06",
     "endDate": "2027-06-06",
     "displayDate": "6/6",
+    "title": "Μαίναλο: Λιμποβίσι – Πιάνα, Αρκουδόρεμα, Σπηλιά του Πάνα",
+    "club": "ΕΠΟΣ Φυλής",
+    "url": "https://eposfilis.gr/event/06-06-2027-%ce%bc%ce%b1%ce%af%ce%bd%ce%b1%ce%bb%ce%bf-%ce%bb%ce%b9%ce%bc%cf%80%ce%bf%ce%b2%ce%af%cf%83%ce%b9-%cf%80%ce%b9%ce%ac%ce%bd%ce%b1-%ce%b1%cf%81%ce%ba%ce%bf%cf%85%ce%b4%cf%8c%cf%81%ce%b5/",
+    "difficulty": "2"
+  },
+  {
+    "startDate": "2027-06-06",
+    "endDate": "2027-06-06",
+    "displayDate": "6/6",
     "title": "Σπέτσες",
     "club": "ΠΟΑ",
     "url": "https://poa.gr/index.php/programma/#:~:text=%CE%A3%CF%80%CE%AD%CF%84%CF%83%CE%B5%CF%82",
@@ -1452,15 +1470,6 @@
     "startDate": "2027-06-27",
     "endDate": "2027-06-27",
     "displayDate": "27/6",
-    "title": "Αχαϊα. Όρος Κράθις: Διάσχιση Ζαρούχλα- Σόλο μέσω Προφήτη Ηλία (1.760μ.) – Βρύση της Γκόλφως και καταρράκτης Μεσορρουγίου",
-    "club": "ΕΠΟΣ Φυλής",
-    "url": "https://eposfilis.gr/event/27-06-2027-%ce%b1%cf%87%ce%b1%cf%8a%ce%b1-%cf%8c%cf%81%ce%bf%cf%82-%ce%ba%cf%81%ce%ac%ce%b8%ce%b9%cf%82-%ce%b4%ce%b9%ce%ac%cf%83%cf%87%ce%b9%cf%83%ce%b7-%ce%b6%ce%b1%cf%81%ce%bf%cf%8d%cf%87%ce%bb/",
-    "difficulty": "1+, 2"
-  },
-  {
-    "startDate": "2027-06-27",
-    "endDate": "2027-06-27",
-    "displayDate": "27/6",
     "title": "Ναυπακτία: Διάσχιση φαραγγιού Σκα ως το Νεόκαστρο",
     "club": "ΕΠΟΣ Φυλής",
     "url": "https://eposfilis.gr/event/27-6-2027-%ce%bd%ce%b1%cf%85%cf%80%ce%b1%ce%ba%cf%84%ce%af%ce%b1-%ce%b4%ce%b9%ce%ac%cf%83%cf%87%ce%b9%cf%83%ce%b7-%cf%86%ce%b1%cf%81%ce%b1%ce%b3%ce%b3%ce%b9%ce%bf%cf%8d-%cf%83%ce%ba%ce%b1-%cf%89/",
@@ -1486,12 +1495,30 @@
   },
   {
     "startDate": "2027-07-03",
+    "endDate": "2027-07-04",
+    "displayDate": "3-4/7",
+    "title": "Ταΰγετος, Προφήτης Ηλίας (2.407μ.). Διήμερη διάσχιση : Δάσος Βασιλικής – Προφ.Ηλίας – Ε4 – Αναβρυτή. Διασχίσεις: Αναβρυτή – Ε4 – πηγές Μαγγανιάρη και Μυστράς – Αναβρυτή.",
+    "club": "ΕΠΟΣ Φυλής",
+    "url": "https://eposfilis.gr/event/3-4-7-27-%cf%84%ce%b1%ce%b0%ce%b3%ce%b5%cf%84%ce%bf%cf%82-%cf%80%cf%81%ce%bf%cf%86%ce%ae%cf%84%ce%b7%cf%82-%ce%b7%ce%bb%ce%af%ce%b1%cf%82-2-407%ce%bc-%ce%b4%ce%b9%ce%ae%ce%bc%ce%b5%cf%81%ce%b7/",
+    "difficulty": "1+, 2, 2+"
+  },
+  {
+    "startDate": "2027-07-03",
     "endDate": "2027-07-12",
     "displayDate": "3-12/7",
     "title": "Ανάβαση στο Elbrus 5642m",
     "club": "ΕΟΣ Αχαρνών",
     "url": "https://eosacharnon.xmiddleware.com/el/booking/cmxywwz3200d4pm01dzq46nrz",
     "difficulty": "Γ, Δ"
+  },
+  {
+    "startDate": "2027-07-11",
+    "endDate": "2027-07-11",
+    "displayDate": "11/7",
+    "title": "Αχαϊα. Όρος Κράθις: Διάσχιση Ζαρούχλα- Σόλο μέσω Προφήτη Ηλία (1.760μ.) – Βρύση της Γκόλφως και καταρράκτης Μεσορρουγίου",
+    "club": "ΕΠΟΣ Φυλής",
+    "url": "https://eposfilis.gr/event/27-06-2027-%ce%b1%cf%87%ce%b1%cf%8a%ce%b1-%cf%8c%cf%81%ce%bf%cf%82-%ce%ba%cf%81%ce%ac%ce%b8%ce%b9%cf%82-%ce%b4%ce%b9%ce%ac%cf%83%cf%87%ce%b9%cf%83%ce%b7-%ce%b6%ce%b1%cf%81%ce%bf%cf%8d%cf%87%ce%bb/",
+    "difficulty": "1+, 2"
   },
   {
     "startDate": "2027-07-17",
@@ -1530,10 +1557,19 @@
     "difficulty": "1+, 2, 3"
   },
   {
+    "startDate": "2027-10-17",
+    "endDate": "2027-10-17",
+    "displayDate": "17/10",
+    "title": "19 ος Αγώνας Ορεινού Δρόμου «Άρμα Πάρνηθας»",
+    "club": "ΕΠΟΣ Φυλής",
+    "url": "https://eposfilis.gr/event/17-10-27-19-%ce%bf%cf%82-%ce%b1%ce%b3%cf%8e%ce%bd%ce%b1%cf%82-%ce%bf%cf%81%ce%b5%ce%b9%ce%bd%ce%bf%cf%8d-%ce%b4%cf%81%cf%8c%ce%bc%ce%bf%cf%85-%ce%ac%cf%81%ce%bc%ce%b1-%cf%80%ce%ac%cf%81%ce%bd/",
+    "difficulty": ""
+  },
+  {
     "startDate": "2027-10-22",
     "endDate": "2027-10-24",
     "displayDate": "22-24/10",
-    "title": "Πήλιο: Χάνια – Γολγοθάς (1.413μ.) – Τσαγκαράδα. Canyoning φαράγγι Κισσού Φακίστρας. Χάνια – Αλικόπετρα – Πορταριά – Μακρυνίτσα (διάσχιση)",
+    "title": "/27 Πήλιο: Χάνια – Γολγοθάς (1.413μ.) – Τσαγκαράδα. Canyoning φαράγγι Κισσού Φακίστρας. Χάνια – Αικόπετρα – Πορταριά – Μακρυνίτσα (διάσχιση)",
     "club": "ΕΠΟΣ Φυλής",
     "url": "https://eposfilis.gr/event/30-31-10-1-11-%cf%80%ce%ae%ce%bb%ce%b9%ce%bf-%cf%80%ce%b5%ce%b6%ce%bf%cf%80%ce%bf%cf%81%ce%af%ce%b5%cf%82-%cf%83%cf%84%ce%bf-%ce%b2%ce%bf%cf%85%ce%bd%cf%8c-%cf%84%cf%89%ce%bd-%ce%ba/",
     "difficulty": "1, 2"
