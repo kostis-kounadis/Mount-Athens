@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-30T01:55:06.196Z",
+  "lastUpdated": "2026-12-30T21:55:08.351Z",
   "logs": [
     {
       "club": "ΕΟΣ Αχαρνών",
@@ -62,7 +62,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 838981,
+          "size": 838980,
           "slug": "aos_gr_wp-json-wp-v2-posts_per_page-25"
         }
       ]
@@ -81,10 +81,11 @@
         {
           "url": "https://poa.gr/index.php/programma/",
           "success": true,
-          "status": "OK",
+          "status": "OK (via relay)",
           "code": 200,
           "size": 213764,
-          "slug": "poa_gr_index_php-programma"
+          "slug": "poa_gr_index_php-programma",
+          "viaRelay": true
         }
       ]
     },
@@ -102,18 +103,20 @@
         {
           "url": "https://www.eosathinon.gr/anavaseis/programma/",
           "success": true,
-          "status": "OK",
+          "status": "OK (via relay)",
           "code": 200,
-          "size": 171127,
-          "slug": "eosathinon_gr_anavaseis-programma"
+          "size": 170787,
+          "slug": "eosathinon_gr_anavaseis-programma",
+          "viaRelay": true
         },
         {
           "url": "https://www.eosathinon.gr/anavaseis/anavaseis-exoterikoy/",
           "success": true,
-          "status": "OK",
+          "status": "OK (via relay)",
           "code": 200,
-          "size": 223486,
-          "slug": "eosathinon_gr_anavaseis-anavaseis-exoterikoy"
+          "size": 223092,
+          "slug": "eosathinon_gr_anavaseis-anavaseis-exoterikoy",
+          "viaRelay": true
         }
       ]
     },
@@ -152,10 +155,11 @@
         {
           "url": "https://www.foni.org.gr/wp-json/wp/v2/posts?categories=59&per_page=25",
           "success": true,
-          "status": "OK",
+          "status": "OK (via relay)",
           "code": 200,
           "size": 675308,
-          "slug": "foni_org_gr_wp-json-wp-v2-posts_categories-59-per_page-25"
+          "slug": "foni_org_gr_wp-json-wp-v2-posts_categories-59-per_page-25",
+          "viaRelay": true
         }
       ]
     },
@@ -175,7 +179,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 544531,
+          "size": 567313,
           "slug": "eposfilis_gr_wp-json-tribe-events-v1-events_per_page-50"
         }
       ]
@@ -196,7 +200,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 124858,
+          "size": 124856,
           "slug": "fop_gr"
         }
       ]
