@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-30T21:55:08.351Z",
+  "lastUpdated": "2026-12-31T01:46:00.552Z",
   "logs": [
     {
       "club": "ΕΟΣ Αχαρνών",
@@ -17,7 +17,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 103499,
+          "size": 103498,
           "slug": "eosacharnon_xmiddleware_com_api-events"
         }
       ]
@@ -81,11 +81,10 @@
         {
           "url": "https://poa.gr/index.php/programma/",
           "success": true,
-          "status": "OK (via relay)",
+          "status": "OK",
           "code": 200,
           "size": 213764,
-          "slug": "poa_gr_index_php-programma",
-          "viaRelay": true
+          "slug": "poa_gr_index_php-programma"
         }
       ]
     },
@@ -103,20 +102,18 @@
         {
           "url": "https://www.eosathinon.gr/anavaseis/programma/",
           "success": true,
-          "status": "OK (via relay)",
+          "status": "OK",
           "code": 200,
-          "size": 170787,
-          "slug": "eosathinon_gr_anavaseis-programma",
-          "viaRelay": true
+          "size": 171154,
+          "slug": "eosathinon_gr_anavaseis-programma"
         },
         {
           "url": "https://www.eosathinon.gr/anavaseis/anavaseis-exoterikoy/",
           "success": true,
-          "status": "OK (via relay)",
+          "status": "OK",
           "code": 200,
-          "size": 223092,
-          "slug": "eosathinon_gr_anavaseis-anavaseis-exoterikoy",
-          "viaRelay": true
+          "size": 223486,
+          "slug": "eosathinon_gr_anavaseis-anavaseis-exoterikoy"
         }
       ]
     },
@@ -155,11 +152,10 @@
         {
           "url": "https://www.foni.org.gr/wp-json/wp/v2/posts?categories=59&per_page=25",
           "success": true,
-          "status": "OK (via relay)",
+          "status": "OK",
           "code": 200,
           "size": 675308,
-          "slug": "foni_org_gr_wp-json-wp-v2-posts_categories-59-per_page-25",
-          "viaRelay": true
+          "slug": "foni_org_gr_wp-json-wp-v2-posts_categories-59-per_page-25"
         }
       ]
     },
@@ -200,7 +196,7 @@
           "success": true,
           "status": "OK",
           "code": 200,
-          "size": 124856,
+          "size": 124853,
           "slug": "fop_gr"
         }
       ]
